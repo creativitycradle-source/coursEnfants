@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>تكوّن الصخور الرسوبية – فيشة تعلّم ذاتي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#20301f; --ink-soft:#4c5a48;
+    --paper:#f8faf4; --panel:#ffffff; --line:#d7e0cd;
+    --leaf:#3f7d3a; --leaf-soft:#e3f0df;
+    --sky:#2f7ea8; --sky-soft:#deeef6;
+    --amber:#c98a2e; --amber-soft:#f6e9d3;
+    --coral:#c1493a; --coral-soft:#fbe0d8;
+  }
+  *{box-sizing:border-box;}
+  body{margin:0;background:#e4e9dc;font-family:'Noto Naskh Arabic','Amiri',serif;color:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  .sheet{max-width:900px;margin:24px auto;background:var(--paper);padding:38px 44px 50px;border:1px solid var(--line);box-shadow:0 4px 24px rgba(0,0,0,.12);}
+
+  .masthead{display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:3px solid var(--ink);padding-bottom:16px;margin-bottom:22px;}
+  .masthead-text h1{font-family:'Amiri',serif;font-weight:700;font-size:23px;margin:0 0 6px;color:var(--leaf);line-height:1.4;}
+  .masthead-text .subtitle{font-size:15px;color:var(--ink-soft);margin:0;}
+  .leaf-icon{width:56px;height:56px;flex-shrink:0;}
+
+  .meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:26px;}
+  .meta-chip{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:6px 12px;font-size:13.5px;color:var(--ink-soft);}
+  .meta-chip b{color:var(--ink);font-weight:600;}
+
+  section{margin-bottom:26px;}
+  h2.section-title{font-family:'Amiri',serif;font-size:20px;font-weight:700;color:var(--sky);border-bottom:2px solid var(--sky);padding-bottom:6px;margin:0 0 14px;display:flex;align-items:baseline;gap:8px;}
+  h3.sub-title{font-size:16.5px;font-weight:700;color:var(--amber);margin:18px 0 8px;}
+  p{line-height:1.95;font-size:15px;margin:0 0 9px;}
+
+  .objectif-box{background:var(--sky-soft);border-right:4px solid var(--sky);padding:14px 18px;border-radius:2px;font-size:15px;line-height:1.9;}
+
+  .rule-box{background:var(--panel);border:1px solid var(--line);border-right:4px solid var(--leaf);padding:12px 16px;border-radius:2px;margin:8px 0 14px;}
+  .rule-box p:last-child{margin-bottom:0;}
+  .rule-box ul,.rule-box ol{margin:6px 0;padding-inline-start:22px;}
+  .rule-box li{margin-bottom:5px;line-height:1.8;font-size:14.5px;}
+
+  .chain-wrap{display:flex;justify-content:center;margin:14px 0;overflow-x:auto;}
+
+  .level-grid{display:flex;flex-wrap:wrap;gap:12px;margin:10px 0 14px;}
+  .level-card{flex:1 1 200px;border-radius:8px;padding:11px 14px;text-align:center;}
+  .level-card.producer{background:var(--leaf-soft);border:1px solid var(--leaf);}
+  .level-card.c1{background:var(--amber-soft);border:1px solid var(--amber);}
+  .level-card.c2{background:var(--coral-soft);border:1px solid var(--coral);}
+  .level-card.decomp{background:var(--sky-soft);border:1px solid var(--sky);}
+  .level-card .head{font-weight:700;font-size:14px;margin-bottom:3px;}
+  .level-card.producer .head{color:var(--leaf);}
+  .level-card.c1 .head{color:var(--amber);}
+  .level-card.c2 .head{color:var(--coral);}
+  .level-card.decomp .head{color:var(--sky);}
+  .level-card p{margin:0;font-size:12.5px;color:var(--ink-soft);}
+
+  table.data-table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:14px;}
+  table.data-table th{background:var(--sky);color:#fff;padding:7px 8px;font-weight:600;font-size:13px;}
+  table.data-table td{border:1px solid var(--line);padding:7px 8px;background:var(--panel);text-align:center;}
+  table.data-table tr:nth-child(even) td{background:#eef3e8;}
+
+  .activity-box{background:var(--panel);border:1.5px solid var(--amber);border-radius:3px;padding:14px 18px;}
+  .activity-box .task-label{display:inline-block;background:var(--amber);color:#fff;font-size:12px;padding:3px 10px;border-radius:2px;margin-bottom:8px;}
+
+  .exercise{border:1px solid var(--line);border-radius:3px;padding:14px 18px;margin-bottom:14px;background:var(--panel);}
+  .exercise-num{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;background:var(--ink);color:var(--paper);border-radius:50%;font-size:13px;font-weight:700;margin-inline-end:8px;}
+  .exercise h4{margin:0 0 9px;font-size:15.5px;display:flex;align-items:center;}
+  .fill-line{border-bottom:1px dotted var(--ink-soft);display:inline-block;min-width:100px;height:1.5em;}
+  .word-chip{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:3px;padding:3px 10px;margin:2px 3px;font-size:14.5px;}
+  .qcm-item{margin-bottom:9px;}
+  .qcm-item p{margin-bottom:4px;font-weight:600;}
+  .qcm-options{display:flex;flex-wrap:wrap;gap:12px;font-size:13.5px;}
+  .qcm-options span{display:flex;align-items:center;gap:5px;}
+  .checkbox{width:12px;height:12px;border:1.4px solid var(--ink-soft);display:inline-block;border-radius:2px;}
+  .match-cols{display:flex;justify-content:space-between;gap:40px;margin-top:8px;}
+  .match-cols ul{list-style:none;padding:0;margin:0;}
+  .match-cols li{border:1px solid var(--line);background:var(--paper);padding:6px 14px;margin-bottom:10px;border-radius:3px;font-size:15px;}
+  .scenario-box{background:#eef3e8;border:1px solid var(--line);padding:10px 14px;font-size:14.5px;line-height:1.95;margin-bottom:8px;}
+
+  .corrige-wrapper{page-break-before:always;padding-top:6px;}
+  .corrige-flag{text-align:center;font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;border-top:1px dashed var(--ink-soft);padding-top:14px;}
+  details.corrige{border:2px dashed var(--amber);border-radius:4px;background:#fdf8ee;padding:6px 20px 18px;}
+  details.corrige > summary{cursor:pointer;font-family:'Amiri',serif;font-weight:700;font-size:18px;color:var(--amber);padding:12px 0;list-style:none;}
+  details.corrige > summary::-webkit-details-marker{display:none;}
+  details.corrige > summary::before{content:"✂ ";}
+  details.corrige > summary::after{content:"— اضغط لإظهار الحل / إخفائه";font-family:'Noto Naskh Arabic',serif;font-weight:400;font-size:12.5px;color:var(--ink-soft);margin-inline-start:8px;}
+  .corrige h4{color:var(--amber);margin:14px 0 6px;font-size:15px;}
+  .corrige-item{margin-bottom:7px;font-size:14px;line-height:1.85;}
+  .corrige table.data-table th{background:var(--amber);}
+
+  .footer-note{margin-top:26px;text-align:center;font-size:11.5px;color:var(--ink-soft);border-top:1px solid var(--line);padding-top:10px;}
+
+  @media print{
+    body{background:#fff;}
+    .sheet{box-shadow:none;border:none;margin:0;max-width:100%;padding:14px 6px;}
+    details.corrige{border-color:#000;}
+  }
+  @page{size:A4;margin:13mm;}
+@media print{body,body *{font-family:Tahoma,'Segoe UI',Arial,'DejaVu Sans',sans-serif !important}svg text{font-family:Tahoma,Arial,sans-serif !important}}
+table.data-table{display:block;max-width:100%;overflow-x:auto}
+@media (max-width:600px){.data-table th,.data-table td{padding:5px 2px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="masthead">
+    <div class="masthead-text">
+      <h1>تكوّنُ الصخورِ الرسوبيةِ</h1>
+      <p class="subtitle">علوم الحياة والأرض — من التعرية إلى التحجّر</p>
+    </div>
+    <svg class="leaf-icon" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M6 48h52v8H6z" fill="#b98a4e"/><path d="M6 38h52v8H6z" fill="#d6b27a"/><path d="M6 28h52v8H6z" fill="#a8734a"/><path d="M6 18h52v8H6z" fill="#e4cfa0"/>
+    </svg>
+  </div>
+
+  <div class="meta-row">
+    <div class="meta-chip">المستوى: <b>الأولى إعدادي (1AC)</b></div>
+    <div class="meta-chip">المادة: <b>علوم الحياة والأرض (SVT)</b></div>
+    <div class="meta-chip">الحصتان: <b>20 و21</b></div>
+    <div class="meta-chip">نوع الوثيقة: <b>فيشة تعلّم ذاتي</b></div>
+  </div>
+
+  <section>
+    <h2 class="section-title">🎯 الهدف من الدرس</h2>
+    <div class="objectif-box">
+      يتمكّن المتعلم(ة) في نهاية هذا الدرس من: تعريف الصخور الرسوبية وذكر المراحل الأربع لتكوّنها (التعرية، النقل، الترسّب، التحجّر)، وتمييز التعرية الميكانيكية من الكيميائية، وتحديد دور الماء والريح في نقل نواتج التعرية واستنتاج ظروف النقل من شكل الحبيبات، وتمييز الرواسب الفتاتية والكيميائية والحيوية، وتفسير تحوّل الرسوبيات السائبة إلى صخرة متماسكة، وتصنيف الصخور الرسوبية.
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">📘 الدرس</h2>
+
+    <h3 class="sub-title">I) مدخل</h3>
+    <div class="rule-box">
+      <p><b>الصخور الرسوبية</b> صخور <b>خارجية المنشأ</b> (تتكوّن على سطح الأرض)، تمثل حوالي <b>5%</b> من حجم القشرة الأرضية، لكنها تغطي حوالي <b>75%</b> من سطحها. وهي مهمة اقتصاديًا: النفط والغاز والفحم واليورانيوم ومواد البناء كلها ذات أصل رسوبي. تتكوّن الصخور الرسوبية انطلاقًا من <b>الرسوبيات</b>.</p>
+    </div>
+
+    <h3 class="sub-title">مراحل تكوّن الصخور الرسوبية</h3>
+    <svg viewBox="0 0 640 78" width="100%" style="max-width:640px;display:block;margin:6px auto" role="img" aria-label="مراحل تكوّن الصخور الرسوبية">
+      <g font-size="17" font-weight="700" text-anchor="middle" fill="#fff">
+        <rect x="512" y="10" width="120" height="48" rx="10" fill="#3f7d3a"/><text x="572" y="40">1) التعرية</text>
+        <rect x="362" y="10" width="120" height="48" rx="10" fill="#5a9a4a"/><text x="422" y="40">2) النقل</text>
+        <rect x="212" y="10" width="120" height="48" rx="10" fill="#a8734a"/><text x="272" y="40">3) الترسّب</text>
+        <rect x="62" y="10" width="120" height="48" rx="10" fill="#8a5a38"/><text x="122" y="40">4) التحجّر</text>
+      </g>
+      <g stroke="#555" stroke-width="3" fill="none"><path d="M506 34h-18"/><path d="M356 34h-18"/><path d="M206 34h-18"/></g>
+      <g fill="#555"><path d="M486 34l9-6v12z"/><path d="M336 34l9-6v12z"/><path d="M186 34l9-6v12z"/></g>
+    </svg>
+
+    <h3 class="sub-title">II) تأثير التعرية في المشاهد الجيولوجية</h3>
+    <div class="rule-box">
+      <p><b>التعرية</b> ظاهرة طبيعية تتجلّى في <b>التفتّت والتدهور التدريجي للصخور</b>. من أهم عوامل التعرية: المياه الجارية، وأمواج البحر، والرياح، والشمس (تغيّر درجة الحرارة)، والجليد، وتأثير النباتات.</p>
+    </div>
+
+    <h3 class="sub-title">1) التعرية الميكانيكية</h3>
+    <table class="data-table">
+      <tr><th>العامل</th><th>كيف يعمل؟</th><th>النتيجة</th></tr>
+      <tr><td><b>الأمواج</b></td><td>تصطدم أمواج البحر بصخور الساحل مرارًا</td><td>تفتّت صخور الشاطئ (أقواس وجروف)</td></tr>
+      <tr><td><b>تعاقب التجمّد والذوبان</b></td><td>يتسرّب الماء في شقوق الصخر، وعند التجمّد يزداد حجمه فيوسّع الشقوق، وعند الذوبان يعود سائلًا</td><td>تحطّم الصخور في الجبال والمناطق ذات الفوارق الحرارية الكبيرة (كتل وحصى)</td></tr>
+      <tr><td><b>الرياح</b></td><td>تحمل حبيبات الرمل وتراكمها وتحرّكها</td><td>تشكيل الكثبان الرملية وتغيير شكلها وانتقالها</td></tr>
+    </table>
+
+    <h3 class="sub-title">2) التعرية الكيميائية</h3>
+    <div class="rule-box">
+      <p><b>التجربة:</b> نضع جسيمات دقيقة من الكلس (مسحوق الطباشير) معلقة في الماء في ثلاثة أنابيب:</p>
+      <ul>
+        <li><b>أنبوب 1:</b> ماء مقطّر ← لا يذوب الكلس.</li>
+        <li><b>أنبوب 2:</b> ماء مغلي (خالٍ من الغازات المذابة) ← لا يذوب الكلس.</li>
+        <li><b>أنبوب 3:</b> ماء غني بثنائي أكسيد الكربون ← <b>يذوب الكلس</b>.</li>
+      </ul>
+      <p style="text-align:center"><bdi dir="ltr"><b>CaCO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O → Ca(HCO<sub>3</sub>)<sub>2</sub></b></bdi><br>كربونات الكالسيوم (الكلس) + ثنائي أكسيد الكربون + الماء ← هيدروجينو كربونات الكالسيوم الذائب</p>
+      <p><b>الاستنتاج:</b> الماء الغني بثنائي أكسيد الكربون يذيب الكلس في الطبيعة.</p>
+    </div>
+
+    <div class="rule-box">
+      <p><b>خلاصة التعرية:</b> تحوّل التعرية الصخور إلى عناصر فتاتية متفاوتة الأحجام، تتراكم في مكانها أو تنتقل خصوصًا بالماء، كما تنتج مواد ذائبة تنقلها المياه.</p>
+    </div>
+
+    <h3 class="sub-title">III) نقل نواتج التعرية</h3>
+    <div class="rule-box">
+      <p>تنتقل الرسوبيات الناتجة عن التعرية مسافات طويلة بواسطة <b>الرياح</b> أو <b>الماء</b> (الأودية والأنهار والتيارات البحرية). وتشمل عوامل النقل أيضًا: <b>الجاذبية</b> (انحدار المنحدرات وكتل الحطام)، والجليد (انزلاق الأنهار الجليدية ببطء).</p>
+    </div>
+
+    <h3 class="sub-title">1) دور الماء</h3>
+    <p>يشارك الماء في نقل جزء كبير من الجسيمات. وحتى يحمل التيار جسيمات، يجب أن تكون قوته أكبر من قوى التماسك في الصخرة. وتحمل مياه الأمطار العناصر الفتاتية والذائبة إلى الأنهار التي توصلها إلى مكان إرسابها. ويمكن تقسيم السيل (الوادي الجبلي) إلى ثلاث مناطق:</p>
+    <table class="data-table">
+      <tr><th>المنطقة</th><th>ماذا يحدث فيها؟</th></tr>
+      <tr><td><b>حوض الاستقبال</b></td><td>يستقبل مياه الجريان؛ تغلب فيه <b>التعرية</b> (أخاديد وانهيارات)</td></tr>
+      <tr><td><b>قناة التصريف</b></td><td>مجرى السيل نفسه؛ فيه <b>تعرية ونقل</b> للعناصر المتآكلة</td></tr>
+      <tr><td><b>مخروط الإرساب</b></td><td>حيث تترسّب العناصر الخشنة التي نقلها السيل (<b>ترسّب</b>)</td></tr>
+    </table>
+
+    <h3 class="sub-title">2) دور الرياح</h3>
+    <p>تنقل الرياح أساسًا الرمال، وكميات هائلة من الغبار (تصل إلى حوالي 200 مليون طن سنويًا في الصحراء الكبرى وحدها)، وتحمل الجسيمات الدقيقة (الرمال والطين) لمسافات بعيدة.</p>
+
+    <h3 class="sub-title">3) طرق النقل</h3>
+    <div class="rule-box">
+      <p>يتوقف نقل العناصر على <b>حجم الجسيمات</b> و<b>قوة التيار</b>: كلما زادت سرعة الجريان (أو الانحدار) انتقلت عناصر أكبر. والعناصر الأصغر تُنقل أبعد من الأكبر. ونميّز بحسب الحجم:</p>
+      <ul>
+        <li><b>النقل بالذوبان:</b> للمواد الذائبة.</li>
+        <li><b>النقل بالتعليق:</b> للجسيمات الدقيقة (الطين والغبار) التي تبقى معلقة في الماء أو الهواء.</li>
+        <li><b>النقل بالدحرجة والجرّ على القاع:</b> للجسيمات الكبيرة (الحصى والكتل)، وبالتقافز لجسيمات متوسطة الحجم.</li>
+      </ul>
+    </div>
+
+    <h3 class="sub-title">4) العناصر المنقولة تشهد على ظروف نقلها</h3>
+    <p>الكوارتز معدن يدخل في تكوين الرمل. بملاحظة حبيبات الكوارتز بعد غسل الرمل (لإزالة الطين) وإزالة المادة العضوية بالماء الأوكسجيني ثم بالعدسة المكبّرة، نميّز ثلاثة أنواع، لكل نوع منها نمط نقل مختلف:</p>
+    <table class="data-table">
+      <tr><th>نوع الرمل</th><th>شكل الحبيبات</th><th>ظروف النقل</th></tr>
+      <tr><td><b>رمل نهري</b></td><td>حبيبات <b>غير مبلاة</b> (حواف حادة)</td><td>نقل مائي لمسافة <b>قصيرة</b></td></tr>
+      <tr><td><b>رمل الشاطئ</b></td><td>حبيبات <b>مثلمة ولامعة</b> (حواف مستدقة ولمعان)</td><td>نقل مائي دام <b>مدة طويلة</b></td></tr>
+      <tr><td><b>رمل ريحي</b></td><td>حبيبات <b>مستديرة ومطفأة</b> (باهتة اللمعان)</td><td>نقل هوائي لمسافة <b>طويلة</b></td></tr>
+    </table>
+
+    <h3 class="sub-title">IV) الترسّب (إرساب نواتج التعرية)</h3>
+    <div class="rule-box">
+      <p>بعد نقلها بوسائط مختلفة (ماء، ريح، جليد...) تترسّب الجسيمات، وتُسمى هذه الظاهرة <b>الترسّب</b>. والجسيمات المترسّبة تسمى <b>رواسب</b>، وهي أصل الصخور الرسوبية. تتراكم في <b>طبقات متعاقبة</b> بعضها فوق بعض؛ <b>الطبقات السفلى هي الأقدم</b>. يحدث الترسّب عندما تضعف سرعة وسيط النقل فلا يعود قادرًا على حمل الرسوبيات، ويتم غالبًا في <b>أحواض الترسّب</b> وخاصة قاع البحار.</p>
+    </div>
+
+    <h3 class="sub-title">1) ترسّب الرواسب الفتاتية</h3>
+    <table class="data-table">
+      <tr><th>حجم الجسيمات (mm)</th><th>&gt; 100</th><th>100</th><th>10</th><th>0,1</th><th>&lt; 0,1</th></tr>
+      <tr><td>الاسم</td><td>كتل</td><td>حصى كبيرة</td><td>حصى</td><td>رمال</td><td>جسيمات دقيقة (طين)</td></tr>
+    </table>
+    <p><b>علاقة سرعة التيار بحجم الجسيمات (مخطط هولستروم):</b> لا تُقتلع الجسيمات وتُنقل إلا إذا كانت السرعة كافية. وبحسب حجمها وسرعة التيار تتعرّض الجسيمات للتعرية أو النقل أو الترسّب.</p>
+    <table class="data-table">
+      <tr><th>حجم الجسيمات</th><th>سرعة التيار التي يتم عندها الترسّب</th></tr>
+      <tr><td>0,1 mm</td><td>حوالي 1,10 cm/s</td></tr>
+      <tr><td>10 mm</td><td>حوالي 80 cm/s</td></tr>
+      <tr><td>100 mm</td><td>حوالي 900 cm/s</td></tr>
+    </table>
+    <p>كلما كبر حجم الجسيمات الفتاتية ارتفعت سرعة التيار التي تسمح بترسّبها.</p>
+
+    <h3 class="sub-title">2) ترسّب الرواسب الكيميائية</h3>
+    <p>في <b>بحيرة ساحلية (لاغون)</b>، وهي امتداد مائي ضعيف العمق يفصله عن البحر حاجز، تتركز الأملاح بفعل التبخّر تدريجيًا فتترسّب <b>المتبخّرات</b> مثل الجبس والملح الصخري (NaCl). فالمتبخّرات رواسب ناتجة عن ترسّب أملاح كانت مذابة بعد تبخّر الماء.</p>
+
+    <h3 class="sub-title">3) ترسّب الرواسب الحيوية (العضوية)</h3>
+    <p>يرتبط بنشاط العوالق (البلانكتون) وكائنات بحرية أخرى؛ إذ تُراكم هذه الكائنات عناصر كيميائية في هياكلها، وبعد موتها تترسّب هذه الهياكل في قاع الحوض (أمثلة: الشعاعيات والمنخربات).</p>
+
+    <h3 class="sub-title">V) التحجّر (التحوّل الصخري)</h3>
+    <table class="data-table">
+      <tr><th>صخرة سائبة</th><th>صخرة متماسكة</th></tr>
+      <tr><td>حبيباتها <b>منفصلة</b> عن بعضها</td><td>مكوّنة من حبيبات <b>مرتبطة</b> ببعضها</td></tr>
+      <tr><td>مثال: الرمل</td><td>مثال: الحجر الرملي (Grès)</td></tr>
+    </table>
+    <div class="rule-box">
+      <p><b>التحجّر</b> سيرورة فيزيائية كيميائية تحوّل الرسوبيات السائبة إلى صخرة متماسكة، وتتم على مرحلتين:</p>
+      <ul>
+        <li><b>الانضغاط:</b> تتقارب الرسوبيات من بعضها، فتنقص الفراغات بين الجسيمات ويُطرد الماء.</li>
+        <li><b>التسمنت (التصلّب):</b> تلتصق الرسوبيات ببعضها بواسطة <b>إسمنت</b> ذي أصل كيميائي، فتتحول إلى صخرة صلبة.</li>
+      </ul>
+    </div>
+
+    <h3 class="sub-title">VI) تصنيف الصخور الرسوبية</h3>
+    <p>أمثلة: الرمل (صخرة سائبة، حجم حبيباته بين 1/16 و2 mm)، والحجر الرملي الأحمر (صخرة متماسكة)، والكونغلوميرا (حصى ملتصقة بإسمنت)، والأرجيليت (صخرة طينية)، والأنتراسيت (صخرة سوداء ناتجة عن تراكم بقايا نباتية)، والجبس (صخرة متبخّرة مكوّنة من كبريتات الكالسيوم).</p>
+    <p>تُصنّف الصخور الرسوبية بحسب: حجم مكوّناتها، أو أصلها، أو تركيبها الفيزيائي الكيميائي.</p>
+
+    <h4 class="sub-title">أ) التصنيف حسب أصل العناصر المكوّنة</h4>
+    <table class="data-table">
+      <tr><th>الصخور</th><th>أصل عناصرها</th></tr>
+      <tr><td><b>فتاتية</b></td><td>تنتج عن تراكم حطام معادن وصخور اقتُلعت بالتعرية</td></tr>
+      <tr><td><b>كيميائية</b></td><td>تنتج عن ترسّب عناصر كيميائية موجودة في مياه البحار أو المنقولة ذائبة بعد التآكل</td></tr>
+      <tr><td><b>حيوية</b></td><td>أصلها مرتبط مباشرة أو غير مباشرة بتدخل كائنات حية في البحر</td></tr>
+    </table>
+
+    <h4 class="sub-title">ب) تصنيف مبسّط للصخور الفتاتية</h4>
+    <table class="data-table">
+      <tr><th>حجم الجسيمات</th><th>اسم الرسوبية</th><th>الفئة</th><th>الصخرة الصلبة</th></tr>
+      <tr><td>&gt; 256 mm (كتل)</td><td>حصى</td><td rowspan="3">الرودتيات (Rudites)</td><td rowspan="3">كونغلوميرا (حصى مستديرة) أو بريش (حصى زاويّة)</td></tr>
+      <tr><td>64 – 256 mm</td><td>حصى</td></tr>
+      <tr><td>2 – 64 mm</td><td>حصى</td></tr>
+      <tr><td>1/16 – 2 mm</td><td>رمال</td><td>الأرينيتات (Arénites)</td><td>الحجر الرملي (Grès)</td></tr>
+      <tr><td>1/256 – 1/16 mm</td><td>سيلت (غرين)</td><td rowspan="2">اللوتيتات (Lutites)</td><td>السيلتيت</td></tr>
+      <tr><td>&lt; 1/256 mm</td><td>طين</td><td>الأرجيليت</td></tr>
+    </table>
+
+    <h4 class="sub-title">ج) التصنيف حسب التركيب الكيميائي</h4>
+    <table class="data-table">
+      <tr><th>التركيب الكيميائي</th><th>صنف الصخرة</th><th>مثال</th></tr>
+      <tr><td>السيليس</td><td>سيليسية</td><td>الصوان</td></tr>
+      <tr><td>سيليكات الألومنيوم</td><td>أرجيلية (طينية)</td><td>الطين الصلصالي</td></tr>
+      <tr><td>كربونات الكالسيوم</td><td>كربوناتية</td><td>الحجر الجيري</td></tr>
+      <tr><td>فوسفات الكالسيوم</td><td>فوسفاتية</td><td>الفوسفاط</td></tr>
+      <tr><td>مادة عضوية</td><td>كربونية</td><td>الأنتراسيت</td></tr>
+      <tr><td>كلورور البوتاسيوم والصوديوم</td><td>متبخّرة</td><td>الملح</td></tr>
+    </table>
+
+    <h3 class="sub-title">VII) ملخص</h3>
+    <div class="rule-box"><ul style="margin:0;padding-inline-start:20px">
+      <li>الصخور الرسوبية خارجية المنشأ، تمثل 5% من حجم القشرة وتغطي 75% من سطحها.</li>
+      <li>مراحل تكوّنها: التعرية ← النقل ← الترسّب ← التحجّر.</li>
+      <li>التعرية ميكانيكية (أمواج، تجمّد وذوبان، رياح) أو كيميائية (ذوبان الكلس بماء غني بـ CO₂).</li>
+      <li>النقل بالماء والريح (ذوبان، تعليق، دحرجة)، وشكل حبيبات الرمل يدلّ على ظروف النقل.</li>
+      <li>الترسّب فتاتي أو كيميائي (متبخّرات) أو حيوي، وسرعة التيار المناسبة تزداد بكبر الحبيبات.</li>
+      <li>التحجّر: انضغاط ثم تسمنت. وتُصنَّف الصخور حسب الحجم والأصل والتركيب.</li>
+    </ul></div>
+  </section>
+
+  <section>
+    <h2 class="section-title">🔬 نشاط تطبيقي</h2>
+    <div class="activity-box">
+      <span class="task-label">المهمة 1</span>
+      <p>أحدّد أصل كل صخرة (فتاتية / كيميائية / حيوية) وأذكر دليلي:</p>
+      <table class="data-table">
+        <tr><th>الصخرة</th><th>وصفها</th><th>أصلها</th></tr>
+        <tr><td>أ</td><td>حبيبات رمل ملتصقة بإسمنت</td><td></td></tr>
+        <tr><td>ب</td><td>ملح صخري تكوّن بعد تبخّر ماء لاغون</td><td></td></tr>
+        <tr><td>ج</td><td>صخرة غنية بهياكل كائنات بحرية مجهرية</td><td></td></tr>
+        <tr><td>د</td><td>حصى مستديرة ملتصقة بإسمنت</td><td></td></tr>
+      </table>
+      <span class="task-label">المهمة 2</span>
+      <p>أقرأ الجدول: جسيمات من 0,1 mm تترسّب عند سرعة تيار حوالي 1,10 cm/s، وجسيمات من 10 mm عند 80 cm/s. أي الجسيمين يترسّب أولًا عندما تنخفض سرعة التيار تدريجيًا؟ <span class="fill-line" style="min-width:100%;"></span></p>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">📝 تمارين للتدرّب</h2>
+
+    <div class="exercise">
+      <h4><span class="exercise-num">1</span>أكمل الفراغات بالكلمات: (التعرية، الترسّب، التحجّر، النقل، 75%، فتاتية)</h4>
+      <p>مراحل تكوّن الصخور الرسوبية هي: <span class="fill-line sm"></span> ثم <span class="fill-line sm"></span> ثم <span class="fill-line sm"></span> ثم <span class="fill-line sm"></span>. تغطي الصخور الرسوبية حوالي <span class="fill-line sm"></span> من سطح الأرض، وتسمى الناتجة عن تراكم حطام الصخور <span class="fill-line sm"></span>.</p>
+      <p><span class="word-chip">التعرية</span><span class="word-chip">الترسّب</span><span class="word-chip">التحجّر</span><span class="word-chip">النقل</span><span class="word-chip">75%</span><span class="word-chip">فتاتية</span></p>
+    </div>
+
+    <div class="exercise">
+      <h4><span class="exercise-num">2</span>اختر الإجابة الصحيحة:</h4>
+      <div class="qcm-item"><p>1) يؤدي تعاقب التجمّد والذوبان إلى:</p>
+        <div class="qcm-options"><span><span class="checkbox"></span>تفتّت الصخور</span><span><span class="checkbox"></span>ترسّب الأملاح</span><span><span class="checkbox"></span>تكوّن الأنتراسيت</span></div></div>
+      <div class="qcm-item"><p>2) الغاز الذي يذيب الكلس في الماء:</p>
+        <div class="qcm-options"><span><span class="checkbox"></span>الأوكسجين</span><span><span class="checkbox"></span>ثنائي أكسيد الكربون</span><span><span class="checkbox"></span>الأزوت</span></div></div>
+      <div class="qcm-item"><p>3) الرمل الذي حبيباته مستديرة ومطفأة هو رمل:</p>
+        <div class="qcm-options"><span><span class="checkbox"></span>نهري</span><span><span class="checkbox"></span>الشاطئ</span><span><span class="checkbox"></span>ريحي</span></div></div>
+    </div>
+
+    <div class="exercise">
+      <h4><span class="exercise-num">3</span>صحيح أم خطأ؟ أصحّح الخطأ</h4>
+      <p>1) الصخور الرسوبية داخلية المنشأ. <span class="fill-line sm"></span><br>
+      2) الطبقات السفلى من الرسوبيات هي الأقدم. <span class="fill-line sm"></span><br>
+      3) تترسّب الجسيمات حين تقوى سرعة التيار. <span class="fill-line sm"></span><br>
+      4) الجبس والملح الصخري من المتبخّرات. <span class="fill-line sm"></span><br>
+      5) الرمل صخرة متماسكة. <span class="fill-line sm"></span></p>
+    </div>
+
+    <div class="exercise">
+      <h4><span class="exercise-num">4</span>أصل بين الظاهرة والمرحلة المناسبة</h4>
+      <table class="data-table">
+        <tr><th>الظاهرة</th><th>المرحلة</th></tr>
+        <tr><td>تفتّت صخور الساحل بالأمواج</td><td>الانضغاط والتسمنت</td></tr>
+        <tr><td>حمل الرياح للرمال إلى مسافة بعيدة</td><td>الترسّب</td></tr>
+        <tr><td>تراكم الحصى في مخروط الإرساب</td><td>التعرية</td></tr>
+        <tr><td>التصاق الحبيبات بإسمنت كيميائي</td><td>النقل</td></tr>
+      </table>
+      <p>أكتب الأزواج الصحيحة: <span class="fill-line" style="min-width:100%;"></span></p>
+    </div>
+
+    <div class="exercise">
+      <h4><span class="exercise-num">5</span>أصنّف الصخور في الجدول</h4>
+      <p>الحجر الرملي – الجبس – الكونغلوميرا – الملح الصخري – الأرجيليت – صخرة غنية بهياكل المنخربات</p>
+      <table class="data-table">
+        <tr><th>فتاتية</th><th>كيميائية</th><th>حيوية</th></tr>
+        <tr><td><br><br></td><td></td><td></td></tr>
+      </table>
+    </div>
+
+    <div class="exercise">
+      <h4><span class="exercise-num">6</span>أقرأ معطيات وأستنتج</h4>
+      <p>سرعة التيار اللازمة لترسّب الجسيمات: 1,10 cm/s لجسيمات 0,1 mm، و80 cm/s لجسيمات 10 mm، و900 cm/s لجسيمات 100 mm.<br>
+      1) ما العلاقة بين حجم الجسيمات وسرعة التيار التي تسمح بترسّبها؟ <span class="fill-line" style="min-width:100%;"></span><br>
+      2) انخفضت سرعة سيل إلى 50 cm/s. أي الجسيمات تترسّب (0,1 mm أم 10 mm أم 100 mm)؟ <span class="fill-line" style="min-width:100%;"></span><br>
+      3) أي الجسيمات تبقى منقولة؟ <span class="fill-line" style="min-width:100%;"></span><br>
+      4) استنتج لماذا نجد الرمال والطين أبعد عن الجبل من الحصى. <span class="fill-line" style="min-width:100%;"></span></p>
+    </div>
+
+    <div class="exercise">
+      <h4><span class="exercise-num">7</span>من الرسوبية إلى الصخرة</h4>
+      <p>1) ما الفرق بين صخرة سائبة وصخرة متماسكة؟ أعط مثالًا لكل منهما. <span class="fill-line" style="min-width:100%;"></span><br>
+      2) ما اسم السيرورة التي تحوّل الرسوبيات السائبة إلى صخرة متماسكة؟ <span class="fill-line" style="min-width:100%;"></span><br>
+      3) أذكر مرحلتيها وأصف كلًا منهما. <span class="fill-line" style="min-width:100%;"></span><br>
+      4) رمل حبيباته مستديرة ومطفأة: ما ظروف نقله؟ <span class="fill-line" style="min-width:100%;"></span></p>
+    </div>
+
+    <div class="exercise">
+      <h4><span class="exercise-num">8</span>أفسّر تجربة التعرية الكيميائية</h4>
+      <p>وُضع مسحوق الطباشير المعلّق في ثلاثة أنابيب: الأول ماء مقطّر، والثاني ماء مغلي، والثالث ماء غني بثنائي أكسيد الكربون.<br>
+      1) في أي الأنابيب ذاب الكلس؟ <span class="fill-line" style="min-width:100%;"></span><br>
+      2) فسّر لماذا لم يذُب في الأنبوبين الآخرين. <span class="fill-line" style="min-width:100%;"></span><br>
+      3) اكتب معادلة التفاعل. <span class="fill-line" style="min-width:100%;"></span><br>
+      4) ما أثر ذلك في الطبيعة على صخور الكلس؟ <span class="fill-line" style="min-width:100%;"></span></p>
+    </div>
+  </section>
+
+  <div class="corrige-wrapper">
+    <div class="corrige-flag">✂ ✂ ✂ — يُطوى أو يُقصّ هذا الجزء قبل حلّ التمارين — ✂ ✂ ✂</div>
+    <details class="corrige">
+      <summary>التصحيح الكامل</summary>
+      <h4>نشاط تطبيقي</h4>
+      <div class="corrige-item">المهمة 1: أ) فتاتية (حبيبات أُقتلعت بالتعرية). ب) كيميائية (ترسّب بعد التبخّر). ج) حيوية (هياكل كائنات). د) فتاتية (كونغلوميرا).</div>
+      <div class="corrige-item">المهمة 2: تترسّب جسيمات 10 mm أولًا، لأنها تترسّب عند سرعة 80 cm/s، بينما جسيمات 0,1 mm لا تترسّب إلا حين تنخفض السرعة إلى حوالي 1,10 cm/s.</div>
+      <h4>تمرين 1</h4>
+      <div class="corrige-item">التعرية؛ النقل؛ الترسّب؛ التحجّر؛ 75%؛ فتاتية.</div>
+      <h4>تمرين 2</h4>
+      <div class="corrige-item">1) تفتّت الصخور. 2) ثنائي أكسيد الكربون. 3) ريحي.</div>
+      <h4>تمرين 3</h4>
+      <div class="corrige-item">1) خطأ: خارجية المنشأ. 2) صحيح. 3) خطأ: تترسّب حين تضعف السرعة. 4) صحيح. 5) خطأ: الرمل صخرة سائبة.</div>
+      <h4>تمرين 4</h4>
+      <div class="corrige-item">تفتّت صخور الساحل بالأمواج ← التعرية. حمل الرياح للرمال ← النقل. تراكم الحصى في مخروط الإرساب ← الترسّب. التصاق الحبيبات بإسمنت كيميائي ← الانضغاط والتسمنت (التحجّر).</div>
+      <h4>تمرين 5</h4>
+      <div class="corrige-item">فتاتية: الحجر الرملي، الكونغلوميرا، الأرجيليت. كيميائية: الجبس، الملح الصخري. حيوية: الصخرة الغنية بهياكل المنخربات.</div>
+      <h4>تمرين 6</h4>
+      <div class="corrige-item">1) كلما كبر حجم الجسيمات ارتفعت سرعة التيار التي تسمح بترسّبها. 2) تترسّب جسيمات 10 mm و100 mm (لأن 50 أقل من 80 ومن 900). 3) جسيمات 0,1 mm (لأن 50 أكبر من 1,10). 4) لأن الجسيمات الدقيقة تحتاج إلى سرعة ضعيفة جدًا لتترسّب، فتُنقل أبعد، بينما تترسّب الحصى الكبيرة قريبًا من المصدر.</div>
+      <h4>تمرين 7</h4>
+      <div class="corrige-item">1) الصخرة السائبة حبيباتها منفصلة (الرمل)، والمتماسكة حبيباتها مرتبطة (الحجر الرملي). 2) التحجّر. 3) الانضغاط: تقارب الرسوبيات ونقصان الفراغات وطرد الماء؛ والتسمنت: التصاق الحبيبات بإسمنت كيميائي فتصير صخرة صلبة. 4) نقل هوائي (بالريح) لمسافة طويلة.</div>
+      <h4>تمرين 8</h4>
+      <div class="corrige-item">1) في الأنبوب الثالث (الماء الغني بثنائي أكسيد الكربون). 2) لأن الماء المقطّر والماء المغلي لا يحتويان على ثنائي أكسيد الكربون المذاب. 3) <bdi dir="ltr">CaCO<sub>3</sub> + CO<sub>2</sub> + H<sub>2</sub>O → Ca(HCO<sub>3</sub>)<sub>2</sub></bdi>. 4) تذوب تدريجيًا فتتآكل الصخور الكلسية (كهوف ومنخفضات).</div>
+    </details>
+  </div>
+
+  <p class="footer-note">فيشة تعلّم ذاتي – علوم الحياة والأرض – الأولى إعدادي</p>
+</div>
+</body>
+</html>
