@@ -3,12 +3,14 @@
   "lecons_par_matiere_par_semaine": 1,
   "_lecons_note": "1 ou 2 selon la volonté de Youss. Mettre 2 pour deux leçons par matière.",
   "defauts": {
-    "format": "fiche imprimable stylée (skill fiche-imprimable)",
-    "detail": "standard",
-    "exercices": 5,
+    "format": "fiche imprimable stylée (skill fiche-imprimable), version approfondie : deuxième exemple par notion, encadré « Pour aller plus loin », au moins un exercice de type situation-problème, corrigé détaillé avec explications",
+    "detail": "approfondi",
+    "exercices": 8,
     "activite_pratique": true,
     "corrige_masque": true,
-    "publication": "directe sur main, sans validation préalable"
+    "publication": "directe sur main, sans validation préalable",
+    "langue": "ar",
+    "note_langue": "Tous les cours sont rédigés en arabe, y compris pour les matières dont la leçon AlloSchool est en français (maths, PC, SVT du 1AC) : traduire le contenu en arabe et garder entre parenthèses les termes scientifiques français clés."
   },
   "airtable": {
     "baseId": "appcqnP5aguvJmJEj",
@@ -40,21 +42,71 @@
     {
       "niveau": "1AC",
       "matieres": [
-        {"code": "MATH",   "airtable_matiere": "Mathematique",         "langue": "fr", "url": "https://www.alloschool.com/course/mathematiques-1ere-annee-college"},
-        {"code": "PC",     "airtable_matiere": "Physique",             "langue": "fr", "url": "https://www.alloschool.com/course/physique-et-chimie-1ere-annee-college"},
-        {"code": "SVT",    "airtable_matiere": "SVT",                  "langue": "fr", "url": "https://www.alloschool.com/course/sciences-de-la-vie-et-de-la-terre-svt-1ere-annee-college"},
-        {"code": "ARB",    "airtable_matiere": "Arabe C",              "langue": "ar", "url": "https://www.alloschool.com/course/allgha-alarbia-alaola-iadadi"},
-        {"code": "HISGEO", "airtable_matiere": "Hist-Geo",             "langue": "ar", "url": "https://www.alloschool.com/course/alijtmaaiat-alaola-iadadi"}
+        {
+          "code": "MATH",
+          "airtable_matiere": "Mathematique",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/mathematiques-1ere-annee-college"
+        },
+        {
+          "code": "PC",
+          "airtable_matiere": "Physique",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/physique-et-chimie-1ere-annee-college"
+        },
+        {
+          "code": "SVT",
+          "airtable_matiere": "SVT",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/sciences-de-la-vie-et-de-la-terre-svt-1ere-annee-college"
+        },
+        {
+          "code": "ARB",
+          "airtable_matiere": "Arabe C",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/allgha-alarbia-alaola-iadadi"
+        },
+        {
+          "code": "HISGEO",
+          "airtable_matiere": "Hist-Geo",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/alijtmaaiat-alaola-iadadi"
+        }
       ]
     },
     {
       "niveau": "6EAP",
       "matieres": [
-        {"code": "MATH",   "airtable_matiere": "Mathematique P",       "langue": "ar", "url": "https://www.alloschool.com/course/alriadhiat-alsads-ibtdaii"},
-        {"code": "ACS",    "airtable_matiere": "Activite scientifique","langue": "ar", "url": "https://www.alloschool.com/course/alnshat-alalmi-alsads-abtdaii"},
-        {"code": "ARB",    "airtable_matiere": "Arabe P",              "langue": "ar", "url": "https://www.alloschool.com/course/allgha-alarbia-alsads-abtdaii"},
-        {"code": "HISGEO", "airtable_matiere": "Hist-Geo P",           "langue": "ar", "url": "https://www.alloschool.com/course/alijtmaaiat-alsads-abtdaii"},
-        {"code": "EI",     "airtable_matiere": "Education Islamique P","langue": "ar", "url": "https://www.alloschool.com/course/altrbia-alislamia-alsads-abtdaii"}
+        {
+          "code": "MATH",
+          "airtable_matiere": "Mathematique P",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/alriadhiat-alsads-ibtdaii"
+        },
+        {
+          "code": "ACS",
+          "airtable_matiere": "Activite scientifique",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/alnshat-alalmi-alsads-abtdaii"
+        },
+        {
+          "code": "ARB",
+          "airtable_matiere": "Arabe P",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/allgha-alarbia-alsads-abtdaii"
+        },
+        {
+          "code": "HISGEO",
+          "airtable_matiere": "Hist-Geo P",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/alijtmaaiat-alsads-abtdaii"
+        },
+        {
+          "code": "EI",
+          "airtable_matiere": "Education Islamique P",
+          "langue": "ar",
+          "url": "https://www.alloschool.com/course/altrbia-alislamia-alsads-abtdaii"
+        }
       ]
     }
   ]
