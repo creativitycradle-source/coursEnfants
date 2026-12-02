@@ -1,0 +1,61 @@
+{
+  "_note": "Configuration de la génération hebdomadaire de cours. Modifier les niveaux ici (ajouter/retirer un bloc dans 'niveaux'). Les matières restent les mêmes d'un niveau à l'autre.",
+  "lecons_par_matiere_par_semaine": 1,
+  "_lecons_note": "1 ou 2 selon la volonté de Youss. Mettre 2 pour deux leçons par matière.",
+  "defauts": {
+    "format": "fiche imprimable stylée (skill fiche-imprimable)",
+    "detail": "standard",
+    "exercices": 5,
+    "activite_pratique": true,
+    "corrige_masque": true,
+    "publication": "directe sur main, sans validation préalable"
+  },
+  "airtable": {
+    "baseId": "appcqnP5aguvJmJEj",
+    "tableCours": "tblWBduVCe5HSqikl",
+    "champs": {
+      "Titre du cours": "fldkT1f8kKlpsi88A",
+      "ID Cours": "fld6AfTbx05sWEN22",
+      "Matière": "fldqWjWY6U1dq2oST",
+      "Niveau": "fldQXmue2RLREUQU9",
+      "Actif": "fld1h3ghDKAZEmtn4",
+      "URL Cours": "fldxG0FAWTK4asctT",
+      "Chapitre / thème": "fld8WyvQpEbQvXrPZ",
+      "Ordre": "fldJUHuF2CfFfhu3a"
+    },
+    "format_id_cours": "<CODE_MATIERE>-<NIVEAU>-<NNN> (NNN = plus grand numéro existant pour ce code et ce niveau + 1, sur 3 chiffres). Exemple : HISGEO-1AC-008",
+    "url_cours": "https://creativitycradle-source.github.io/coursEnfants/<NIVEAU>/<CODE_MATIERE>/<nom du fichier>.html"
+  },
+  "github": {
+    "depot": "creativitycradle-source/coursEnfants",
+    "branche": "main",
+    "chemin_fichier": "<NIVEAU>/<CODE_MATIERE>/<titre court de la leçon>.html"
+  },
+  "alloschool": {
+    "page_cours_base": "https://www.alloschool.com/course/",
+    "page_lecon": "https://www.alloschool.com/element/{ID}",
+    "methode_pdf": "Ouvrir la page element/{ID} avec WebFetch pour obtenir le lien réel du PDF (assets/documents/...), puis lire ce PDF avec WebFetch. L'URL element/{ID}/pdf directe échoue. Le shell ne peut pas télécharger depuis alloschool."
+  },
+  "niveaux": [
+    {
+      "niveau": "1AC",
+      "matieres": [
+        {"code": "MATH",   "airtable_matiere": "Mathematique",         "langue": "fr", "url": "https://www.alloschool.com/course/mathematiques-1ere-annee-college"},
+        {"code": "PC",     "airtable_matiere": "Physique",             "langue": "fr", "url": "https://www.alloschool.com/course/physique-et-chimie-1ere-annee-college"},
+        {"code": "SVT",    "airtable_matiere": "SVT",                  "langue": "fr", "url": "https://www.alloschool.com/course/sciences-de-la-vie-et-de-la-terre-svt-1ere-annee-college"},
+        {"code": "ARB",    "airtable_matiere": "Arabe C",              "langue": "ar", "url": "https://www.alloschool.com/course/allgha-alarbia-alaola-iadadi"},
+        {"code": "HISGEO", "airtable_matiere": "Hist-Geo",             "langue": "ar", "url": "https://www.alloschool.com/course/alijtmaaiat-alaola-iadadi"}
+      ]
+    },
+    {
+      "niveau": "6EAP",
+      "matieres": [
+        {"code": "MATH",   "airtable_matiere": "Mathematique P",       "langue": "ar", "url": "https://www.alloschool.com/course/alriadhiat-alsads-ibtdaii"},
+        {"code": "ACS",    "airtable_matiere": "Activite scientifique","langue": "ar", "url": "https://www.alloschool.com/course/alnshat-alalmi-alsads-abtdaii"},
+        {"code": "ARB",    "airtable_matiere": "Arabe P",              "langue": "ar", "url": "https://www.alloschool.com/course/allgha-alarbia-alsads-abtdaii"},
+        {"code": "HISGEO", "airtable_matiere": "Hist-Geo P",           "langue": "ar", "url": "https://www.alloschool.com/course/alijtmaaiat-alsads-abtdaii"},
+        {"code": "EI",     "airtable_matiere": "Education Islamique P","langue": "ar", "url": "https://www.alloschool.com/course/altrbia-alislamia-alsads-abtdaii"}
+      ]
+    }
+  ]
+}
