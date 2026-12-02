@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأعداد النسبية - الضرب والقسمة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2563a8;
+    --accent-dark:#1a4a80;
+    --accent-soft:#e4eefa;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>الأعداد النسبية (Nombres relatifs) : الضرب والقسمة</h1>
+    <div class="meta">
+      <span class="chip">الرياضيات</span>
+      <span class="chip">الأولى إعدادي</span>
+      <span class="chip">⏱ 55 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      سبق أن تعلمنا جمع الأعداد النسبية وطرحها. اليوم سنتعلم كيف نضرب عددين نسبيين أو أكثر، وكيف نقسم عددا نسبيا على آخر، بمعرفة الإشارة أولا ثم حساب القيمة.
+      <ul>
+        <li>في نهاية الحصة أكون قادرا على تحديد إشارة جداء أو خارج عددين نسبيين.</li>
+        <li>في نهاية الحصة أكون قادرا على حساب جداء عدة أعداد نسبية بعد تحديد إشارته بعدد العوامل السالبة.</li>
+        <li>في نهاية الحصة أكون قادرا على حساب خارج قسمة عددين نسبيين.</li>
+        <li>في نهاية الحصة أكون قادرا على حل مسألة بسيطة تستعمل الضرب والقسمة في الأعداد النسبية.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>1) ضرب عددين نسبيين (Multiplication)</h3>
+    <p>لضرب عددين نسبيين نحدد <b>الإشارة</b> أولا، ثم نضرب <b>المسافتين إلى الصفر</b> (القيمتين المطلقتين) كما نفعل في الأعداد العشرية العادية.</p>
+    <ul>
+      <li>إذا كان للعددين <b>نفس الإشارة</b> فإن الجداء <b>موجب</b>.</li>
+      <li>إذا كان للعددين <b>إشارتان مختلفتان</b> فإن الجداء <b>سالب</b>.</li>
+    </ul>
+    <div class="exemple"><b>مثال :</b> (+3) × (+4) = +12 &nbsp;؛&nbsp; (−3) × (−4) = +12 &nbsp;؛&nbsp; (−3) × (+4) = −12 &nbsp;؛&nbsp; (+3) × (−4) = −12.</div>
+    <div class="exemple"><b>مثال :</b> (−7,5) × (−10) = +75 &nbsp;؛&nbsp; (+12) × (−5) = −60 &nbsp;؛&nbsp; (−2,5) × (+2) = −5.</div>
+    <table class="tbl">
+      <tr><th>إشارة العدد الأول</th><th>إشارة العدد الثاني</th><th>إشارة الجداء</th></tr>
+      <tr><td>+</td><td>+</td><td>+</td></tr>
+      <tr><td>−</td><td>−</td><td>+</td></tr>
+      <tr><td>+</td><td>−</td><td>−</td></tr>
+      <tr><td>−</td><td>+</td><td>−</td></tr>
+    </table>
+
+    <h3>2) جداء عدة أعداد نسبية</h3>
+    <p>نحدد الإشارة بعدّ العوامل السالبة : إذا كان عددها <b>زوجيا</b> فالجداء موجب، وإذا كان <b>فرديا</b> فالجداء سالب. بعدها نضرب القيم المطلقة.</p>
+    <div class="exemple"><b>مثال :</b> (−2) × (+3) × (−5) : عاملان سالبان (عدد زوجي) إذن الجداء موجب، و 2 × 3 × 5 = 30. النتيجة : +30.</div>
+    <div class="exemple"><b>مثال :</b> (−1) × (−2) × (−4) × (+5) : ثلاثة عوامل سالبة (عدد فردي) إذن الجداء سالب، و 1 × 2 × 4 × 5 = 40. النتيجة : −40.</div>
+
+    <h3>3) قسمة عددين نسبيين (Division)</h3>
+    <p>قاعدة الإشارات في القسمة هي نفسها قاعدة الضرب : نفس الإشارة فالخارج موجب، وإشارتان مختلفتان فالخارج سالب. ثم نقسم القيمتين المطلقتين. (لا يمكن القسمة على الصفر.)</p>
+    <div class="exemple"><b>مثال :</b> (+12) ÷ (+6) = +2 &nbsp;؛&nbsp; (−55) ÷ (−5) = +11 &nbsp;؛&nbsp; (−120) ÷ (+10) = −12 &nbsp;؛&nbsp; (+250) ÷ (−25) = −10.</div>
+    <div class="exemple"><b>مثال :</b> (−45) ÷ (−0,5) = +90 &nbsp;؛&nbsp; (+9) ÷ (−2) = −4,5.</div>
+
+    <div class="retiens"><b class="lbl">💡 أتذكر :</b> نفس الإشارة ⇒ النتيجة موجبة (+) ؛ إشارتان مختلفتان ⇒ النتيجة سالبة (−). في الجداء : عدد العوامل السالبة زوجي ⇒ موجب، فردي ⇒ سالب. وهذا ينطبق على الضرب والقسمة معا.</div>
+
+    <div class="retiens"><b class="lbl">🚀 للتعمق أكثر :</b> كل عدد ضُرب في 0 يعطي 0، والصفر ليس موجبا ولا سالبا. وللتحقق من نتيجة قسمة نستعمل الضرب : (−12) ÷ (+3) = −4 لأن (−4) × (+3) = −12. ملاحظة : ضرب عدد سالب في نفسه يعطي دائما عددا موجبا، مثلا (−6) × (−6) = +36.</div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>المادة :</b> 12 بطاقة صغيرة (6 بطاقات مكتوب عليها أعداد موجبة و6 أعداد سالبة، مثل +2، +3، −1، −4، −5، +6...)، قلم، ورقة، حاسبة اختيارية للتحقق.</p>
+      <ol>
+        <li>اخلط البطاقات وضعها مقلوبة، ثم اسحب بطاقتين واكتب الجداء مع تحديد إشارته أولا.</li>
+        <li>اسحب ثلاث بطاقات، عدّ البطاقات السالبة، ثم قل هل الجداء موجب أم سالب قبل الحساب.</li>
+        <li>اسحب بطاقتين وقسم الأكبر قيمة مطلقة على الأصغر إن أمكن، وتحقق بالضرب.</li>
+        <li>سجل ما لاحظته في جدول : (نفس الإشارة / إشارتان مختلفتان) مقابل (موجب / سالب).</li>
+        <li>قارن جدولك مع جدول زميلك ثم اكتبا معا القاعدة بجملة واحدة.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span>
+      <div>ما هو الجداء (−3) × (−5) ؟<br>
+      <span class="box-sq"></span>−15 &nbsp;&nbsp; <span class="box-sq"></span>+15 &nbsp;&nbsp; <span class="box-sq"></span>−8 &nbsp;&nbsp; <span class="box-sq"></span>+8</div></div>
+
+    <div class="ex"><span class="num">2</span><span class="type">صحيح أم خطأ (صحح الخطأ)</span>
+      <div><ol>
+        <li>(−7) × (−2) = +14 &nbsp; <span class="line"></span></li>
+        <li>(+9) ÷ (−3) = +3 &nbsp; <span class="line"></span></li>
+        <li>(−2) × (−3) × (−4) = −24 &nbsp; <span class="line"></span></li>
+        <li>(−10) ÷ (−5) = −2 &nbsp; <span class="line"></span></li>
+        <li>(−8) × 0 = 0 &nbsp; <span class="line"></span></li>
+      </ol></div></div>
+
+    <div class="ex"><span class="num">3</span><span class="type">أكمل بما يناسب</span>
+      <div class="bank">−7 &nbsp; ؛ &nbsp; −4 &nbsp; ؛ &nbsp; −5 &nbsp; ؛ &nbsp; −36 &nbsp; ؛ &nbsp; +7</div>
+      <div><ol>
+        <li>(−6) × ( <span class="line" style="min-width:50px"></span> ) = +42</li>
+        <li>(+8) × ( <span class="line" style="min-width:50px"></span> ) = −32</li>
+        <li>(−45) ÷ ( <span class="line" style="min-width:50px"></span> ) = +9</li>
+        <li>( <span class="line" style="min-width:50px"></span> ) ÷ (+4) = −9</li>
+      </ol></div></div>
+
+    <div class="ex"><span class="num">4</span><span class="type">صل بسهم كل عملية بنتيجتها</span>
+      <div>
+      <table class="tbl"><tr><th>العملية</th><th>النتيجة</th></tr>
+      <tr><td>(−2) × (+9)</td><td>+25</td></tr>
+      <tr><td>(−12) ÷ (−4)</td><td>−5</td></tr>
+      <tr><td>(−5) × (−5)</td><td>−18</td></tr>
+      <tr><td>(+20) ÷ (−4)</td><td>+3</td></tr></table></div></div>
+
+    <div class="ex"><span class="num">5</span><span class="type">أتمم الجدول</span>
+      <div><table class="tbl">
+        <tr><th>a</th><th>b</th><th>a × b</th><th>a ÷ b</th></tr>
+        <tr><td>−12</td><td>+3</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+        <tr><td>−15</td><td>−5</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+        <tr><td>+8</td><td>−2</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+        <tr><td>−6</td><td>−6</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+      </table></div></div>
+
+    <div class="ex"><span class="num">6</span><span class="type">جواب قصير</span>
+      <div>احسب مع تحديد الإشارة أولا :
+      <ol>
+        <li>A = (−2) × (−5) × (−1) × (+3) = <span class="line"></span></li>
+        <li>B = (−2) × (+3) × (−4) × (+5) = <span class="line"></span></li>
+        <li>C = (−100) ÷ (+25) = <span class="line"></span></li>
+      </ol></div></div>
+
+    <div class="ex"><span class="num">7</span><span class="type">وضعية مسألة</span>
+      <div>في يوم شتوي كانت درجة الحرارة عند الساعة 6 صباحا هي +4°C. انخفضت الحرارة بمعدل 3 درجات في كل ساعة (أي تغير قدره −3°C في الساعة) طوال 5 ساعات.
+      <ol>
+        <li>اكتب عملية ضرب تعبر عن التغير الكلي في الحرارة، ثم احسبه.<span class="line long"></span></li>
+        <li>ما هي درجة الحرارة بعد 5 ساعات ؟<span class="line long"></span></li>
+        <li>لو استمر الانخفاض بنفس المعدل، بعد كم ساعة من الساعة 6 صباحا تصل الحرارة إلى −8°C ؟ (استعمل القسمة)<span class="line long"></span></li>
+      </ol></div></div>
+
+    <div class="ex"><span class="num">8</span><span class="type">تفكير وإنتاج</span>
+      <div><ol>
+        <li>دون حساب، ما إشارة جداء يضم 7 عوامل سالبة و4 عوامل موجبة ؟ علل جوابك.<span class="line long"></span></li>
+        <li>احسب D = (−1) × (−2) × (−3) × (−4) × (−5).<span class="line long"></span></li>
+        <li>إذا كان a × b موجبا و a سالبا، ما إشارة b ؟ علل.<span class="line long"></span></li>
+        <li>اخترع وضعية من الحياة اليومية تعبر عن العملية (−3) × (+4)، ثم اكتب حلها.<span class="line long"></span><span class="line long"></span></li>
+      </ol></div></div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> الجواب : +15. التعليل : العددان سالبان (نفس الإشارة) إذن الجداء موجب، و 3 × 5 = 15.</div>
+      <div class="ans"><b class="n">2)</b> (1) صحيح : نفس الإشارة فالجداء موجب و 7 × 2 = 14. (2) خطأ : إشارتان مختلفتان، الصحيح (+9) ÷ (−3) = −3. (3) صحيح : ثلاثة عوامل سالبة (عدد فردي) فالجداء سالب و 2 × 3 × 4 = 24. (4) خطأ : نفس الإشارة، الصحيح (−10) ÷ (−5) = +2. (5) صحيح : كل عدد ضرب في 0 يعطي 0.</div>
+      <div class="ans"><b class="n">3)</b> (1) −7 لأن (−6) × (−7) = +42. (2) −4 لأن (+8) × (−4) = −32. (3) −5 لأن (−45) ÷ (−5) = +9. (4) −36 لأن (−36) ÷ (+4) = −9. (العدد +7 زائد ولا يستعمل.)</div>
+      <div class="ans"><b class="n">4)</b> (−2) × (+9) ← −18 ؛ (−12) ÷ (−4) ← +3 ؛ (−5) × (−5) ← +25 ؛ (+20) ÷ (−4) ← −5.</div>
+      <div class="ans"><b class="n">5)</b> السطر 1 : −36 و −4. السطر 2 : +75 و +3. السطر 3 : −16 و −4. السطر 4 : +36 و +1.</div>
+      <div class="ans"><b class="n">6)</b> A : ثلاثة عوامل سالبة (فردي) فالإشارة سالبة، 2 × 5 × 1 × 3 = 30، إذن A = −30. B : عاملان سالبان (زوجي) فالإشارة موجبة، 2 × 3 × 4 × 5 = 120، إذن B = +120. C : إشارتان مختلفتان فالخارج سالب، 100 ÷ 25 = 4، إذن C = −4.</div>
+      <div class="ans"><b class="n">7)</b> (1) التغير الكلي = (−3) × 5 = −15، أي انخفاض بـ 15 درجة. (2) الحرارة بعد 5 ساعات = 4 + (−15) = −11°C. (3) الانخفاض المطلوب من +4 إلى −8 هو −8 − 4 = −12 درجة، وعدد الساعات = (−12) ÷ (−3) = +4. إذن بعد 4 ساعات، أي عند الساعة 10 صباحا.</div>
+      <div class="ans"><b class="n">8)</b> (1) العوامل السالبة 7 (عدد فردي) إذن الجداء سالب. (2) D : خمسة عوامل سالبة (فردي) فالإشارة سالبة، 1 × 2 × 3 × 4 × 5 = 120، إذن D = −120. (3) a سالب والجداء موجب، فيجب أن يكون b سالبا (نفس الإشارة). (4) جواب حر مثال : أنفق كل يوم 3 دراهم من مدخراتي (−3) لمدة 4 أيام (+4)، فالتغير = (−3) × (+4) = −12 درهما، أي نقص في مدخراتي بـ 12 درهما.</div>
+    </div>
+  </details>
+
+  <div class="foot">الرياضيات · الأولى إعدادي · مصدر الدرس (AlloSchool)</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

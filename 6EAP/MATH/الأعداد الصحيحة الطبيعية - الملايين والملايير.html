@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأعداد الصحيحة الطبيعية - الملايين والملايير</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2563a8;
+    --accent-dark:#1a4a80;
+    --accent-soft:#e4eefa;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>الأعداد الصحيحة الطبيعية (الملايين والملايير)</h1>
+    <div class="meta">
+      <span class="chip">الرياضيات</span>
+      <span class="chip">السنة السادسة ابتدائي</span>
+      <span class="chip">⏱ 45 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <!-- 1 -->
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      نعرف الأعداد الكبيرة في حياتنا: عدد سكان مدينة، ثمن عمارة، إنتاج مصنع... وكلها أعداد تتجاوز الآلاف، فنستعمل الملايين والملايير. اليوم سنتعلم كيف نقرؤها ونكتبها ونقارنها.
+      <ul>
+        <li>في نهاية الحصة أكون قادرا على تعريف المليون والمليار وكتابتهما بالأرقام.</li>
+        <li>في نهاية الحصة أكون قادرا على استعمال جدول المراتب (الوحدات، الآلاف، الملايين، الملايير) لكتابة عدد كبير وقراءته.</li>
+        <li>في نهاية الحصة أكون قادرا على مقارنة عددين كبيرين وترتيب عدة أعداد.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>1) المليون والمليار</h3>
+    <p><b>المليون</b> هو العدد الذي يلي مباشرة العدد 999 999. إذن: 1 000 000 = ألف ألف.</p>
+    <p><b>المليار</b> هو العدد الذي يلي مباشرة العدد 999 999 999. إذن: 1 000 000 000 = ألف مليون.</p>
+    <div class="exemple"><b>مثال :</b> 999 999 + 1 = 1 000 000 (مليون). و 999 999 999 + 1 = 1 000 000 000 (مليار). المليون يُكتب بواحد وبعده ستة أصفار (7 أرقام)، والمليار يُكتب بواحد وبعده تسعة أصفار (10 أرقام).</div>
+
+    <h3>2) جدول المراتب</h3>
+    <p>نقسم أرقام العدد إلى <b>أصناف</b> من ثلاثة أرقام، بدءا من اليمين: <b>الوحدات البسيطة</b>، ثم <b>الآلاف</b>، ثم <b>الملايين</b>، ثم <b>الملايير</b>. وفي كل صنف ثلاث مراتب: الوحدات، العشرات، المئات.</p>
+    <table class="tbl">
+      <tr><th colspan="3">الملايير</th><th colspan="3">الملايين</th><th colspan="3">الآلاف</th><th colspan="3">الوحدات البسيطة</th></tr>
+      <tr><th>مئات</th><th>عشرات</th><th>وحدات</th><th>مئات</th><th>عشرات</th><th>وحدات</th><th>مئات</th><th>عشرات</th><th>وحدات</th><th>مئات</th><th>عشرات</th><th>وحدات</th></tr>
+      <tr><td>7</td><td>3</td><td>5</td><td>9</td><td>0</td><td>6</td><td>9</td><td>5</td><td>3</td><td>1</td><td>4</td><td>6</td></tr>
+    </table>
+    <div class="exemple"><b>مثال 1 :</b> العدد 735 906 953 146 يُقرأ: سبعمائة وخمسة وثلاثون مليارا وتسعمائة وستة ملايين وتسعمائة وثلاثة وخمسون ألفا ومائة وستة وأربعون.</div>
+    <div class="exemple"><b>مثال 2 :</b> العدد 48 305 027 يتكون من ثلاثة أصناف: 48 مليونا و305 آلاف و27 وحدة. يُقرأ: ثمانية وأربعون مليونا وثلاثمائة وخمسة آلاف وسبعة وعشرون.</div>
+
+    <div class="retiens"><b class="lbl">💡 للتعمق أكثر :</b> قيمة الرقم تتغير بحسب مرتبته. في العدد 735 906 953 146 الرقم 9 يظهر مرتين: الأول في صنف الملايين (مئات الملايين) وقيمته 900 000 000، والثاني في صنف الآلاف (مئات الآلاف) وقيمته 900 000. وكذلك كل صنف جديد يساوي ألف مرة الصنف الذي قبله: 1 000 × 1 000 = 1 000 000 و 1 000 × 1 000 000 = 1 000 000 000.</div>
+
+    <h3>3) مقارنة الأعداد</h3>
+    <p>• إذا اختلف عدد الأرقام، فالعدد الأصغر هو الذي له أقل عدد من الأرقام.</p>
+    <p>• إذا تساوى عدد الأرقام، نقارن الأرقام بدءا من اليسار، والعدد الأكبر هو الذي رقمه أكبر عند أول اختلاف.</p>
+    <div class="exemple"><b>مثال 1 :</b> 97 889 له 5 أرقام و3 072 542 له 7 أرقام، إذن 97 889 &lt; 3 072 542.</div>
+    <div class="exemple"><b>مثال 2 :</b> 654 236 123 و654 235 254 لهما 9 أرقام. الأرقام متساوية إلى أن نصل إلى رقم الآلاف: 6 &gt; 5، إذن 654 236 123 &gt; 654 235 254.</div>
+
+    <div class="retiens"><b class="lbl">💡 أتذكر :</b> المليون = ألف ألف = 1 000 000. المليار = ألف مليون = 1 000 000 000. نقرأ العدد صنفا صنفا من اليسار إلى اليمين مع ذكر اسم كل صنف. وللمقارنة: نعدّ الأرقام أولا، ثم نقارن من اليسار.</div>
+  </section>
+
+  <!-- 3 -->
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>المادة :</b> بطاقات صغيرة مكتوب على كل واحدة رقم من 0 إلى 9، ورقة كبيرة مرسوم عليها جدول المراتب (الملايين والآلاف والوحدات)، قلم.</p>
+      <ol>
+        <li>يسحب كل تلميذ سبع بطاقات عشوائيا من دون أن ينظر إليها.</li>
+        <li>يضع البطاقات في جدول المراتب ليكوّن عددا من سبعة أرقام (لا يضع الصفر في أقصى اليسار).</li>
+        <li>يكتب العدد مفصولا بمسافات بين الأصناف، ثم يقرؤه بصوت مرتفع لزميله.</li>
+        <li>يسحب الزميلان بطاقاتهما ويقارنان العددين ويكتبان العلامة &lt; أو &gt;، ثم يشرحان السبب.</li>
+        <li>يرتب الفريق أعداد القسم الثلاثة الأولى من الأصغر إلى الأكبر على السبورة.</li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 4 -->
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span>
+      <div>العدد «ثلاثة ملايين واثنان وسبعون ألفا وخمسمائة واثنان وأربعون» يُكتب:
+        <div><span class="box-sq"></span> 3 720 542</div>
+        <div><span class="box-sq"></span> 3 072 542</div>
+        <div><span class="box-sq"></span> 30 072 542</div>
+      </div></div>
+
+    <div class="ex"><span class="num">2</span><span class="type">صحيح أم خطأ (صحح الجمل الخاطئة)</span>
+      <div><ol>
+        <li>المليون هو ألف ألف. (صحيح / خطأ) <span class="line"></span></li>
+        <li>المليار هو العدد الذي يلي مباشرة 99 999 999. (صحيح / خطأ) <span class="line"></span></li>
+        <li>97 889 &lt; 3 072 542. (صحيح / خطأ) <span class="line"></span></li>
+        <li>654 236 123 &lt; 654 235 254. (صحيح / خطأ) <span class="line"></span></li>
+        <li>العدد 1 000 000 000 يتكون من 10 أرقام. (صحيح / خطأ) <span class="line"></span></li>
+      </ol></div></div>
+
+    <div class="ex"><span class="num">3</span><span class="type">أكمل (باستعمال المقترحات)</span>
+      <div>في العدد 735 906 953 146:
+        <div class="bank">735 &nbsp;·&nbsp; 906 &nbsp;·&nbsp; 953 &nbsp;·&nbsp; 9 &nbsp;·&nbsp; 0 &nbsp;·&nbsp; 5</div>
+        <ol>
+          <li>صنف الملايير هو <span class="line"></span></li>
+          <li>صنف الملايين هو <span class="line"></span></li>
+          <li>صنف الآلاف هو <span class="line"></span></li>
+          <li>رقم مئات الآلاف هو <span class="line"></span></li>
+          <li>رقم عشرات الملايين هو <span class="line"></span></li>
+          <li>رقم وحدات الملايير هو <span class="line"></span></li>
+        </ol></div></div>
+
+    <div class="ex"><span class="num">4</span><span class="type">اربط كل عدد بكتابته بالحروف</span>
+      <div>
+        <table class="tbl">
+          <tr><th>الأعداد</th><th>الكتابة بالحروف</th></tr>
+          <tr><td>(1) 2 000 000</td><td>(أ) ثلاثة ملايير</td></tr>
+          <tr><td>(2) 1 000 000 000</td><td>(ب) خمسة ملايين</td></tr>
+          <tr><td>(3) 5 000 000</td><td>(ج) مليار</td></tr>
+          <tr><td>(4) 3 000 000 000</td><td>(د) مليونان</td></tr>
+        </table>
+        (1) ← <span class="line" style="min-width:50px"></span> &nbsp; (2) ← <span class="line" style="min-width:50px"></span> &nbsp; (3) ← <span class="line" style="min-width:50px"></span> &nbsp; (4) ← <span class="line" style="min-width:50px"></span>
+      </div></div>
+
+    <div class="ex"><span class="num">5</span><span class="type">جدول المراتب</span>
+      <div>اكتب كل عدد في جدول المراتب (اترك الخانة فارغة إن لم يكن الصنف موجودا):
+        <table class="tbl">
+          <tr><th>العدد</th><th>الملايير</th><th>الملايين</th><th>الآلاف</th><th>الوحدات البسيطة</th></tr>
+          <tr><td>7 408 019</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>52 060 300</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+          <tr><td>3 500 000 000</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+        </table></div></div>
+
+    <div class="ex"><span class="num">6</span><span class="type">إجابة قصيرة: المقارنة والترتيب</span>
+      <div>
+        <p>أ) ضع العلامة المناسبة (&lt; أو &gt;):</p>
+        <ul>
+          <li>8 905 412 <span class="line" style="min-width:40px"></span> 8 950 412</li>
+          <li>45 678 901 <span class="line" style="min-width:40px"></span> 4 567 890</li>
+          <li>2 301 457 890 <span class="line" style="min-width:40px"></span> 2 301 457 809</li>
+        </ul>
+        <p>ب) رتب الأعداد التالية من الأصغر إلى الأكبر: 3 405 120 ؛ 340 512 ؛ 3 450 120 ؛ 34 051 200</p>
+        <span class="line long"></span>
+      </div></div>
+
+    <div class="ex"><span class="num">7</span><span class="type">وضعية مسألة</span>
+      <div>أنتج مصنع للعصير 2 450 000 قنينة في شهر يناير و2 540 000 قنينة في شهر فبراير. ثم قال مدير المصنع: «رأسمال شركتنا مليار درهم».
+        <ol>
+          <li>اكتب العددين 2 450 000 و2 540 000 بالحروف.</li>
+          <li>في أي شهر أنتج المصنع أكثر؟ علل جوابك.</li>
+          <li>كم مليونا يوجد في مليار درهم؟</li>
+        </ol>
+        <span class="line long"></span><span class="line long"></span></div></div>
+
+    <div class="ex"><span class="num">8</span><span class="type">إنتاج وتفكير</span>
+      <div>لديك الأرقام: 4 ، 0 ، 8 ، 3 ، 6 ، 1 ، 9 ، 5 . استعمل كل رقم مرة واحدة فقط.
+        <ol>
+          <li>كوّن أكبر عدد ممكن من ثمانية أرقام واكتبه بالحروف.</li>
+          <li>كوّن أصغر عدد ممكن من ثمانية أرقام (لا يبدأ بالصفر).</li>
+          <li>اشرح بجملة كيف اخترت الرقم الأول في كل عدد.</li>
+        </ol>
+        <span class="line long"></span><span class="line long"></span></div></div>
+  </section>
+
+  <!-- 5 -->
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> الجواب الصحيح: 3 072 542. نكتب «3» للملايين، ثم «072» للآلاف (اثنان وسبعون ألفا، ونضع صفرا في مرتبة المئات)، ثم «542» للوحدات.</div>
+      <div class="ans"><b class="n">2)</b> 1) صحيح. 2) خطأ، المليار يلي مباشرة 999 999 999. 3) صحيح (5 أرقام أقل من 7 أرقام). 4) خطأ، 654 236 123 &gt; 654 235 254 لأن 6 &gt; 5 في مرتبة الآلاف. 5) صحيح: واحد وبعده تسعة أصفار، أي 10 أرقام.</div>
+      <div class="ans"><b class="n">3)</b> 1) 735 &nbsp; 2) 906 &nbsp; 3) 953 &nbsp; 4) 9 (في 953 رقم المئات هو 9) &nbsp; 5) 0 (في 906 رقم العشرات هو 0) &nbsp; 6) 5 (في 735 رقم الوحدات هو 5).</div>
+      <div class="ans"><b class="n">4)</b> (1) ← (د) ، (2) ← (ج) ، (3) ← (ب) ، (4) ← (أ).</div>
+      <div class="ans"><b class="n">5)</b> 7 408 019: الملايين 7 ، الآلاف 408 ، الوحدات 019. &nbsp;|&nbsp; 52 060 300: الملايين 52 ، الآلاف 060 ، الوحدات 300. &nbsp;|&nbsp; 3 500 000 000: الملايير 3 ، الملايين 500 ، الآلاف 000 ، الوحدات 000.</div>
+      <div class="ans"><b class="n">6)</b> أ) 8 905 412 &lt; 8 950 412 (نقارن 0 و5 في مرتبة عشرات الآلاف: 0 &lt; 5). 45 678 901 &gt; 4 567 890 (8 أرقام مقابل 7 أرقام). 2 301 457 890 &gt; 2 301 457 809 (في مرتبة العشرات 9 &gt; 0). <br>ب) عدد الأرقام: 340 512 (6)، 3 405 120 (7)، 3 450 120 (7)، 34 051 200 (8). وبين العددين ذوي 7 أرقام: 405 &lt; 450. الترتيب: 340 512 &lt; 3 405 120 &lt; 3 450 120 &lt; 34 051 200.</div>
+      <div class="ans"><b class="n">7)</b> 1) 2 450 000: مليونان وأربعمائة وخمسون ألفا. 2 540 000: مليونان وخمسمائة وأربعون ألفا. <br>2) لهما العدد نفسه من الأرقام (7)، والأرقام متساوية في الملايين (2)، ثم نقارن مئات الآلاف: 5 &gt; 4، إذن 2 540 000 &gt; 2 450 000، والمصنع أنتج أكثر في فبراير. <br>3) المليار = ألف مليون، إذن في مليار درهم 1 000 مليون (ألف مليون).</div>
+      <div class="ans"><b class="n">8)</b> 1) أكبر عدد: 98 654 310، يُقرأ: ثمانية وتسعون مليونا وستمائة وأربعة وخمسون ألفا وثلاثمائة وعشرة. <br>2) أصغر عدد: 10 345 689. <br>3) للأكبر نبدأ بأكبر رقم (9) ثم ننزل ترتيبا (8، 6، 5، 4، 3، 1، 0). وللأصغر لا نبدأ بالصفر لأنه لا قيمة له في أقصى اليسار، فنبدأ بأصغر رقم غير الصفر وهو 1، ثم نضع 0، ثم الأرقام من الأصغر إلى الأكبر (3، 4، 5، 6، 8، 9).</div>
+    </div>
+  </details>
+
+  <div class="foot">الرياضيات · السنة السادسة ابتدائي · مصدر الدرس: AlloSchool</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

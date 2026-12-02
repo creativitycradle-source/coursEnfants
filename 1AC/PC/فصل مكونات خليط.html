@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>فصل مكونات خليط</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2e8b57;
+    --accent-dark:#1f6b41;
+    --accent-soft:#e3f4ea;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#7bb661;
+    --green-soft:#eef7e6;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>فصل مكونات خليط</h1>
+    <div class="meta">
+      <span class="chip">الفيزياء والكيمياء</span>
+      <span class="chip">الأولى إعدادي</span>
+      <span class="chip">⏱ 55 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      الماء العكر، وماء البحر، وخليط الزيت والماء... كلها خلائط في حياتنا اليومية. كيف يمكننا أن نفصل مكوناتها بعضها عن بعض؟
+      <ul>
+        <li>في نهاية الحصة أكون قادرا على وصف تقنية الترويق (décantation) وتقنية الترشيح (filtration) واستعمالهما.</li>
+        <li>في نهاية الحصة أكون قادرا على وصف التقطير (distillation) وتسمية عناصر التركيب التجريبي.</li>
+        <li>في نهاية الحصة أكون قادرا على اختيار التقنية المناسبة لفصل خليط معين.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>1) الترويق (La décantation)</h3>
+    <p><b>التعريف:</b> الترويق تقنية تمكّن من فصل سائل عن دقائق صلبة عالقة فيه، وذلك بترك الخليط ساكنا مدة من الزمن لتترسب الدقائق الصلبة في القاع.</p>
+    <p><b>الخليط:</b> ماء مع تراب (الماء العكر). نرى دقائق التراب بالعين المجردة، فهو خليط غير متجانس. <b>الأدوات:</b> إناء زجاجي (كأس) فقط. <b>الطريقة:</b> نترك الخليط ساكنا.</p>
+    <p><b>الملاحظة:</b> يترسب التراب في قاع الإناء لأن دقائقه أكثر كثافة من الماء فتسقط بفعل وزنها، ويصبح الماء أكثر صفاء لكنه يبقى عكرا قليلا لأن الدقائق الأخف تظل عالقة. إذن الترويق يفصل الدقائق جزئيا فقط.</p>
+    <div class="exemple"><b>مثال :</b> خليط الماء والرمل: بعد الترويق نحصل على ماء صافٍ لأن حبات الرمل ثقيلة وتترسب كلها بسرعة.</div>
+    <p><b>فصل سائلين غير قابلين للامتزاج (الماء والزيت):</b> نصب الخليط في <b>أنبوب الترويق</b> (ampoule à décanter) ونتركه ساكنا فيتشكل طبقتان. نفتح الصنبور ونسكب الماء (الطبقة السفلى) في كأس إلى أن نصل إلى حدّ الفصل بين السائلين، ويبقى الزيت (الطبقة العليا) في الأنبوب.</p>
+    <div class="exemple"><b>مثال :</b> خليط الزيت والخل أو الزيت والماء في المطبخ: يطفو الزيت فوق السائل الآخر لأنه أقل كثافة منه، ويمكن فصلهما بأنبوب الترويق.</div>
+
+    <h3>2) الترشيح (La filtration)</h3>
+    <p><b>التعريف:</b> الترشيح تقنية تمكّن من فصل الدقائق الصلبة العالقة في سائل عن هذا السائل بتمريره عبر مرشح (ورق الترشيح).</p>
+    <p><b>الأدوات:</b> كأس يحتوي الخليط، قمع به ورق الترشيح، وإرلنماير (Erlenmeyer) أو كأس لتجميع السائل المرشح. <b>الطريقة:</b> نصب الخليط ببطء في المرشح.</p>
+    <p><b>الملاحظة:</b> يحتفظ المرشح بدقائق التراب الصلبة، ويمر السائل (الرشاحة) خاليا من الدقائق الصلبة العالقة، فنحصل على سائل متجانس.</p>
+    <div class="exemple"><b>مثال :</b> مصفاة القهوة أو الشاي تحبس الأوراق والحبيبات وتترك السائل يمر.</div>
+    <p>غالبا ما نقوم بالترويق قبل الترشيح لإزالة أكبر عدد من الدقائق أولا حتى لا يُسدّ المرشح بسرعة. وتتوقف نجاعة المرشح على سعة ثقوبه.</p>
+
+    <h3>3) التقطير (La distillation)</h3>
+    <p><b>التعريف:</b> التقطير تقنية تمكّن من فصل سائل عن المواد المذابة فيه، وذلك بتسخين الخليط إلى درجة الغليان ثم تكثيف البخار المتصاعد.</p>
+    <table class="tbl">
+      <tr><th>عنصر التركيب التجريبي</th><th>دوره</th></tr>
+      <tr><td>مسخّن القنينة (chauffe-ballon)</td><td>تسخين الخليط</td></tr>
+      <tr><td>قنينة مستديرة القعر (ballon)</td><td>تحتوي على الخليط المراد تقطيره</td></tr>
+      <tr><td>مقياس الحرارة</td><td>مراقبة درجة الحرارة أثناء التقطير</td></tr>
+      <tr><td>المبرّد المائي (réfrigérant à eau)</td><td>تبريد البخار وتكثيفه بواسطة ماء بارد يدخل من جهة ويخرج من جهة أخرى</td></tr>
+      <tr><td>المقطَّر (distillat)</td><td>السائل المجمّع بعد التبريد</td></tr>
+    </table>
+    <p><b>المبدأ:</b> نسخّن الخليط إلى الغليان، فيتبخر الماء وتبقى المواد المذابة في القنينة. يمر البخار في المبرّد فيبرد ويتحول إلى قطرات سائلة تُجمع في المقطَّر. النتيجة: تبقى المواد الصلبة المذابة في القنينة، ونحصل على ماء شبه خالص يسمى <b>الماء المقطر</b> (eau distillée).</p>
+    <div class="exemple"><b>مثال :</b> تقطير ماء البحر: يتبخر الماء ويتكثف في المبرّد، ويبقى الملح في القنينة. نحصل بذلك على ماء عذب.</div>
+
+    <div class="retiens"><b class="lbl">💡 أتذكر :</b> الترويق يفصل الدقائق الصلبة الثقيلة (أو سائلين غير ممتزجين) بالترسيب. الترشيح يفصل الدقائق الصلبة العالقة بمرشح. التقطير يفصل سائلا عن المواد المذابة فيه بالتبخر ثم التكثيف. الماء المقطر هو ما نحصل عليه بتقطير الماء.</div>
+
+    <div class="retiens" style="background:var(--accent-soft);border-color:var(--accent)"><b class="lbl" style="color:var(--accent-dark)">🔍 للتعمق أكثر :</b> لا يمكن فصل الملح المذاب في الماء بالترشيح لأن دقائق الملح المذاب صغيرة جدا وتمر عبر ثقوب المرشح. أما الماء العكر فيمكن معالجته بسلسلة: تصفيق ثم ترشيح، وهي أيضا من مراحل معالجة مياه الشرب. وحتى المقطَّر لا يكون خالصا تماما في المختبر العادي، لذلك نقول «شبه خالص».</div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>المادة :</b> ماء، تراب أو رمل، كأسان، قمع، ورق الترشيح، إرلنماير (أو كأس ثالث)، ملعقة.</p>
+      <ol>
+        <li>نضع ملعقتين من التراب في كأس به ماء ونحرّك جيدا، ثم نترك الخليط ساكنا خمس دقائق ونسجل ملاحظاتنا (أين يوجد التراب؟ هل الماء صافٍ؟).</li>
+        <li>نركّب ورق الترشيح في القمع ونضعه فوق الإرلنماير.</li>
+        <li>نصب الخليط ببطء في المرشح دون تحريك الراسب، ونراقب السائل المتجمع في الإرلنماير.</li>
+        <li>نقارن بين الماء قبل الترويق وبعد الترويق وبعد الترشيح، ونكتب استنتاجنا.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span>
+      <div>التقنية التي تمكّن من فصل الملح المذاب عن الماء هي :
+        <div><span class="box-sq"></span>الترويق</div>
+        <div><span class="box-sq"></span>الترشيح</div>
+        <div><span class="box-sq"></span>التقطير</div>
+      </div></div>
+
+    <div class="ex"><span class="num">2</span><span class="type">صحيح أم خطأ</span>
+      <div>اكتب «صحيح» أو «خطأ» وصحّح الجملة الخاطئة :
+        <ol>
+          <li>يمر السائل عبر ورق الترشيح وتبقى الدقائق الصلبة العالقة فيه. <span class="line"></span></li>
+          <li>يفصل الترويق بين الماء والملح المذاب فيه. <span class="line"></span></li>
+          <li>الماء المقطر ماء شبه خالص. <span class="line"></span></li>
+        </ol>
+        <span class="line long"></span>
+      </div></div>
+
+    <div class="ex"><span class="num">3</span><span class="type">إتمام الفراغات</span>
+      <div>أكمل الجمل بما يناسب :
+        <div class="bank">التكثيف — الغليان — المبرّد — الترسيب — المرشح</div>
+        <ol>
+          <li>في الترويق، تتم عملية فصل الدقائق الصلبة عن السائل عن طريق <span class="line"></span>.</li>
+          <li>يحتفظ <span class="line"></span> بالدقائق الصلبة العالقة.</li>
+          <li>في التقطير، نسخّن الخليط إلى درجة <span class="line"></span> ثم يحدث <span class="line"></span> للبخار داخل <span class="line"></span>.</li>
+        </ol>
+      </div></div>
+
+    <div class="ex"><span class="num">4</span><span class="type">ربط</span>
+      <div>صِل كل خليط بالتقنية الأنسب لفصل مكوناته (اكتب الحرف المناسب) :
+        <ol>
+          <li>الماء والزيت <span class="line"></span></li>
+          <li>ماء البحر (ملح مذاب) <span class="line"></span></li>
+          <li>الماء والرمل بعد الترسيب (للحصول على ماء صافٍ تماما) <span class="line"></span></li>
+        </ol>
+        أ) الترشيح &nbsp; ب) التقطير &nbsp; ج) أنبوب الترويق
+      </div></div>
+
+    <div class="ex"><span class="num">5</span><span class="type">جدول</span>
+      <div>أتمم الجدول :
+        <table class="tbl">
+          <tr><th>التقنية</th><th>الأدوات</th><th>ما الذي تفصله؟</th></tr>
+          <tr><td>الترويق</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+          <tr><td>الترشيح</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+          <tr><td>التقطير</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+        </table>
+      </div></div>
+
+    <div class="ex"><span class="num">6</span><span class="type">إجابة قصيرة</span>
+      <div>لماذا نقوم عادة بالترويق قبل الترشيح؟ وما سبب بقاء الماء عكرا قليلا بعد الترويق؟
+        <span class="line long"></span><span class="line long"></span>
+      </div></div>
+
+    <div class="ex"><span class="num">7</span><span class="type">وضعية مشكلة</span>
+      <div>سقطت ملعقة ملح وقليل من التراب في كأس ماء. تريد أن تحصل على ماء صافٍ ثم على الماء المقطر.
+        <ol>
+          <li>صف التقنيات التي ستستعملها مرتبة (مع التعليل).</li>
+          <li>ماذا سيبقى في المرشح؟ وماذا سيبقى في قنينة التقطير؟</li>
+        </ol>
+        <span class="line long"></span><span class="line long"></span><span class="line long"></span>
+      </div></div>
+
+    <div class="ex"><span class="num">8</span><span class="type">إنتاج</span>
+      <div>تريد فصل مكونات خليط من الزيت والماء والرمل. اقترح بروتوكولا تجريبيا في 3 خطوات على الأقل، مع ذكر الأدوات المستعملة في كل خطوة. ثم ارسم تخطيطا بسيطا لأنبوب الترويق مع وضع الزيت والماء في مكانيهما.
+        <span class="line long"></span><span class="line long"></span><span class="line long"></span><span class="line long"></span>
+      </div></div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> التقطير. لأن الملح المذاب لا يمكن حجزه بالمرشح ولا يترسب، بينما يتبخر الماء في التقطير ويبقى الملح في القنينة.</div>
+      <div class="ans"><b class="n">2)</b> (1) خطأ: يمر السائل عبر ورق الترشيح وتبقى الدقائق الصلبة في المرشح. (2) خطأ: الترويق لا يفصل المواد المذابة، والتقطير هو الذي يفصل الملح عن الماء. (3) صحيح.</div>
+      <div class="ans"><b class="n">3)</b> (1) الترسيب. (2) المرشح. (3) الغليان، التكثيف، المبرّد.</div>
+      <div class="ans"><b class="n">4)</b> (1) ج: سائلان غير ممتزجين، يفصلهما أنبوب الترويق. (2) ب: ملح مذاب يُفصل بالتقطير. (3) أ: الترشيح يزيل الدقائق الصغيرة العالقة بعد الترويق.</div>
+      <div class="ans"><b class="n">5)</b> الترويق: كأس أو أنبوب الترويق، يفصل الدقائق الصلبة الثقيلة عن السائل (جزئيا) أو سائلين غير ممتزجين. الترشيح: قمع وورق ترشيح وإرلنماير، يفصل الدقائق الصلبة العالقة عن السائل. التقطير: مسخّن، قنينة، مقياس حرارة، مبرّد مائي، وعاء لجمع المقطَّر، يفصل سائلا عن المواد المذابة فيه.</div>
+      <div class="ans"><b class="n">6)</b> نصفّق أولا لأن الترويق يزيل أغلب الدقائق الثقيلة، فلا يُسدّ ثقب المرشح بسرعة ويكون الترشيح أسهل وأسرع. يبقى الماء عكرا قليلا لأن الدقائق الأخف والأصغر تظل عالقة ولا تترسب بسهولة، فنحتاج إلى الترشيح لإزالتها.</div>
+      <div class="ans"><b class="n">7)</b> (1) نترك الخليط ساكنا (تصفيق) ليترسب التراب، ثم نرشحه فنحصل على سائل خالٍ من التراب، لكن الملح يظل مذابا فيه لأنه يمر عبر المرشح. (2) نقطّر هذا السائل: نسخنه في القنينة فيتبخر الماء ويتكثف في المبرّد ونجمعه في المقطَّر (ماء مقطر). في المرشح يبقى التراب، وفي قنينة التقطير يبقى الملح.</div>
+      <div class="ans"><b class="n">8)</b> نموذج للإجابة: (1) ترشيح الخليط بقمع وورق الترشيح، فيبقى الرمل في المرشح ونحصل على خليط الزيت والماء. (2) نصب هذا الخليط في أنبوب الترويق ونتركه ساكنا حتى ينفصل السائلان. (3) نفتح الصنبور فنجمع الماء (الطبقة السفلى) في كأس، ونبقي الزيت (الطبقة العليا) في الأنبوب. التخطيط: أنبوب على شكل كمثرى، الزيت في الأعلى والماء في الأسفل قرب الصنبور.</div>
+    </div>
+  </details>
+
+  <div class="foot">الفيزياء والكيمياء · الأولى إعدادي · مصدر الدرس: AlloSchool</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

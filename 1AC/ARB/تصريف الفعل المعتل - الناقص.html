@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تصريف الفعل المعتل - الناقص</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#7b4bb0;
+    --accent-dark:#5a3485;
+    --accent-soft:#f0e8fa;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>تصريف الفعل المعتل - الناقص</h1>
+    <div class="meta">
+      <span class="chip">اللغة العربية</span>
+      <span class="chip">الأولى إعدادي (1AC)</span>
+      <span class="chip">⏱ 55 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      نعرف أن بعض الأفعال تنتهي بحرف علّة (ا، و، ي)، وهذه الأفعال تتغيّر نهايتها عند إسنادها إلى الضمائر. سنتعلّم كيف نصرّفها دون خطأ.
+      <ul>
+        <li>في نهاية الحصة أكون قادرا على تعريف الفعل الناقص والتمييز بينه وبين غيره من الأفعال.</li>
+        <li>في نهاية الحصة أكون قادرا على تصريف الفعل الناقص في الماضي مع جميع الضمائر.</li>
+        <li>في نهاية الحصة أكون قادرا على تصريف الفعل الناقص في المضارع والأمر وضبط آخره بالشكل الصحيح.</li>
+        <li>في نهاية الحصة أكون قادرا على توظيف أفعال ناقصة مصرَّفة في جمل وفقرة قصيرة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>1) تعريف الفعل الناقص</h3>
+    <p>الفعل الناقص هو فعل معتلّ يكون <b>حرفه الأخير (اللام)</b> حرفَ علّة: ألفا (ا) أو واوا (و) أو ياء (ي). وللتعرّف إلى أصل الألف نردّ الفعل إلى المضارع أو إلى ضمير المتكلم.</p>
+    <div class="exemple"><b>مثال :</b> رَمَى (أصل الألف ياء: رَمَيْتُ، يَرْمِي) · دَعَا (أصل الألف واو: دَعَوْتُ، يَدْعُو) · نَسِيَ (آخره ياء: نَسِيتُ، يَنْسَى).</div>
+    <div class="exemple"><b>مثال :</b> سَعَى (سَعَيْتُ، يَسْعَى) · غَزَا (غَزَوْتُ، يَغْزُو) · رَضِيَ (رَضِيتُ، يَرْضَى). نلاحظ أن الفعل يبقى ناقصا ما دام آخره حرف علّة.</div>
+
+    <h3>2) الفعل الماضي</h3>
+    <table class="tbl">
+      <tr><th>الإسناد إلى</th><th>القاعدة</th><th>أمثلة</th></tr>
+      <tr><td>واو الجماعة</td><td>يُحذف حرف العلّة الأخير؛ إن كان ألفا بقيت الفتحة قبل الواو، وإن كان واوا أو ياء ضُمّ ما قبل الواو</td><td>دَعَوْا · رَمَوْا · نَسُوا · رَضُوا</td></tr>
+      <tr><td>تاء التأنيث الساكنة</td><td>تُحذف الألف، وتبقى الياء والواو</td><td>رَمَتْ · دَعَتْ · نَسِيَتْ</td></tr>
+      <tr><td>تاء الفاعل، نا، نون النسوة</td><td>تعود الألف إلى أصلها (واو أو ياء)</td><td>رَمَيْتُ · دَعَوْنَا · رَمَيْنَ</td></tr>
+      <tr><td>ألف الاثنين</td><td>تعود الألف إلى أصلها، وتبقى الياء</td><td>رَمَيَا · دَعَوَا · نَسِيَا</td></tr>
+    </table>
+
+    <h3>3) الفعل المضارع والأمر</h3>
+    <table class="tbl">
+      <tr><th>الضمير</th><th>يَرْمِي</th><th>يَدْعُو</th><th>يَنْسَى</th></tr>
+      <tr><td>هو</td><td>يَرْمِي</td><td>يَدْعُو</td><td>يَنْسَى</td></tr>
+      <tr><td>هما</td><td>يَرْمِيَانِ</td><td>يَدْعُوَانِ</td><td>يَنْسَيَانِ</td></tr>
+      <tr><td>هم</td><td>يَرْمُونَ</td><td>يَدْعُونَ</td><td>يَنْسَوْنَ</td></tr>
+      <tr><td>هنّ</td><td>يَرْمِينَ</td><td>يَدْعُونَ</td><td>يَنْسَيْنَ</td></tr>
+      <tr><td>أنتِ</td><td>تَرْمِينَ</td><td>تَدْعِينَ</td><td>تَنْسَيْنَ</td></tr>
+    </table>
+    <p>مع <b>واو الجماعة وياء المخاطبة</b> يُحذف حرف العلّة الأخير ويُضمّ ما قبل الواو ويُكسر ما قبل الياء (وإن كان المحذوف ألفا بقيت الفتحة: يَنْسَوْنَ، تَنْسَيْنَ). مع <b>ألف الاثنين ونون النسوة</b> تتحوّل الألف إلى ياء، أما الواو والياء فتبقيان.</p>
+    <p><b>الأمر:</b> المذكر: اِرْمِ · ارْمِيَا · ارْمُوا — المؤنث: اِرْمِي · ارْمِيَا · ارْمِينَ. ومن الفعل دَعَا: اُدْعُ · اُدْعُوا · اُدْعِي. ومن نَسِيَ: اِنْسَ · اِنْسَوْا.</p>
+    <div class="retiens"><b class="lbl">💡 أتذكر :</b> الفعل الناقص آخره حرف علّة. في الماضي: تُحذف الألف مع واو الجماعة وتاء التأنيث وتعود إلى أصلها مع باقي الضمائر. في المضارع والأمر: يُحذف حرف العلّة مع واو الجماعة وياء المخاطبة، وتصير الألف ياء مع ألف الاثنين ونون النسوة.</div>
+
+    <div class="exemple" style="border-inline-start-color:var(--accent);background:var(--accent-soft)"><b>للتعمق أكثر :</b> عند الجزم يُحذف حرف العلّة من آخر المضارع: لَمْ يَرْمِ، لَمْ يَدْعُ، لَمْ يَنْسَ. وعند النصب تظهر الفتحة على الياء والواو: لَنْ يَرْمِيَ، لَنْ يَدْعُوَ، وتُقدَّر على الألف: لَنْ يَنْسَى. فتصريف الناقص مرتبط بإعراب المضارع الذي درسناه سابقا.</div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>المادة :</b> بطاقات صغيرة، قلم، ورقة كبيرة مقسّمة إلى ثلاثة أعمدة (ماضٍ، مضارع، أمر).</p>
+      <ol>
+        <li>اكتب على بطاقات ثلاثة أفعال: رَمَى، دَعَا، نَسِيَ، وعلى بطاقات أخرى ضمائر: هم، هي، أنتِ، نحن، هنّ.</li>
+        <li>اسحب بطاقة فعل وبطاقة ضمير، ثم اكتب صيغة الماضي المناسبة في العمود الأول.</li>
+        <li>صرّف الفعل نفسه في المضارع ثم في الأمر عندما يمكن، وراقب ما يحدث لحرف العلّة الأخير.</li>
+        <li>دوّن ملاحظتك: متى يُحذف حرف العلّة؟ ومتى يعود إلى أصله؟ ثم قارنها مع زميلك.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span>
+      <div>الفعل الناقص هو الفعل الذي: <br>
+      <span class="box-sq"></span> أوله حرف علّة &nbsp; <span class="box-sq"></span> وسطه حرف علّة &nbsp; <span class="box-sq"></span> آخره حرف علّة &nbsp; <span class="box-sq"></span> فيه همزة</div></div>
+
+    <div class="ex"><span class="num">2</span><span class="type">صحيح أم خطأ (مع تصحيح الخطأ)</span>
+      <div><ol>
+        <li>(&nbsp;&nbsp;) الفعل «كَتَبَ» فعل ناقص. <span class="line"></span></li>
+        <li>(&nbsp;&nbsp;) نقول: «هُمْ رَمَوْا» بحذف الألف مع واو الجماعة. <span class="line"></span></li>
+        <li>(&nbsp;&nbsp;) نقول: «هِيَ دَعَاتْ». <span class="line"></span></li>
+      </ol></div></div>
+
+    <div class="ex"><span class="num">3</span><span class="type">أكمل بالصيغة المناسبة</span>
+      <div class="bank">رَمَيْتُ — دَعَوْا — رَمَتْ — نَسُوا</div>
+      <div><ol>
+        <li>الطفلان الماهران ........ إلى الصلاة. (دعا)</li>
+        <li>أنا ........ الكرة إلى زميلي.</li>
+        <li>البنت ........ الحجر في الماء.</li>
+        <li>التلاميذ ........ الدرس. (نسي)</li>
+      </ol></div></div>
+
+    <div class="ex"><span class="num">4</span><span class="type">ربط</span>
+      <div>اربط كل صيغة بالضمير المناسب:
+      <table class="tbl"><tr><th>الصيغة</th><th>الضمير</th></tr>
+      <tr><td>تَرْمِينَ</td><td>هُمْ</td></tr>
+      <tr><td>يَرْمُونَ</td><td>أَنْتِ</td></tr>
+      <tr><td>يَرْمِيَانِ</td><td>هُمَا</td></tr></table></div></div>
+
+    <div class="ex"><span class="num">5</span><span class="type">جدول</span>
+      <div>أكمل الجدول:
+      <table class="tbl"><tr><th>الفعل</th><th>الماضي مع (أنا)</th><th>المضارع مع (هم)</th></tr>
+      <tr><td>سَعَى</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+      <tr><td>غَزَا</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+      <tr><td>رَضِيَ</td><td><span class="line"></span></td><td><span class="line"></span></td></tr></table></div></div>
+
+    <div class="ex"><span class="num">6</span><span class="type">إجابة قصيرة</span>
+      <div>صُغ الأمر من الفعل «دَعَا» للمفرد المذكر، ثم للجمع المذكر، ثم للمفردة المؤنثة، واستخرج الفعل الناقص من جملة: «يَسْعَى الطالب إلى العلم». <span class="line long"></span></div></div>
+
+    <div class="ex"><span class="num">7</span><span class="type">وضعية مسألة</span>
+      <div>في حديقة المدرسة قال المعلم لتلاميذه: «الْأَطْفَالُ (يَنْسَى) الْمَاءَ مَفْتُوحًا». لاحظ التلميذ ياسين أن الجملة غير صحيحة نحويا. ما الصيغة الصحيحة للفعل مع «الأطفال»؟ ثم وجّه إلى التلميذات نهيا عن نسيان الماء مفتوحا باستعمال «لا» الناهية. <span class="line long"></span><span class="line long"></span></div></div>
+
+    <div class="ex"><span class="num">8</span><span class="type">إنتاج كتابي</span>
+      <div>اكتب فقرة من 4 جمل تصف فيها عناية فريق مدرستك بالبيئة، واستعمل فيها ثلاثة أفعال ناقصة مختلفة مصرَّفة (واحد في الماضي وواحد في المضارع وواحد في الأمر)، وضع خطا تحتها. <span class="line long"></span><span class="line long"></span><span class="line long"></span></div></div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> آخره حرف علّة. فالفعل الناقص تكون لامه (حرفه الأخير) حرف علّة، مثل رَمَى ودَعَا ونَسِيَ.</div>
+      <div class="ans"><b class="n">2)</b> (1) خطأ: «كَتَبَ» فعل صحيح سالم لأن حروفه كلها صحيحة. (2) صحيح: تُحذف الألف وتبقى الفتحة، فنقول رَمَوْا. (3) خطأ: الصواب «هِيَ دَعَتْ» بحذف الألف مع تاء التأنيث الساكنة.</div>
+      <div class="ans"><b class="n">3)</b> (1) دَعَوْا. (2) رَمَيْتُ. (3) رَمَتْ. (4) نَسُوا. وتفسير ذلك: نحذف الألف مع واو الجماعة وتاء التأنيث ونردّها إلى أصلها مع تاء الفاعل.</div>
+      <div class="ans"><b class="n">4)</b> تَرْمِينَ ← أَنْتِ، يَرْمُونَ ← هُمْ، يَرْمِيَانِ ← هُمَا.</div>
+      <div class="ans"><b class="n">5)</b> سَعَى: سَعَيْتُ / يَسْعَوْنَ. غَزَا: غَزَوْتُ / يَغْزُونَ. رَضِيَ: رَضِيتُ / يَرْضَوْنَ. الألف الأصلية في «سَعَى» ياء، وفي «غَزَا» واو.</div>
+      <div class="ans"><b class="n">6)</b> الأمر من دَعَا: اُدْعُ (للمفرد المذكر)، اُدْعُوا (للجمع المذكر)، اُدْعِي (للمفردة المؤنثة). والفعل الناقص في الجملة: «يَسْعَى» لأن آخره ألف أصلها ياء.</div>
+      <div class="ans"><b class="n">7)</b> الصيغة الصحيحة: «الْأَطْفَالُ يَنْسَوْنَ الْمَاءَ مَفْتُوحًا» لأن الفاعل جمع مذكر فنُسند الفعل إلى واو الجماعة ونحذف الألف ونفتح ما قبل الواو. أما النهي الموجّه إلى التلميذات فيكون: «لَا تَنْسَيْنَ الْمَاءَ مَفْتُوحًا» (مضارع مسند إلى نون النسوة، وتتحول الألف إلى ياء). تُقبل كل إجابة تحترم القاعدة.</div>
+      <div class="ans"><b class="n">8)</b> إنتاج حر يقيَّم بحسب: احترام عدد الجمل (4)، واستعمال ثلاثة أفعال ناقصة مصرَّفة تصريفا سليما، وضبط آخرها. مثال: «رَمَى الْأَطْفَالُ الْأَوْرَاقَ فِي السَّلَّةِ. يَسْعَى الْفَرِيقُ إِلَى مَدْرَسَةٍ نَظِيفَةٍ. يَا أَصْدِقَائِي، اِسْعَوْا إِلَى حِمَايَةِ الْبِيئَةِ.»</div>
+    </div>
+  </details>
+
+  <div class="foot">اللغة العربية · الأولى إعدادي · مصدر الدرس (AlloSchool)</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

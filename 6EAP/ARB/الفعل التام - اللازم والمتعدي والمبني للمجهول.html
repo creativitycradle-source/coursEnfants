@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفعل التام - اللازم والمتعدي والمبني للمجهول</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#7b4bb0;        
+    --accent-dark:#5a3485;
+    --accent-soft:#f0e8fa;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>الفعل التام: اللازم والمتعدي، المبني للمعلوم والمبني للمجهول</h1>
+    <div class="meta">
+      <span class="chip">اللغة العربية</span>
+      <span class="chip">السنة السادسة ابتدائي</span>
+      <span class="chip">⏱ 45 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      الأفعال هي أساس الجملة الفعلية، وبعضها يكتفي بفاعله وبعضها يحتاج إلى مفعول به، وقد نحذف الفاعل فيتغيّر شكل الفعل. في هذه الحصة نتعرّف على هذه الأنواع.
+      <ul>
+        <li>في نهاية الحصة أكون قادرا على التمييز بين الفعل اللازم والفعل المتعدي.</li>
+        <li>في نهاية الحصة أكون قادرا على التمييز بين الفعل المبني للمعلوم والفعل المبني للمجهول.</li>
+        <li>في نهاية الحصة أكون قادرا على تحويل فعل صحيح إلى المبني للمجهول (ماضيا ومضارعا) وإعراب جملة تحتوي على نائب فاعل.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>1) الفعل التام: اللازم والمتعدي</h3>
+    <p>الفعل التام هو الفعل الذي يكتفي بفاعله ليتمّ المعنى أو يحتاج إلى مفعول به. وهو نوعان:</p>
+    <table class="tbl">
+      <tr><th>النوع</th><th>التعريف</th><th>أمثلة</th></tr>
+      <tr><td><b>الفعل اللازم</b></td><td>فعل يكتفي بفاعله ولا يحتاج إلى مفعول به</td><td>نَجَحَ ـ اسْتَيْقَظَ ـ ضَحِكَ</td></tr>
+      <tr><td><b>الفعل المتعدي</b></td><td>فعل لا يتمّ معناه إلا بمفعول به</td><td>أَكَلَ ـ بَاعَ ـ اسْتَعْمَلَ</td></tr>
+    </table>
+    <div class="exemple"><b>مثال :</b> «نَجَحَ التلميذُ» (المعنى تامّ، فالفعل لازم). «أَكَلَ الولدُ التُّفَّاحَةَ» (نسأل: أكل ماذا؟ فالفعل متعدٍّ).</div>
+    <div class="exemple"><b>مثال (2) :</b> «ضَحِكَتِ البنتُ» فعل لازم. «قَطَفَ الفلاحُ الثمارَ» فعل متعدٍّ، لأنّنا نسأل: قطف ماذا؟ والجواب: الثمارَ.</div>
+    <div class="retiens"><b class="lbl">💡 للتعمق أكثر :</b> لمعرفة نوع الفعل نطرح بعد الفاعل سؤال «ماذا؟» أو «مَن؟». إن وجدنا جوابا فالفعل متعدٍّ، وإلا فهو لازم. وقد يتعدّى الفعل إلى مفعولين مثل «وَهَبَ اللهُ الإنسانَ العقلَ».</div>
+
+    <h3>2) المبني للمعلوم والمبني للمجهول</h3>
+    <p>يكون الفعل <b>مبنيا للمعلوم</b> إذا ذُكر فاعله. ويكون <b>مبنيا للمجهول</b> إذا حُذف فاعله وحلّ محلّه <b>نائب الفاعل</b> (وهو مرفوع). ولا نبني للمجهول إلا الفعل المتعدي.</p>
+    <table class="tbl">
+      <tr><th>المبني للمعلوم</th><th>المبني للمجهول</th></tr>
+      <tr><td>جاءَ الولدُ.</td><td>—</td></tr>
+      <tr><td>فَهِمَ التلميذُ الدرسَ.</td><td>فُهِمَ الدرسُ.</td></tr>
+      <tr><td>قَرَأَ الطالبُ الكتابَ.</td><td>قُرِئَ الكتابُ.</td></tr>
+    </table>
+    <div class="exemple"><b>مثال :</b> «كَتَبَ الأستاذُ الدرسَ» ← «كُتِبَ الدرسُ». حُذف الفاعل «الأستاذُ» وصار المفعول به «الدرسُ» نائب فاعل مرفوعا.</div>
+
+    <h3>3) كيف نبني الفعل الصحيح للمجهول؟</h3>
+    <table class="tbl">
+      <tr><th>الزمن</th><th>القاعدة</th><th>أمثلة</th></tr>
+      <tr><td><b>الماضي</b></td><td>نضمّ أوله ونكسر ما قبل آخره</td><td>قَرَأَ ← قُرِئَ ـ سَمِعَ ← سُمِعَ</td></tr>
+      <tr><td><b>المضارع</b></td><td>نضمّ أوله ونفتح ما قبل آخره</td><td>يَسْمَعُ ← يُسْمَعُ ـ يَعْتَمِدُ ← يُعْتَمَدُ</td></tr>
+    </table>
+    <div class="exemple"><b>مثال (2) :</b> يَكْتُبُ ← يُكْتَبُ، وفَتَحَ ← فُتِحَ، ويَفْتَحُ ← يُفْتَحُ.</div>
+
+    <h3>4) الإعراب</h3>
+    <div class="exemple">
+      <b>وَهَبَ اللهُ الإنسانَ العقلَ :</b><br>
+      وَهَبَ: فعل ماضٍ مبني على الفتح. اللهُ: لفظ الجلالة فاعل مرفوع وعلامة رفعه الضمة الظاهرة. الإنسانَ: مفعول به أول منصوب وعلامة نصبه الفتحة الظاهرة. العقلَ: مفعول به ثانٍ منصوب وعلامة نصبه الفتحة الظاهرة.
+    </div>
+    <div class="exemple">
+      <b>خُلِقَ الإنسانُ من تُرابٍ :</b><br>
+      خُلِقَ: فعل ماضٍ مبني للمجهول مبني على الفتح. الإنسانُ: نائب فاعل مرفوع وعلامة رفعه الضمة الظاهرة. من تُرابٍ: جار ومجرور.
+    </div>
+    <div class="retiens"><b class="lbl">💡 أتذكر :</b> الفعل اللازم يكتفي بفاعله، والمتعدي يحتاج إلى مفعول به. في المبني للمجهول يُحذف الفاعل ويحلّ محلّه نائب الفاعل المرفوع. الماضي: ضمّ الأول وكسر ما قبل الآخر، والمضارع: ضمّ الأول وفتح ما قبل الآخر.</div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>المادة :</b> بطاقات صغيرة، قلم، ورقة كبيرة مقسّمة إلى عمودين (مبني للمعلوم / مبني للمجهول).</p>
+      <ol>
+        <li>أكتب على بطاقة جملة فعلية متعدية، مثل: «كَتَبَ الولدُ الرسالةَ».</li>
+        <li>أحدّد الفعل والفاعل والمفعول به، وأضع البطاقة في عمود «المبني للمعلوم».</li>
+        <li>أحذف الفاعل وأغيّر شكل الفعل وأرفع المفعول به: «كُتِبَتِ الرسالةُ»، ثم أكتبها على بطاقة ثانية.</li>
+        <li>أضع البطاقة الثانية في عمود «المبني للمجهول» وأعرب كلمة «الرسالةُ».</li>
+        <li>أتبادل البطاقات مع زميلي ليصنّف الجمل ويتحقق من شكل الفعل.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد: أصنّف الأفعال (أضع علامة × في الخانة المناسبة)</span>
+      <table class="tbl">
+        <tr><th>الفعل</th><th>لازم</th><th>متعدٍّ</th></tr>
+        <tr><td>نَجَحَ</td><td><span class="box-sq"></span></td><td><span class="box-sq"></span></td></tr>
+        <tr><td>أَكَلَ</td><td><span class="box-sq"></span></td><td><span class="box-sq"></span></td></tr>
+        <tr><td>ضَحِكَ</td><td><span class="box-sq"></span></td><td><span class="box-sq"></span></td></tr>
+        <tr><td>اسْتَعْمَلَ</td><td><span class="box-sq"></span></td><td><span class="box-sq"></span></td></tr>
+        <tr><td>اسْتَيْقَظَ</td><td><span class="box-sq"></span></td><td><span class="box-sq"></span></td></tr>
+      </table></div>
+
+    <div class="ex"><span class="num">2</span><span class="type">صحيح أم خطأ؟ أصحّح الخطأ</span>
+      <ol>
+        <li>الفعل المتعدي لا يتمّ معناه إلا بمفعول به. (<span class="line" style="min-width:60px"></span>)</li>
+        <li>«نَجَحَ» فعل متعدٍّ. (<span class="line" style="min-width:60px"></span>)</li>
+        <li>في المبني للمجهول يُحذف الفاعل. (<span class="line" style="min-width:60px"></span>)</li>
+        <li>نائب الفاعل يكون منصوبا دائما. (<span class="line" style="min-width:60px"></span>)</li>
+        <li>مضارع المبني للمجهول: نضمّ أوله ونفتح ما قبل آخره. (<span class="line" style="min-width:60px"></span>)</li>
+      </ol></div>
+
+    <div class="ex"><span class="num">3</span><span class="type">أكمل بما يناسب</span>
+      <div class="bank">فُتِحَ ـ يُكْتَبُ ـ نائب فاعل ـ مفعول به ـ فاعل</div>
+      <ol>
+        <li>الماضي المبني للمجهول من «فَتَحَ» هو <span class="line"></span>.</li>
+        <li>المضارع المبني للمجهول من «يَكْتُبُ» هو <span class="line"></span>.</li>
+        <li>في «كَتَبَ الطالبُ الدرسَ» كلمة «الطالبُ» <span class="line"></span>.</li>
+        <li>في «كَتَبَ الطالبُ الدرسَ» كلمة «الدرسَ» <span class="line"></span>.</li>
+        <li>في «فُتِحَ البابُ» كلمة «البابُ» <span class="line"></span>.</li>
+      </ol></div>
+
+    <div class="ex"><span class="num">4</span><span class="type">أصل كل جملة بالمبني للمجهول المناسب</span>
+      <table class="tbl">
+        <tr><th>المبني للمعلوم</th><th>المبني للمجهول</th></tr>
+        <tr><td>أ) يَفْتَحُ الحارسُ البابَ.</td><td>1) حُفِظَ النشيدُ.</td></tr>
+        <tr><td>ب) سَمِعَ الجارُ الخبرَ.</td><td>2) قُرِئَتِ القصةُ.</td></tr>
+        <tr><td>ج) حَفِظَ الولدُ النشيدَ.</td><td>3) يُفْتَحُ البابُ.</td></tr>
+        <tr><td>د) قَرَأَ التلميذُ القصةَ.</td><td>4) سُمِعَ الخبرُ.</td></tr>
+      </table>
+      <p>أ ← <span class="line" style="min-width:50px"></span> ب ← <span class="line" style="min-width:50px"></span> ج ← <span class="line" style="min-width:50px"></span> د ← <span class="line" style="min-width:50px"></span></p></div>
+
+    <div class="ex"><span class="num">5</span><span class="type">أملأ الجدول</span>
+      <table class="tbl">
+        <tr><th>المبني للمعلوم</th><th>المبني للمجهول</th></tr>
+        <tr><td>فَهِمَ</td><td>&nbsp;</td></tr>
+        <tr><td>يَكْتُبُ</td><td>&nbsp;</td></tr>
+        <tr><td>حَفِظَ</td><td>&nbsp;</td></tr>
+        <tr><td>يَسْمَعُ</td><td>&nbsp;</td></tr>
+      </table></div>
+
+    <div class="ex"><span class="num">6</span><span class="type">إعراب (إجابة قصيرة)</span>
+      <div>أعرب الجملة: «حُفِظَ النشيدُ في القسمِ».</div>
+      <span class="line long"></span><span class="line long"></span><span class="line long"></span></div>
+
+    <div class="ex"><span class="num">7</span><span class="type">وضعية مسألة</span>
+      <div>طلب منك أستاذك أن تكتب خبرا عن المدرسة دون ذكر من قام بالعمل: «نَظَّفَ التلاميذُ الساحةَ، وغَرَسُوا الأشجارَ». ثم أعطاك ثلاث جمل: (أ) كَتَبَ الأستاذُ الدرسَ. (ب) ضَحِكَ الطفلُ. (ج) قَطَفَ الفلاحُ الثمارَ.
+        <ol>
+          <li>أعد كتابة الخبر بالمبني للمجهول.</li>
+          <li>أيّ الجمل الثلاث يمكن بناؤها للمجهول؟ علّل جوابك ثم حوّلها.</li>
+        </ol>
+      </div>
+      <span class="line long"></span><span class="line long"></span><span class="line long"></span></div>
+
+    <div class="ex"><span class="num">8</span><span class="type">إنتاج كتابي</span>
+      <div>أكتب جملة فعلية فيها فعل متعدٍّ ومفعول به، ثم أحوّلها إلى المبني للمجهول، وأعرب نائب الفاعل فيها.</div>
+      <span class="line long"></span><span class="line long"></span><span class="line long"></span></div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> نَجَحَ: لازم (يكتفي بفاعله). أَكَلَ: متعدٍّ (أكل ماذا؟). ضَحِكَ: لازم. اسْتَعْمَلَ: متعدٍّ (استعمل ماذا؟). اسْتَيْقَظَ: لازم.</div>
+      <div class="ans"><b class="n">2)</b> (1) صحيح. (2) خطأ، «نَجَحَ» فعل لازم لأنه يكتفي بفاعله. (3) صحيح. (4) خطأ، نائب الفاعل مرفوع دائما. (5) صحيح، مثل يَسْمَعُ ← يُسْمَعُ.</div>
+      <div class="ans"><b class="n">3)</b> (1) فُتِحَ. (2) يُكْتَبُ. (3) فاعل. (4) مفعول به. (5) نائب فاعل (حلّ محلّ الفاعل المحذوف وهو مرفوع).</div>
+      <div class="ans"><b class="n">4)</b> أ ← 3 (يُفْتَحُ البابُ). ب ← 4 (سُمِعَ الخبرُ). ج ← 1 (حُفِظَ النشيدُ). د ← 2 (قُرِئَتِ القصةُ). في كل جملة حُذف الفاعل ورُفع المفعول به ليصبح نائب فاعل.</div>
+      <div class="ans"><b class="n">5)</b> فَهِمَ ← فُهِمَ (ضمّ الأول وكسر ما قبل الآخر). يَكْتُبُ ← يُكْتَبُ. حَفِظَ ← حُفِظَ. يَسْمَعُ ← يُسْمَعُ (ضمّ الأول وفتح ما قبل الآخر).</div>
+      <div class="ans"><b class="n">6)</b> حُفِظَ: فعل ماضٍ مبني للمجهول مبني على الفتح. النشيدُ: نائب فاعل مرفوع وعلامة رفعه الضمة الظاهرة. في القسمِ: «في» حرف جر، و«القسمِ» اسم مجرور وعلامة جره الكسرة الظاهرة، والجار والمجرور متعلقان بالفعل.</div>
+      <div class="ans"><b class="n">7)</b> (1) نُظِّفَتِ الساحةُ، وغُرِسَتِ الأشجارُ. (2) يمكن بناء (أ) و(ج) للمجهول لأن فعليهما متعديان (لهما مفعول به): كُتِبَ الدرسُ، قُطِفَتِ الثمارُ. أما (ب) فلا يُبنى للمجهول لأن «ضَحِكَ» فعل لازم لا مفعول به معه ليحلّ محلّ الفاعل.</div>
+      <div class="ans"><b class="n">8)</b> إجابة نموذجية: «فَتَحَ الحارسُ البابَ» ← «فُتِحَ البابُ». «البابُ»: نائب فاعل مرفوع وعلامة رفعه الضمة الظاهرة. يُقبل كل جواب صحيح يستعمل فعلا متعديا ويضمّ أول الفعل ويكسر ما قبل آخره ويرفع نائب الفاعل.</div>
+    </div>
+  </details>
+
+  <div class="foot">اللغة العربية · السنة السادسة ابتدائي · المصدر: AlloSchool (دروسي في اللغة العربية للسادس ابتدائي)</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>
