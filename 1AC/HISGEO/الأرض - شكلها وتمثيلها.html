@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأرض: شكلها وتمثيلها</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b8672a;
+    --accent-dark:#8a4a1a;
+    --accent-soft:#fbeedf;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .cours ul{margin:4px 0;padding-inline-start:22px}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#fdf6ee}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+  .match{display:flex;justify-content:space-between;gap:24px;margin:6px 0}
+  .match ul{list-style:none;padding:0;margin:0;flex:1}
+  .match li{background:var(--accent-soft);border-radius:8px;padding:3px 12px;margin-bottom:6px;font-weight:600}
+
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>الأرض: شكلها وتمثيلها</h1>
+    <div class="meta">
+      <span class="chip">الجغرافيا</span>
+      <span class="chip">الأولى إعدادي</span>
+      <span class="chip">⏱ 55 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      منذ القدم، حاول الإنسان أن يعرف شكل الأرض التي يعيش عليها، ثم ابتكر طرقًا لتمثيلها على الورق. في هذه الحصة نكتشف نتائج هذه المحاولات.
+      <ul>
+        <li>في نهاية الحصة، أعرف شكل الأرض وأذكر أبعادها التقريبية.</li>
+        <li>أذكر بعض الجهود التي بذلها الإنسان لمعرفة شكل الأرض، وأميّز بين التمثيل الكروي والتمثيل المسطح.</li>
+        <li>أعرّف الخريطة وأحدد عناصرها الأساسية: العنوان والمفتاح والمقياس.</li>
+        <li>أستعمل المقياس لحساب مسافة حقيقية انطلاقًا من مسافة على الخريطة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>أولًا: شكل الأرض</h3>
+    <p>عرف اليونانيون والعرب منذ القدم أن الأرض كروية، ثم أكدت ذلك الصور الملتقطة من المركبات الفضائية والأقمار الاصطناعية. لكن الأرض ليست كرة كاملة الاستدارة، فهي مسطحة قليلًا عند القطبين، ولذلك نقول إن شكلها <b>بيضاوي</b>.</p>
+    <table class="tbl">
+      <tr><th>القياس</th><th>القيمة التقريبية</th></tr>
+      <tr><td>القطر الاستوائي</td><td>12756 كلم</td></tr>
+      <tr><td>القطر القطبي</td><td>12714 كلم</td></tr>
+    </table>
+    <div class="exemple"><b>مثال :</b> حين يبتعد المركب الشراعي في عرض البحر، يختفي هيكله أولًا ثم يختفي شراعه، وهذا ما يحدث على سطح منحنٍ وليس على سطح مستوٍ.</div>
+
+    <h3>ثانيًا: مجهودات الإنسان لمعرفة شكل الأرض وتمثيلها</h3>
+    <ul>
+      <li>قاس العالم اليوناني <b>إراتوستين</b> محيط الأرض، وكان من أوائل من فعلوا ذلك.</li>
+      <li>توالت بعده المحاولات، ومنها رحلة <b>ماجلان</b> حول الأرض.</li>
+      <li>بلغت هذه الجهود ذروتها بنزول <b>نيل أرمسترونغ</b> على سطح القمر ورؤية الأرض من الفضاء.</li>
+    </ul>
+    <p>وللإنسان طريقتان لتمثيل الأرض:</p>
+    <table class="tbl">
+      <tr><th>التمثيل</th><th>خصائصه</th></tr>
+      <tr><td>التمثيل الكروي (الكرة الأرضية)</td><td>الأقرب إلى الواقع، لكنه أقل سهولة في الحمل والاستعمال.</td></tr>
+      <tr><td>التمثيل المسطح (الخريطة)</td><td>سهل الاستعمال، لكنه يحمل بعض الأخطاء في الأشكال والمساحات.</td></tr>
+    </table>
+
+    <h3>ثالثًا: الخريطة وعناصرها</h3>
+    <p><b>الخريطة</b> تمثيل مصغر ومستوٍ للكرة الأرضية أو لجزء منها (قارة، دولة، جهة...)، وهي وثيقة تتضمن معطيات طبيعية أو بشرية أو اقتصادية. وتحتوي كل خريطة على ثلاثة عناصر أساسية:</p>
+    <ul>
+      <li><b>العنوان:</b> يضعه واضع الخريطة، ويبيّن الهدف منها ويلخص مضمونها.</li>
+      <li><b>المفتاح:</b> يضم الرموز والألوان المستعملة في الخريطة، وبه نقرأ محتواها ونفهمه.</li>
+      <li><b>المقياس:</b> يبيّن العلاقة بين المسافات على الخريطة والمسافات الحقيقية المطابقة لها على سطح الأرض.</li>
+    </ul>
+
+    <h3>رابعًا: التدرب على استعمال المقياس</h3>
+    <p><b>المسافة الحقيقية = المسافة على الخريطة × مقام المقياس</b></p>
+    <div class="exemple"><b>مثال :</b> مقياس الخريطة 1/20000، والمسافة بين نقطتين عليها 10 سم. المسافة الحقيقية = 10 × 20000 = 200000 سم = 2 كلم.</div>
+    <p>تذكير بالتحويل: 100000 سم = 1 كلم. والمقياس الكبير (مثل 1/20000) يُظهر تفاصيل كثيرة لمساحة صغيرة، أما المقياس الصغير (مثل 1/1000000) فيُظهر مساحة واسعة بتفاصيل أقل.</p>
+
+    <div class="retiens"><b class="lbl">💡 أتذكر :</b> الأرض كروية الشكل (بيضاوية، مسطحة قليلًا عند القطبين). والخريطة تمثيل مصغر ومستوٍ للأرض، وتتكون من عنوان ومفتاح ومقياس. وبالمقياس أحسب المسافة الحقيقية: المسافة على الخريطة × مقام المقياس.</div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>أرسم خريطة قاعة الدرس :</b></p>
+      <p><b>العتاد :</b> مسطرة، شريط متري، ورقة مرسومة بمربعات أو ورقة بيضاء، أقلام ملونة.</p>
+      <ol>
+        <li>أقيس بالشريط المتري طول القاعة وعرضها، وأقيس موقع الباب والسبورة وبعض الطاولات.</li>
+        <li>أختار مقياسًا بسيطًا: 1 سم على الورقة يمثل 1 م في الواقع (أي 1/100).</li>
+        <li>أحوّل القياسات وأرسم مخطط القاعة بالمقياس المختار.</li>
+        <li>أضيف عنوانًا للخريطة، ومفتاحًا برموز وألوان (باب، سبورة، طاولة...)، وأكتب المقياس في زاوية الورقة.</li>
+        <li>أتحقق: هل المسافة بين السبورة والباب على الخريطة تطابق المسافة الحقيقية؟</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span>
+      <div>
+        <p>شكل الأرض هو :</p>
+        <p><span class="box-sq"></span> كرة كاملة الاستدارة</p>
+        <p><span class="box-sq"></span> شكل بيضاوي، مسطح قليلًا عند القطبين</p>
+        <p><span class="box-sq"></span> قرص مسطح</p>
+      </div>
+    </div>
+
+    <div class="ex"><span class="num">2</span><span class="type">صح أم خطأ (مع تصحيح الخطأ)</span>
+      <div>
+        <ol>
+          <li>القطر الاستوائي للأرض أكبر من قطرها القطبي. <span class="line"></span></li>
+          <li>المفتاح هو العنصر الذي يبيّن العلاقة بين المسافة على الخريطة والمسافة الحقيقية. <span class="line"></span></li>
+          <li>الخريطة تمثيل مصغر ومستوٍ للأرض أو لجزء منها. <span class="line"></span></li>
+          <li>الأرض كروية تمامًا ولا فرق بين قطريها. <span class="line"></span></li>
+        </ol>
+        <span class="line long"></span>
+      </div>
+    </div>
+
+    <div class="ex"><span class="num">3</span><span class="type">أكمل بكلمات من القائمة</span>
+      <div>
+        <div class="bank">العنوان – المفتاح – المقياس – الخريطة – بيضاوي</div>
+        <p>أ) أقرأ رموز الخريطة وألوانها بفضل <span class="line"></span>.</p>
+        <p>ب) يلخص <span class="line"></span> مضمون الخريطة ويبيّن الهدف منها.</p>
+        <p>ج) أحسب المسافة الحقيقية انطلاقًا من <span class="line"></span>.</p>
+        <p>د) شكل الأرض <span class="line"></span> وليس كرويًّا تمامًا.</p>
+      </div>
+    </div>
+
+    <div class="ex"><span class="num">4</span><span class="type">مسألة: استعمال المقياس</span>
+      <div>
+        <p>أ) مقياس خريطة 1/50000، والمسافة بين مدينتين عليها 6 سم. ما المسافة الحقيقية بالكيلومتر؟</p>
+        <span class="line long"></span>
+        <p>ب) مقياس خريطة 1/20000، والمسافة الحقيقية بين قريتين 2 كلم. ما المسافة بينهما على الخريطة بالسنتمتر؟</p>
+        <span class="line long"></span>
+      </div>
+    </div>
+
+    <div class="ex"><span class="num">5</span><span class="type">ربط وتعليل</span>
+      <div>
+        <p>أربط كل عنصر بدوره، ثم أجب عن السؤال.</p>
+        <div class="match">
+          <ul><li>1. العنوان</li><li>2. المفتاح</li><li>3. المقياس</li></ul>
+          <ul><li>أ. يفسر الرموز والألوان</li><li>ب. يبيّن العلاقة بين المسافة على الخريطة والحقيقية</li><li>ج. يلخص مضمون الخريطة</li></ul>
+        </div>
+        <p>1 ← <span class="line" style="min-width:40px"></span> &nbsp; 2 ← <span class="line" style="min-width:40px"></span> &nbsp; 3 ← <span class="line" style="min-width:40px"></span></p>
+        <p>لماذا لا تعطينا الخريطة المسطحة صورة مطابقة تمامًا للأرض؟</p>
+        <span class="line long"></span>
+      </div>
+    </div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> الجواب الصحيح: الأرض شكلها بيضاوي، مسطح قليلًا عند القطبين.</div>
+      <div class="ans"><b class="n">2)</b>
+        1: صحيح (12756 كلم أكبر من 12714 كلم).<br>
+        2: خطأ، هذا هو المقياس وليس المفتاح (المفتاح يفسر الرموز والألوان).<br>
+        3: صحيح.<br>
+        4: خطأ، فالأرض مسطحة قليلًا عند القطبين، وقطرها الاستوائي أكبر من قطرها القطبي.
+      </div>
+      <div class="ans"><b class="n">3)</b> أ) المفتاح. ب) العنوان. ج) المقياس. د) بيضاوي.</div>
+      <div class="ans"><b class="n">4)</b>
+        أ) 6 × 50000 = 300000 سم = 3 كلم.<br>
+        ب) 2 كلم = 200000 سم، ثم 200000 ÷ 20000 = 10 سم على الخريطة.
+      </div>
+      <div class="ans"><b class="n">5)</b>
+        1 ← ج ، 2 ← أ ، 3 ← ب.<br>
+        التعليل: لأن الأرض كروية، وعند تمثيلها على سطح مستوٍ تتشوه بعض الأشكال والمساحات، فتظهر في الخريطة المسطحة أخطاء.
+      </div>
+      <div class="ans"><b class="n">النشاط)</b> مثال للإجابة: إذا كانت القاعة 8 م طولًا و6 م عرضًا، فهي على الورقة مستطيل 8 سم × 6 سم. المهم أن تتضمن الخريطة عنوانًا ومفتاحًا ومقياسًا، وأن تتناسب المسافات على الورقة مع المسافات الحقيقية.</div>
+    </div>
+  </details>
+
+  <div class="foot">الجغرافيا – الأولى إعدادي – الدورة الأولى</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>
