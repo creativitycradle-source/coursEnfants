@@ -133,5 +133,19 @@
     "airtable_champ": "URL Quiz",
     "verification": "Tester le quiz dans un navigateur headless (Playwright) : répondre à toutes les questions avec les bonnes réponses et vérifier le score 10/10 et l'absence d'erreurs console."
   },
-  "_niveaux_note": "Maths, PC et SVT restent en 1AC ; arabe et histoire-géographie du collège sont en 2AC (décision de Youss le 2026-12-04). Le niveau 2AC est une nouvelle option Airtable (typecast)."
+  "_niveaux_note": "Maths, PC et SVT restent en 1AC ; arabe et histoire-géographie du collège sont en 2AC (décision de Youss le 2026-12-04). Le niveau 2AC est une nouvelle option Airtable (typecast).",
+  "export_csv": {
+    "chemin": "_exports/cours-<AAAA-MM-JJ>.csv",
+    "format": "UTF-8 avec BOM, séparateur « ; », première ligne : titre;url;matière;type;niveau",
+    "regle": "Une ligne « cours » (type = cours) pour chaque fiche créée et une ligne « quiz » (type = quiz, même titre, URL du quiz) pour chaque quiz créé. Les URL sont encodées en pourcentage (comme dans les exports existants).",
+    "matiere_affichee": {
+      "MATH": "Mathématiques",
+      "PC": "Physique et Chimie",
+      "SVT": "SVT",
+      "ARB": "Arabe",
+      "HISGEO": "Histoire Géographie",
+      "ACS": "Activité scientifique",
+      "EI": "Education Islamique"
+    }
+  }
 }
