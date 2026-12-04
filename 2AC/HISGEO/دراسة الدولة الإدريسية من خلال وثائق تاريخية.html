@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>دراسة الدولة الإدريسية من خلال وثائق تاريخية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b8672a;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#8a4a1a;
+    --accent-soft:#fbeedf;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+<header class="head"><h1>دراسة الدولة الإدريسية من خلال وثائق تاريخية</h1><div class="meta"><span class="chip">التاريخ</span><span class="chip">الثانية إعدادي</span><span class="chip">⏱ 55 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+<section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2><div class="box objectif">كيف نشأت أول دولة مغربية مستقلة، وكيف أصبحت فاس منارة للعلم؟ نتتبع ذلك من خلال أحداث ووثائق.<ul><li>في نهاية الحصة أشرح ظروف تأسيس الدولة الإدريسية.</li><li>أرتّب الأحداث الكبرى لهذه الدولة وأذكر تواريخها.</li><li>أبيّن سبب أهمية مدينة فاس وجامع القرويين.</li></ul></div></section>
+<section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2><h3>1) الإشكال</h3>
+<p>كان المغرب تابعًا للخلافة الإسلامية منذ الفتح، ثم ظهرت في القرن 2هـ / 8م أول دولة مغربية مستقلة. كيف تأسست؟ وما إشعاع مدينة فاس؟</p>
+<h3>2) ظروف التأسيس</h3>
+<p>كان المغرب في القرن 8م مقسّمًا إلى إمارات: بنو مدرار بسجلماسة، وبرغواطة بتامسنا، وبنو عصام بسبتة، وصالح بن منصور بنكور. بعد معركة فخ قرب مكة (169هـ / 786م) فرّ إدريس بن عبد الله من العباسيين إلى المغرب، فاستقبلته قبائل أوربة لشرفه ومكانته، وبايعته بوليلي سنة 172هـ على الإمامة والإمارة والجهاد ونشر الإسلام.</p>
+<div class="exemple"><b>مثال :</b> قبائل أوربة (البربر) بايعت إدريس الأول لنسبه الشريف ولشخصيته، وتبعتها قبائل أخرى.</div>
+<h3>3) التوسع ثم الضعف</h3>
+<table class="tbl"><tr><th>الحدث</th><th>التاريخ</th></tr>
+<tr><td>معركة فخ</td><td>169هـ / 786م</td></tr>
+<tr><td>مبايعة إدريس الأول بوليلي</td><td>172هـ</td></tr>
+<tr><td>تولي إدريس الثاني الحكم (بعد وصاية راشد)</td><td>188هـ</td></tr>
+<tr><td>بداية بناء مدينة فاس</td><td>192هـ</td></tr>
+<tr><td>وفاة إدريس الثاني وتقسيم المغرب بين أبنائه</td><td>213هـ / 829م</td></tr></table>
+<p>كوّن إدريس الأول جيشًا قويًا وبسط نفوذه على المغرب. بعد وفاته كانت زوجته حاملاً، فتولى مولاه راشد الحكم حتى سنة 188هـ، ثم بويع إدريس الثاني وعزّز السلطة. وبعد وفاته قسّم ابنه محمد المغرب بين إخوته، فبدأ ضعف الدولة.</p>
+<h3>4) مدينة فاس</h3>
+<p>بُنيت فاس على ضفتي نهر، هما <b>عدوة الأندلس</b> و<b>عدوة القرويين</b>، وفيها مساجد وقصور وأسوار وأبواب. أصبحت عاصمة سياسية ودينية وثقافية واقتصادية تنافس القيروان والفسطاط.</p>
+<div class="exemple"><b>جامع القرويين :</b> أسّسته فاطمة الفهرية سنة 245هـ / 859م، وصار جامعة مشهورة تُدرَّس فيها علوم الدين واللغة والفرائض والحساب والفلك والمنطق والطب.</div><div class="retiens"><b class="lbl">💡 أتذكر :</b> الدولة الإدريسية (172هـ) أول دولة مغربية مستقلة، أسسها إدريس الأول بمبايعة أوربة. بنى إدريس الثاني فاس التي صارت مركز إشعاع ديني وعلمي بجامع القرويين.</div><div class="exemple"><b>🚀 لنذهب أبعد :</b> قارن بين دور فاس ودور القيروان في عصرهما: أيهما كان أقرب إلى المغرب، ولماذا استفادت فاس من هجرة العلماء والأندلسيين؟</div></section>
+<section><h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2><div class="activite"><p><b>الأدوات :</b> ورقة كبيرة، أقلام ملوّنة، مسطرة.</p><ol><li>ارسم محورًا زمنيًا على الورقة من 160هـ إلى 250هـ.</li><li>سجّل عليه التواريخ الأربعة الكبرى للدولة الإدريسية.</li><li>ارسم مخططًا بسيطًا لفاس بضفتيها وضع عليه اسمي العدوتين وجامع القرويين.</li><li>اكتب جملتين تشرح فيهما سبب اختيار فاس عاصمة.</li></ol></div></section>
+<section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>أسس الدولة الإدريسية: <span class="box-sq"></span> إدريس الأول &nbsp; <span class="box-sq"></span> راشد &nbsp; <span class="box-sq"></span> محمد بن إدريس</div></div>
+<div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span><div>أ) بايعت قبائل أوربة إدريس الأول بوليلي. <span class="line"></span><br>ب) أسست فاطمة الفهرية جامع القرويين. <span class="line"></span><br>ج) كان المغرب موحدًا في القرن 8م قبل الإدريسيين. <span class="line"></span></div></div>
+<div class="ex"><span class="num">3</span><span class="type">وصل</span><div>صِل: معركة فخ • مبايعة وليلي • بداية بناء فاس • وفاة إدريس الثاني ⟷ 172هـ ، 192هـ ، 169هـ ، 213هـ</div></div>
+<div class="ex"><span class="num">4</span><span class="type">رتّب زمنيًا</span><div>رتّب: وفاة إدريس الثاني ، مبايعة وليلي ، معركة فخ ، تولي إدريس الثاني.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">5</span><span class="type">أكمل</span><div>فرّ إدريس بن عبد الله من ... واستقبلته قبائل ... واتخذ مدينة ... مقرًا.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">6</span><span class="type">أجب بإيجاز</span><div>اذكر أربع إمارات كانت في المغرب قبل الإدريسيين مع مراكزها.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">تحليل وثيقة</span><div>«بايعت أوربة إدريس على الإمامة والإمارة والجهاد».<br>أ) من المبايعون؟ ب) على ماذا بايعوه؟ ج) ما دلالة هذه المبايعة؟<span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span><div>تخيّل أنك مرشد سياحي في فاس. اكتب فقرة قصيرة تشرح فيها لزائر أجنبي: كيف بُنيت المدينة؟ وما مكانة القرويين؟<span class="line long"></span></div></div>
+</section>
+<details class="corrige"><summary>التصحيح</summary><div class="corrige-body">
+<div class="ans"><b class="n">1)</b> إدريس الأول (إدريس بن عبد الله).</div>
+<div class="ans"><b class="n">2)</b> أ) صحيح. ب) صحيح (245هـ / 859م). ج) خطأ: كان مقسّمًا إلى إمارات مستقلة.</div>
+<div class="ans"><b class="n">3)</b> معركة فخ ← 169هـ ؛ مبايعة وليلي ← 172هـ ؛ بداية بناء فاس ← 192هـ ؛ وفاة إدريس الثاني ← 213هـ.</div>
+<div class="ans"><b class="n">4)</b> معركة فخ ← مبايعة وليلي ← تولي إدريس الثاني ← وفاة إدريس الثاني.</div>
+<div class="ans"><b class="n">5)</b> فرّ من المشرق (من العباسيين بعد فخ) ؛ قبائل أوربة ؛ وليلي ثم فاس.</div>
+<div class="ans"><b class="n">6)</b> بنو مدرار (سجلماسة) ، برغواطة (تامسنا) ، بنو عصام (سبتة) ، صالح بن منصور (نكور).</div>
+<div class="ans"><b class="n">7)</b> أ) قبائل أوربة. ب) الإمامة والإمارة والجهاد. ج) الاعتراف بإدريس زعيمًا سياسيًا ودينيًا مستقلاً عن الخلافة.</div>
+<div class="ans"><b class="n">8)</b> الإجابة حرّة؛ المعيار: ذكر العدوتين (الأندلس والقرويين)، وجامع القرويين وفاطمة الفهرية (245هـ)، وكون فاس مركزًا للعلم.</div>
+</div></details>
+<div class="foot">دراسة الدولة الإدريسية من خلال وثائق تاريخية</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

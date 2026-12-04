@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>مفاهيم أولية في الهندسة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2563a8;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#1b4a80;
+    --accent-soft:#e4eefa;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+<header class="head"><h1>مفاهيم أولية في الهندسة</h1><div class="meta"><span class="chip">الرياضيات</span><span class="chip">السادس ابتدائي</span><span class="chip">⏱ 45 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+<section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2><div class="box objectif">النقطة والقطعة والمستقيم والنصف مستقيم: هذه هي حروف لغة الهندسة. نتعلم كيف نسميها ونرمز إليها ونقيس ما يمكن قياسه.<ul><li>في نهاية الحصة أميّز القطعة [AB] والنصف مستقيم [AB) والمستقيم (AB).</li><li>أستعمل الرموز بشكل صحيح وأعرف أيها يمكن قياس طوله.</li><li>أتعرف على النقط المستقيمية ومنتصف قطعة.</li></ul></div></section>
+<section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2><h3>1) القطعة، النصف مستقيم، المستقيم</h3>
+<table class="tbl"><tr><th>الشكل</th><th>الرمز</th><th>حدوده</th><th>هل يُقاس طوله؟</th></tr>
+<tr><td>قطعة</td><td>[AB]</td><td>لها طرفان A و B</td><td>نعم، مثلاً AB = 6 سم</td></tr>
+<tr><td>نصف مستقيم</td><td>[AB)</td><td>مبدؤه A فقط، ويمتد في اتجاه B</td><td>لا</td></tr>
+<tr><td>مستقيم</td><td>(AB)</td><td>غير محدود من الجهتين</td><td>لا</td></tr></table>
+<div class="exemple"><b>مثال :</b> حافة المسطرة بين الصفرين 0 و 10 تمثل قطعة طولها 10 سم، أما حبل مشدود إلى ما لا نهاية فتمثله فكرة المستقيم.</div>
+<h3>2) منتصف قطعة</h3>
+<p>إذا كانت O منتصف القطعة [AB] فإن O تقع على [AB] وتبعد بنفس المسافة عن A وعن B: AO = OB.</p>
+<div class="exemple"><b>مثال :</b> AB = 8 سم و O منتصف [AB] إذن AO = OB = 4 سم.</div>
+<h3>3) النقط المستقيمية</h3>
+<p>نقول إن A و B و C <b>نقط مستقيمية</b> (على استقامة واحدة) إذا وجد مستقيم واحد يمر منها جميعًا.</p>
+<div class="exemple"><b>الرموز :</b> نكتب A ∈ (d) لقراءة «النقطة A تنتمي إلى المستقيم (d)»، و C ∉ (d) لقراءة «C لا تنتمي إلى (d)».</div><div class="retiens"><b class="lbl">💡 أتذكر :</b> القطعة لها طرفان ولها طول. النصف مستقيم له مبدأ واحد. المستقيم غير محدود. منتصف القطعة نقطة منها تبعد بنفس المسافة عن الطرفين.</div><div class="exemple"><b>🚀 لنذهب أبعد :</b> من نقطتين مختلفتين A و B يمر مستقيم واحد فقط هو (AB). أما نصفا المستقيم [AB) و [BA) فهما مختلفان.</div></section>
+<section><h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2><div class="activite"><p><b>الأدوات :</b> مسطرة مدرجة، قلم رصاص، ورقة بيضاء، خيط.</p><ol><li>علّم نقطتين A و B على الورقة وارسم القطعة [AB] وقس طولها.</li><li>مدّد الرسم من جهة B فقط لتحصل على النصف مستقيم [AB).</li><li>مدّد الرسم من الجهتين لتحصل على المستقيم (AB) وعلّم نقطة C عليه.</li><li>علّم منتصف [AB] بالقياس ثم تحقق بالخيط.</li></ol></div></section>
+<section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>أي رمز يدل على قطعة؟ <span class="box-sq"></span> (AB) &nbsp; <span class="box-sq"></span> [AB] &nbsp; <span class="box-sq"></span> [AB)</div></div>
+<div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span><div>أ) يمكن قياس طول مستقيم. <span class="line"></span><br>ب) للنصف مستقيم مبدأ واحد. <span class="line"></span><br>ج) للقطعة طرفان. <span class="line"></span></div></div>
+<div class="ex"><span class="num">3</span><span class="type">أكمل الجدول</span><div>أكمل: القطعة [AB] ← ... طرف ← يُقاس. النصف مستقيم [AB) ← ... طرف ← ... . المستقيم (AB) ← ... طرف ← ... .<span class="line long"></span></div></div>
+<div class="ex"><span class="num">4</span><span class="type">الرموز</span><div>اكتب بالرموز: أ) المستقيم المار من M و N. ب) النصف مستقيم مبدؤه M ويمر من N. ج) القطعة التي طرفاها M و N.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">5</span><span class="type">منتصف قطعة</span><div>O منتصف [AB] و AB = 12 سم. احسب AO و OB.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">6</span><span class="type">النقط المستقيمية</span><div>ارسم مستقيمًا (d) وعلّم عليه A و B و C ثم علّم D خارجه. اكتب بالرموز ما تلاحظ.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">رسم</span><div>ارسم قطعة [EF] طولها 7 سم ثم علّم منتصفها G، وأوجد EG.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span><div>في حديقة نصب أحمد أعمدة A و B و C على نفس الحبل المشدود. المسافة AB = 5 م و BC = 3 م، وB بين A و C. ما المسافة AC؟ وهل A و B و C مستقيمية؟ علّل.<span class="line long"></span></div></div>
+</section>
+<details class="corrige"><summary>التصحيح</summary><div class="corrige-body">
+<div class="ans"><b class="n">1)</b> [AB] هي القطعة.</div>
+<div class="ans"><b class="n">2)</b> أ) خطأ. ب) صحيح. ج) صحيح.</div>
+<div class="ans"><b class="n">3)</b> القطعة: طرفان، يُقاس. النصف مستقيم: طرف واحد، لا يُقاس. المستقيم: لا طرف له، لا يُقاس.</div>
+<div class="ans"><b class="n">4)</b> أ) (MN). ب) [MN). ج) [MN].</div>
+<div class="ans"><b class="n">5)</b> AO = OB = 12 ÷ 2 = 6 سم.</div>
+<div class="ans"><b class="n">6)</b> A ∈ (d) و B ∈ (d) و C ∈ (d) و D ∉ (d).</div>
+<div class="ans"><b class="n">7)</b> EF = 7 سم، EG = GF = 3,5 سم.</div>
+<div class="ans"><b class="n">8)</b> AC = 5 + 3 = 8 م. نعم، النقط مستقيمية لأنها على نفس الحبل المشدود (مستقيم واحد).</div>
+</div></details>
+<div class="foot">مفاهيم أولية في الهندسة</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>
