@@ -23,7 +23,8 @@
       "Actif": "fld1h3ghDKAZEmtn4",
       "URL Cours": "fldxG0FAWTK4asctT",
       "Chapitre / thème": "fld8WyvQpEbQvXrPZ",
-      "Ordre": "fldJUHuF2CfFfhu3a"
+      "Ordre": "fldJUHuF2CfFfhu3a",
+      "URL Quiz": "fldfQYHeegpMlVmRv"
     },
     "format_id_cours": "<CODE_MATIERE>-<NIVEAU>-<NNN> (NNN = plus grand numéro existant pour ce code et ce niveau + 1, sur 3 chiffres). Exemple : HISGEO-1AC-008",
     "url_cours": "https://creativitycradle-source.github.io/coursEnfants/<NIVEAU>/<CODE_MATIERE>/<nom du fichier>.html"
@@ -59,18 +60,23 @@
           "airtable_matiere": "SVT",
           "langue": "ar",
           "url": "https://www.alloschool.com/course/sciences-de-la-vie-et-de-la-terre-svt-1ere-annee-college"
-        },
+        }
+      ]
+    },
+    {
+      "niveau": "2AC",
+      "matieres": [
         {
           "code": "ARB",
           "airtable_matiere": "Arabe C",
           "langue": "ar",
-          "url": "https://www.alloschool.com/course/allgha-alarbia-alaola-iadadi"
+          "url": "https://www.alloschool.com/course/allgha-alarbia-althania-iadadi"
         },
         {
           "code": "HISGEO",
           "airtable_matiere": "Hist-Geo",
           "langue": "ar",
-          "url": "https://www.alloschool.com/course/alijtmaaiat-alaola-iadadi"
+          "url": "https://www.alloschool.com/course/alijtmaaiat-althania-iadadi"
         }
       ]
     },
@@ -109,5 +115,23 @@
         }
       ]
     }
-  ]
+  ],
+  "quiz": {
+    "actif": true,
+    "type_export": "quiz",
+    "description": "Pour chaque cours, un quiz HTML interactif séparé de la fiche, SANS aucun contenu de cours (seulement des questions, corrections d'une phrase, score final, correction détaillée et rejouer les erreurs).",
+    "gabarit": "_automatisation/quiz-template.html",
+    "script_exemple": "Remplacer __QUIZ_JSON__ par le JSON du quiz et __TITRE__ par le titre (voir le commentaire en tête du gabarit pour le format).",
+    "nombre_questions": 10,
+    "types": [
+      "mcq",
+      "tf",
+      "num"
+    ],
+    "chemin_fichier": "<NIVEAU>/<CODE_MATIERE>/quiz/<titre court de la leçon> - quiz.html",
+    "url_quiz": "https://creativitycradle-source.github.io/coursEnfants/<NIVEAU>/<CODE_MATIERE>/quiz/<titre court de la leçon> - quiz.html",
+    "airtable_champ": "URL Quiz",
+    "verification": "Tester le quiz dans un navigateur headless (Playwright) : répondre à toutes les questions avec les bonnes réponses et vérifier le score 10/10 et l'absence d'erreurs console."
+  },
+  "_niveaux_note": "Maths, PC et SVT restent en 1AC ; arabe et histoire-géographie du collège sont en 2AC (décision de Youss le 2026-12-04). Le niveau 2AC est une nouvelle option Airtable (typecast)."
 }
