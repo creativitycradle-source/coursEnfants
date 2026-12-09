@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عزل الكائنات الحية التي توجد في التربة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#7a5230;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#573819;
+    --accent-soft:#f3e9de;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .expand{background:#eef0fb;border-inline-start:6px solid #5b6bc0;border-radius:10px;padding:6px 14px;margin:8px 0}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>عزل الكائنات الحية التي توجد في التربة</h1>
+    <div class="meta">
+      <span class="chip">علوم الحياة والأرض (SVT)</span>
+      <span class="chip">الأولى إعدادي</span>
+      <span class="chip">⏱ 60 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف</h2>
+    <div class="box objectif">
+      التربة وسط طبيعي تعيش فيه كائنات حية كثيرة، أغلبها صغير جداً ولا يُرى بسهولة. في هذه الفيشة نتعلم كيف نعزلها ونلاحظها.
+      <ul>
+        <li>أن أعرف أن التربة وسط حي تعيش فيه حيوانات صغيرة (Microfaune du sol).</li>
+        <li>أن أصف مكونات جهاز برليز (Appareil de Berlèse) وأرتب مراحل التجربة.</li>
+        <li>أن أفسر لماذا تسقط الحيوانات في الكأس وأستخلص نتيجة التجربة.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>1) لماذا نعزل الكائنات الحية التي توجد في التربة؟</h3>
+    <p>عند استكشاف وسط طبيعي (حديقة، غابة، حقل...) لا نرى بالعين المجردة كل الكائنات الحية التي يحتويها. فالتربة تأوي حيوانات صغيرة جداً مختبئة بين حبيباتها. لدراستها، نحتاج إلى <b>عزلها</b> عن التربة ثم <b>ملاحظتها</b> بمكبرة أو بمجهر مكبِّر ثنائي العينين (Loupe binoculaire).</p>
+    <div class="exemple"><b>مثال 1 :</b> تحت ورقة ميتة في الحديقة نجد دودة أرضية ، ونحتاج إلى مكبرة لنرى حيوانات أصغر منها بكثير.</div>
+    <div class="exemple"><b>مثال 2 :</b> في حفنة من تربة غابة رطبة نجد عادة عدداً كبيراً من الحيوانات الصغيرة، بينما نجد عدداً أقل في رمل جاف.</div>
+
+    <h3>2) الأدوات والمواد (جهاز برليز)</h3>
+    <table class="tbl">
+      <tr><th>العنصر</th><th>دوره</th></tr>
+      <tr><td>عينة من التربة</td><td>مصدر الكائنات الحية المراد عزلها</td></tr>
+      <tr><td>منخل (Tamis)</td><td>يحمل التربة داخل القمع ويمنع سقوط حبيباتها الكبيرة</td></tr>
+      <tr><td>قمع (Entonnoir)</td><td>يوجّه الحيوانات الساقطة نحو الكأس</td></tr>
+      <tr><td>مصباح قوي (Lampe)</td><td>يسخّن التربة ويجففها من الأعلى</td></tr>
+      <tr><td>كأس به كحول (Alcool)</td><td>يستقبل الحيوانات الساقطة ويحفظها</td></tr>
+      <tr><td>مكبرة أو مكبرة ثنائية العينين</td><td>ملاحظة الحيوانات بالتفصيل</td></tr>
+    </table>
+
+    <h3>3) مراحل التجربة</h3>
+    <p>ننخّل التربة ونضعها في القمع، ونضع تحته كأساً به كحول، ثم نسلّط مصباحاً قوياً من الأعلى. نترك الجهاز عدة ساعات (حوالي 4 إلى 6 ساعات)، ثم نلاحظ محتوى الكأس بالمكبرة.</p>
+    <div class="exemple"><b>التفسير :</b> تسخّن حرارة المصباح التربة وتجففها من الأعلى، فتهرب الحيوانات نحو الأسفل بعيداً عن الحرارة والجفاف، فتمر عبر المنخل والقمع وتسقط في الكأس.</div>
+    <div class="exemple"><b>النتيجة :</b> نجد في الكأس حيوانات صغيرة جداً كانت مختبئة في التربة، ومنه نستنتج أن <b>التربة وسط تعيش فيه كائنات حية</b>.</div>
+    <div class="expand"><b>🔍 للتوسع :</b> تُسمى مجموعة الحيوانات الصغيرة جداً التي تعيش في التربة «الحيوانات الدقيقة للتربة» (Microfaune). ومن أمثلتها بعض الحلم (Acariens) وذوات الذيل القافز (الذنبيات) (Collemboles). وهي تساهم في تفتيت بقايا النباتات والحيوانات الميتة داخل التربة، وبهذا تُغني التربة.</div>
+    <div class="retiens"><b class="lbl">💡 أتذكر :</b> جهاز برليز يعزل حيوانات التربة بفضل الحرارة والجفاف الذي يسببه المصباح : تهرب الحيوانات نحو الأسفل وتسقط في الكحول، ثم نلاحظها بالمكبرة. التجربة تدوم عدة ساعات، وهي تبين أن التربة وسط حي.</div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>الأدوات :</b> عينة تربة رطبة (من حديقة)، منخل، قمع، كأس، كحول، مصباح مكتبي، مكبرة، ورقة بيضاء.</p>
+      <ol>
+        <li>انخّل التربة ثم ضعها داخل القمع فوق المنخل.</li>
+        <li>ضع الكأس الذي يحتوي على قليل من الكحول تحت القمع.</li>
+        <li>سلّط المصباح على التربة من الأعلى (دون أن يلمسها) واتركه عدة ساعات مع الحذر من حرارته.</li>
+        <li>اسكب محتوى الكأس على ورقة بيضاء، ولاحظه بالمكبرة، ثم ارسم ما تراه وعُدّ الحيوانات.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+    <div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span>
+      <div>ما اسم الجهاز المستعمل لعزل الحيوانات الصغيرة التي تعيش في عينة من التربة؟<ul><li><span class="box-sq"></span>جهاز برليز (Berlèse)</li><li><span class="box-sq"></span>المجهر الضوئي فقط</li><li><span class="box-sq"></span>المحرار</li></ul></div></div>
+    <div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span>
+      <div>اكتب «صح» أو «خطأ» أمام كل جملة :<ol><li>توضع العينة الترابية تحت الكحول مباشرة. <span class="line"></span></li><li>يسلَّط مصباح قوي على العينة الترابية من الأعلى. <span class="line"></span></li><li>تتجه الحيوانات نحو الحرارة والجفاف. <span class="line"></span></li></ol></div></div>
+    <div class="ex"><span class="num">3</span><span class="type">تكملة</span>
+      <div>املأ الفراغات بالكلمات المناسبة : <div class="bank">الكحول — المنخل — المكبرة — المصباح — القمع</div>نضع التربة فوق <span class="line"></span> داخل <span class="line"></span> ، ونسلّط <span class="line"></span> عليها ، فتسقط الحيوانات في <span class="line"></span> ، ثم نلاحظها بواسطة <span class="line"></span> .</div></div>
+    <div class="ex"><span class="num">4</span><span class="type">ترتيب</span>
+      <div>رتّب مراحل التجربة بكتابة الأرقام من 1 إلى 5 :<ul><li><span class="line"></span> ملاحظة الحيوانات بالمكبرة.</li><li><span class="line"></span> وضع كأس به كحول تحت القمع.</li><li><span class="line"></span> تنخيل عينة من التربة.</li><li><span class="line"></span> انتظار عدة ساعات.</li><li><span class="line"></span> وضع التربة المنخلة في القمع وتسليط المصباح.</li></ul></div></div>
+    <div class="ex"><span class="num">5</span><span class="type">التعليل</span>
+      <div>لماذا نسلّط مصباحًا قوياً على التربة ولا نضعه تحتها؟<span class="line long"></span></div></div>
+    <div class="ex"><span class="num">6</span><span class="type">المطابقة</span>
+      <div>صِل كل عنصر بدوره :<ol><li>المنخل ← <span class="line"></span></li><li>الكحول ← <span class="line"></span></li><li>المكبرة ← <span class="line"></span></li></ol><div class="bank">ملاحظة الحيوانات بالتفصيل — حفظ الحيوانات التي تسقط — الاحتفاظ بالتربة ومنع سقوط حبيباتها الكبيرة</div></div></div>
+    <div class="ex"><span class="num">7</span><span class="type">استنتاج</span>
+      <div>بعد 5 ساعات ، لاحظ تلميذ أن كأس الكحول يحتوي على كائنات صغيرة جداً وأن التربة أصبحت جافة.<ol><li>ماذا تستنتج بخصوص وجود كائنات حية في التربة؟ <span class="line long"></span></li><li>لماذا أصبحت التربة جافة؟ <span class="line long"></span></li></ol></div></div>
+    <div class="ex"><span class="num">8</span><span class="type">وضعية - مشكلة</span>
+      <div>أراد تلميذان مقارنة الكائنات الحية في تربة حديقة رطبة وتربة رملية جافة، فأخذا من كل واحدة عينة بنفس الكتلة وطبّقا جهاز برليز مدة 5 ساعات. وجدا 40 حيواناً في كأس الحديقة و 6 في كأس الرمل.<ol><li>ما الفرق الذي يظهر بين الوسطين؟ <span class="line long"></span></li><li>اقترح تفسيراً لهذا الفرق. <span class="line long"></span></li><li>ما الخطأ الذي يمكن أن يعطي نتائج غير دقيقة (مثلاً إيقاف التجربة بعد 10 دقائق)؟ <span class="line long"></span></li></ol></div></div>
+    
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> الصواب : جهاز برليز (Berlèse). المجهر وحده والمحرار لا يعزلان الحيوانات.</div>
+      <div class="ans"><b class="n">2)</b> 1) خطأ : يوضع الكحول في كأس تحت القمع، والعينة تكون فوق في القمع. 2) صح. 3) خطأ : الحيوانات تهرب من الحرارة والجفاف نحو الأسفل.</div>
+      <div class="ans"><b class="n">3)</b> نضع التربة فوق <b>المنخل</b> داخل <b>القمع</b> ، ونسلّط <b>المصباح</b> عليها ، فتسقط الحيوانات في <b>الكحول</b> ، ثم نلاحظها بواسطة <b>المكبرة</b>.</div>
+      <div class="ans"><b class="n">4)</b> الترتيب : تنخيل التربة = 1 ، وضع كأس الكحول تحت القمع = 2 ، وضع التربة وتسليط المصباح = 3 ، انتظار عدة ساعات = 4 ، ملاحظة الحيوانات بالمكبرة = 5.</div>
+      <div class="ans"><b class="n">5)</b> لأن الحيوانات تهرب من الحرارة والجفاف والضوء القوي، فتتجه نحو الأسفل وتسقط في الكأس. لو وضع المصباح تحت التربة لارتفعت الحيوانات إلى الأعلى ولم تسقط في الكأس.</div>
+      <div class="ans"><b class="n">6)</b> المنخل ← الاحتفاظ بالتربة ومنع سقوط حبيباتها الكبيرة. الكحول ← حفظ الحيوانات التي تسقط. المكبرة ← ملاحظة الحيوانات بالتفصيل.</div>
+      <div class="ans"><b class="n">7)</b> 1) التربة وسط طبيعي تعيش فيه كائنات حية صغيرة (حيوانات التربة). 2) لأن حرارة المصباح تجفف التربة تدريجياً، وهذا ما يدفع الحيوانات إلى الهروب نحو الأسفل.</div>
+      <div class="ans"><b class="n">8)</b> 1) تربة الحديقة الرطبة أغنى بالكائنات الحية (40 مقابل 6). 2) التربة الرطبة والغنية بالمواد العضوية توفر الغذاء والرطوبة والمأوى، أما الرمل الجاف فهو فقير. 3) مدة قصيرة لا تكفي لتهرب الحيوانات وتسقط، إذ تتطلب التجربة من 4 إلى 6 ساعات تقريباً.</div>
+      
+    </div>
+  </details>
+
+  <div class="foot">فيشة علوم الحياة والأرض – الأولى إعدادي – فيشة تقنية 1</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

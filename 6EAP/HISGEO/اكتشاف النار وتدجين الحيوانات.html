@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اكتشاف النار وتدجين الحيوانات</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b8672a;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#8a4a1a;
+    --accent-soft:#fbeedf;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>اكتشاف النار وتدجين الحيوانات</h1>
+    <div class="meta">
+      <span class="chip">التاريخ</span>
+      <span class="chip">السادس ابتدائي</span>
+      <span class="chip">⏱ 60 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+    <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف</h2>
+    <div class="box objectif">
+      عاش الإنسان البدائي زمنًا طويلًا في ظروف قاسية، ثم تغيّرت حياته بفضل اكتشافين كبيرين هما النار وتدجين الحيوانات.
+      <ul>
+        <li>أتعرّف كيف اكتشف الإنسان البدائي النار وكيف حصل عليها.</li>
+        <li>أذكر فوائد النار في حياة الإنسان البدائي.</li>
+        <li>أشرح معنى التدجين وأذكر فوائد الحيوانات المدجّنة، وأبيّن أثر الاكتشافين على حياته.</li>
+      </ul>
+    </div>
+  </section>
+
+    <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+    <h3>1) اكتشاف النار</h3>
+    <p>اكتشف الإنسان البدائي النار منذ زمن بعيد جدًا، قبل حوالي 500 000 سنة. في البداية استفاد من النار التي تنتج عن الصواعق أو عن البراكين، ثم تعلّم كيف يصنعها بنفسه، فكان يضرب حجرًا بحجر لتتطاير الشرارات، أو يحكّ غصنًا بغصن حتى يسخن ويشتعل.</p>
+    <div class="exemple"><b>مثال :</b> رأى الإنسان البدائي شجرة أصابتها صاعقة فاشتعلت، فحمل منها جمرة وحافظ عليها مشتعلة داخل مغارته.</div>
+    <div class="exemple"><b>مثال آخر :</b> حكّ الإنسان البدائي عودًا من الخشب بقطعة خشب أخرى مدة طويلة، فسخن الخشب وظهر الدخان ثم اللهب.</div>
+    <h3>2) فوائد النار</h3>
+    <table class="tbl"><tr><th>الفائدة</th><th>التوضيح</th></tr>
+    <tr><td>الإنارة</td><td>إضاءة المغارة في الليل</td></tr>
+    <tr><td>الحماية</td><td>إبعاد الحيوانات المفترسة</td></tr>
+    <tr><td>الطبخ</td><td>شيّ اللحم وطبخ الطعام</td></tr>
+    <tr><td>صناعة الأشياء</td><td>صهر المعادن وطهي الأواني الطينية ومعالجة الجلود والخشب</td></tr></table>
+    <div class="exemple"><b>مثال :</b> صنع الإنسان أواني من الطين ووضعها في النار فصارت صلبة وصالحة لحفظ الماء والطعام.</div>
+    <div class="exemple"><b>مثال آخر :</b> قرّب الإنسان طرف رمح خشبي من النار فصار أصلب وأكثر نفعًا في الصيد.</div>
+    <h3>3) تدجين الحيوانات</h3>
+    <p>التدجين هو أن يروّض الإنسان الحيوانات البرية ويربّيها قريبة منه ليستفيد منها. كان الكلب أول حيوان دجّنه الإنسان، قبل حوالي 12 000 سنة، فساعده على الصيد وحمايته. ثم دجّن الغنم والماعز والأبقار والخيول.</p>
+    <div class="exemple"><b>مثال :</b> رافق الكلب الصيادين، ينبّههم إلى الخطر ويطارد الطرائد معهم.</div>
+    <div class="exemple"><b>مثال آخر :</b> صار الإنسان يحصل على الحليب واللحم من الأبقار والغنم دون أن يخرج للصيد كل يوم.</div>
+    <table class="tbl"><tr><th>الحيوان</th><th>فائدته</th></tr>
+    <tr><td>الكلب</td><td>الصيد والحراسة</td></tr>
+    <tr><td>الغنم والماعز</td><td>الحليب واللحم والصوف والجلد</td></tr>
+    <tr><td>الأبقار</td><td>الحليب واللحم والجلد</td></tr>
+    <tr><td>الخيل</td><td>الركوب وحمل الأثقال</td></tr></table>
+    <div class="exemple" style="background:var(--accent-soft);border-inline-start-color:var(--accent)"><b>للتوسع :</b> كان لتوفر الحليب واللحم والصوف بشكل منتظم أثر كبير، إذ قلّ اعتماد الإنسان على الصيد وحده، وصار غذاؤه أوفر وأكثر تنوعًا. وهكذا ساهم الاكتشافان معًا في تحسين عيشه وتغذيته.</div>
+    <div class="retiens"><b class="lbl">💡 أتذكر :</b> اكتشف الإنسان النار (حوالي 500 000 سنة) فاستعملها للإنارة والحماية والطبخ والصناعة، ودجّن الحيوانات (الكلب أولًا حوالي 12 000 سنة) فحصل على الغذاء والكساء والنقل. وحسّن الاكتشافان حياته وتغذيته.</div>
+  </section>
+
+    <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>الأدوات :</b> ورق مقوى، أقلام ملونة، مقص، صور (نار، كلب، غنم، بقرة، حصان).</p>
+      <ol>
+        <li>أصنع لوحة من عمودين: «النار» و«الحيوانات المدجّنة».</li>
+        <li>ألصق كل صورة في العمود المناسب وأكتب تحتها فائدتها.</li>
+        <li>أرتّب في شريط زمني بسيط: اكتشاف النار ثم تدجين الكلب، وأذكر التاريخ التقريبي لكل منهما.</li>
+        <li>أعرض لوحتي على زملائي وأشرح كيف غيّر الاكتشافان حياة الإنسان.</li>
+      </ol>
+    </div>
+  </section>
+
+    <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span>
+      <div>اكتُشفت النار قبل حوالي: <span class="box-sq"></span> 500 سنة &nbsp; <span class="box-sq"></span> 5 000 سنة &nbsp; <span class="box-sq"></span> 500 000 سنة</div></div>
+    <div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span>
+      <div>أ) كان الكلب أول حيوان دجّنه الإنسان. <span class="line"></span><br>ب) كان الإنسان البدائي يشعل النار بالكبريت. <span class="line"></span><br>ج) ساعدت النار على إبعاد الحيوانات المفترسة. <span class="line"></span></div></div>
+    <div class="ex"><span class="num">3</span><span class="type">أكمل</span>
+      <div>حصل الإنسان على النار أول مرة من ... أو من ...، ثم صنعها بـ ... حجرين أو ... غصنين.<span class="line long"></span></div></div>
+    <div class="ex"><span class="num">4</span><span class="type">وصّل</span>
+      <div>أصل كل حيوان بفائدته: الكلب ← الصيد والحراسة؛ الخيل ← ...؛ الغنم ← ...؛ البقرة ← ...<span class="line long"></span></div></div>
+    <div class="ex"><span class="num">5</span><span class="type">أعدّد</span>
+      <div>أذكر ثلاث فوائد للنار في حياة الإنسان البدائي.<span class="line long"></span></div></div>
+    <div class="ex"><span class="num">6</span><span class="type">أشرح</span>
+      <div>ما معنى «تدجين الحيوانات»؟ وما الفرق بين حيوان بري وحيوان مدجّن؟<span class="line long"></span></div></div>
+    <div class="ex"><span class="num">7</span><span class="type">ترتيب</span>
+      <div>أرتّب الأحداث: (أ) تدجين الغنم والماعز (ب) اكتشاف النار (ج) تدجين الكلب. الترتيب: <span class="line"></span> ← <span class="line"></span> ← <span class="line"></span></div></div>
+    <div class="ex"><span class="num">8</span><span class="type">وضعية مشكلة</span>
+      <div>في ليلة باردة انطفأت نار مغارة الإنسان البدائي، وسمع أفراد الجماعة زئير حيوان مفترس قريب. ماذا خسروا بانطفاء النار؟ وكيف يمكنهم إشعالها من جديد؟ وأي حيوان مدجّن يمكن أن ينبّههم إلى الخطر؟<span class="line long"></span><span class="line long"></span></div></div>
+  </section>
+
+    <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> 500 000 سنة (الاختيار الثالث).</div>
+      <div class="ans"><b class="n">2)</b> أ) صح. ب) خطأ، لأن الكبريت لم يكن موجودًا، وكان يستعمل الصواعق والبراكين والاحتكاك. ج) صح.</div>
+      <div class="ans"><b class="n">3)</b> الصواعق (أو البراكين)، ثم ضرب حجرين لتتطاير الشرارات وحكّ غصنين.</div>
+      <div class="ans"><b class="n">4)</b> الخيل ← الركوب وحمل الأثقال؛ الغنم ← الحليب واللحم والصوف؛ البقرة ← الحليب واللحم والجلد.</div>
+      <div class="ans"><b class="n">5)</b> الإنارة، حماية الجماعة من الحيوانات المفترسة، طبخ الطعام (ويقبل أيضًا: صناعة الأواني الفخارية ومعالجة الجلود والخشب).</div>
+      <div class="ans"><b class="n">6)</b> التدجين هو ترويض الحيوان وتربيته قريبًا من الإنسان للاستفادة منه. الحيوان البري يعيش حرًّا بعيدًا عن الإنسان، والمدجّن يعيش معه ويخدمه.</div>
+      <div class="ans"><b class="n">7)</b> (ب) اكتشاف النار ← (ج) تدجين الكلب ← (أ) تدجين الغنم والماعز.</div>
+      <div class="ans"><b class="n">8)</b> خسروا الدفء والإنارة والحماية من الحيوان المفترس، ولم يعد بإمكانهم طبخ الطعام. يشعلونها من جديد بضرب حجرين لتتطاير الشرارات أو بحكّ غصنين ببعضهما، أو بأخذ جمرة محفوظة. ويمكن للكلب أن ينبّههم إلى الخطر.</div>
+    </div>
+  </details>
+
+  <div class="foot">اكتشاف النار وتدجين الحيوانات</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

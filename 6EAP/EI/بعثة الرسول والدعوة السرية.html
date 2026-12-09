@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بعثة الرسول والدعوة السرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#5b4b9a;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#40346f;
+    --accent-soft:#ebe8f6;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+<header class="head"><h1>الإقتداء: بعثة الرسول ﷺ والدعوة السرية</h1><div class="meta"><span class="chip">التربية الإسلامية</span><span class="chip">السادس ابتدائي</span><span class="chip">⏱ 45 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+
+<section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2><div class="box objectif">كان أهل مكة يعبدون الأصنام، وكان النبي ﷺ يتعبّد في غار حراء. نتعرّف في هذه الحصة كيف بدأ الوحي وكيف بدأت الدعوة إلى الإسلام سرًّا.
+<ul><li>أحكي كيف نزل الوحي على النبي ﷺ لأول مرة في غار حراء.</li><li>أذكر أوائل من آمنوا بالرسول ﷺ وأبيّن سبب الدعوة السرية.</li><li>أستخلص صفات النبي ﷺ وصفات أصحابه الأوائل لأقتدي بها.</li></ul></div></section>
+
+<section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+<h3>1) مكة قبل البعثة</h3>
+<p>كان أهل مكة يعبدون الأصنام التي ورثوها عن آبائهم وأجدادهم، أما النبي ﷺ فكان يبتعد عن عبادتها ويخلو للتعبّد والتأمل في غار حراء.</p>
+<div class="exemple"><b>مثال 1 :</b> قوم يقولون: «هذا ما وجدنا عليه آباءنا»، فيتمسكون بعبادة الأصنام دون تفكير.</div>
+<div class="exemple"><b>مثال 2 :</b> النبي ﷺ يترك زحام مكة ويصعد إلى غار حراء ليتأمل في الكون ويعبد الله وحده.</div>
+
+<h3>2) بداية الوحي</h3>
+<p>لما بلغ النبي ﷺ الأربعين من عمره نزل عليه جبريل عليه السلام بالوحي في غار حراء، وكان أول ما نزل عليه من القرآن الكريم الآيات الأولى من سورة العلق: <b>﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾</b>. فرجع ﷺ إلى زوجته خديجة رضي الله عنها خائفًا، وطلب منها أن تغطّيه، فطمأنته وثبّتته.</p>
+<div class="exemple"><b>مثال 1 :</b> السنّ عند نزول الوحي: أربعون سنة، والمكان: غار حراء، والملَك: جبريل عليه السلام.</div>
+<div class="exemple"><b>مثال 2 :</b> عندما رجع النبي ﷺ خائفًا كانت خديجة رضي الله عنها سندًا له، فطمأنته بكلام الثقة والحنان.</div>
+<div class="retiens"><b class="lbl">💡 للتوسع :</b> بعد فترة نزلت سورة المدثر، ومن أولها قوله تعالى: ﴿يَا أَيُّهَا الْمُدَّثِّرُ * قُمْ فَأَنذِرْ﴾، فبدأ النبي ﷺ مرحلة الدعوة إلى الله. ونلاحظ أن أول آية في القرآن تدعو إلى القراءة والعلم.</div>
+
+<h3>3) الدعوة السرية</h3>
+<p>بدأ النبي ﷺ يدعو إلى الإسلام <b>سرًّا</b>، مبتدئًا بأقرب الناس إليه، حتى لا تثير دعوته عداوة قريش قبل أن يقوى المسلمون.</p>
+<div class="exemple"><b>مثال 1 :</b> يتحدث النبي ﷺ إلى أهله وأصدقائه المقرّبين الذين يثق بهم، ولا يعلن الدعوة أمام جميع الناس.</div>
+<div class="exemple"><b>مثال 2 :</b> المعلم الحكيم يبدأ بما يستطيع تحقيقه ويختار الوقت المناسب، كما اختار النبي ﷺ الوقت المناسب للدعوة.</div>
+
+<h3>4) أوائل المؤمنين</h3>
+<table class="tbl"><tr><th>الصحابي</th><th>صفته أو علاقته بالنبي ﷺ</th><th>مرتبته في الإيمان</th></tr>
+<tr><td>خديجة بنت خويلد رضي الله عنها</td><td>زوجته ﷺ</td><td>أول من آمن به</td></tr>
+<tr><td>علي بن أبي طالب رضي الله عنه</td><td>ابن عمه، كان في العاشرة تقريبًا، وكان النبي ﷺ يتولى تربيته</td><td>من أوائل المؤمنين</td></tr>
+<tr><td>أبو بكر الصديق رضي الله عنه</td><td>صديقه ﷺ</td><td>أول الرجال إيمانًا</td></tr>
+<tr><td>زيد بن حارثة رضي الله عنه</td><td>مولاه ﷺ</td><td>من أوائل المؤمنين</td></tr></table>
+<div class="retiens"><b class="lbl">💡 للتوسع :</b> اتّسعت الدعوة بعد ذلك بالتدريج، ثم أمر الله نبيّه بإعلانها في قوله تعالى: ﴿فَاصْدَعْ بِمَا تُؤْمَرُ﴾ (الحجر: 94).</div>
+<div class="retiens"><b class="lbl">💡 أتذكر :</b> نزل الوحي على النبي ﷺ في غار حراء وعمره أربعون سنة، وبدأت الدعوة سرية بين الأقربين؛ وأول من آمن به خديجة، ثم علي وأبو بكر وزيد رضي الله عنهم.</div>
+</section>
+
+<section><h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2><div class="activite"><p><b>الأدوات :</b> ورقة كبيرة، أقلام ملونة، مسطرة.</p><ol>
+<li>أرسم على الورقة خطًّا زمنيًّا بسيطًا من أربع محطات: التعبّد في غار حراء ← نزول جبريل بالوحي ← الرجوع إلى خديجة ← بداية الدعوة السرية.</li>
+<li>أكتب تحت كل محطة جملة قصيرة من الدرس، وألوّن المحطة الأولى بلون مختلف عن الأخيرة.</li>
+<li>أكتب أسماء أوائل المؤمنين الأربعة حول الخط، وأقرأ لزميلي كيف ساند كل واحد منهم النبي ﷺ.</li></ol></div></section>
+
+<section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">أكمل الفراغ</span><div>كان النبي ﷺ يتعبّد في غار <span class="line"></span>، وعمره <span class="line"></span> سنة نزل عليه الملَك <span class="line"></span> عليه السلام بالوحي.</div></div>
+<div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span><div>ضع علامة (✓) أو (✗):<ul><li>كان أهل مكة يعبدون الله وحده. <span class="line"></span></li><li>أول آيات نزلت من سورة العلق. <span class="line"></span></li><li>بدأ النبي ﷺ الدعوة علنًا أمام قريش منذ اليوم الأول. <span class="line"></span></li></ul></div></div>
+<div class="ex"><span class="num">3</span><span class="type">اختيار من متعدد</span><div>أول آية نزلت على النبي ﷺ:<ul><li><span class="box-sq"></span>﴿قُمْ فَأَنذِرْ﴾</li><li><span class="box-sq"></span>﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾</li><li><span class="box-sq"></span>﴿قُلْ هُوَ اللَّهُ أَحَدٌ﴾</li></ul></div></div>
+<div class="ex"><span class="num">4</span><span class="type">وصل</span><div>أصل كل اسم بما يناسبه:<ol><li>خديجة رضي الله عنها &nbsp;(أ) أول الرجال إيمانًا</li><li>أبو بكر رضي الله عنه &nbsp;(ب) مولى النبي ﷺ</li><li>زيد بن حارثة رضي الله عنه &nbsp;(ج) أول من آمن بالنبي ﷺ</li><li>علي رضي الله عنه &nbsp;(د) ابن عمه الذي كان النبي ﷺ يتولى تربيته</li></ol>الأجوبة: 1 → <span class="line"></span> &nbsp; 2 → <span class="line"></span> &nbsp; 3 → <span class="line"></span> &nbsp; 4 → <span class="line"></span></div></div>
+<div class="ex"><span class="num">5</span><span class="type">رتّب الأحداث</span><div>أرقّم الأحداث من 1 إلى 4:<ul><li><span class="line"></span> بداية الدعوة السرية إلى الإسلام.</li><li><span class="line"></span> نزول جبريل بالوحي في غار حراء.</li><li><span class="line"></span> رجوع النبي ﷺ إلى خديجة خائفًا.</li><li><span class="line"></span> تعبّد النبي ﷺ في غار حراء.</li></ul></div></div>
+<div class="ex"><span class="num">6</span><span class="type">أجب بجملة</span><div>لماذا بدأ النبي ﷺ الدعوة سرًّا وبالأقربين؟<span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">استدلال</span><div>اقترنت بداية الوحي بكلمة «اقرأ». ماذا نتعلّم من ذلك عن مكانة العلم في الإسلام؟ اشرح في جملتين.<span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية مشكلة</span><div>رجع صديقك من موقف صعب خائفًا وحزينًا. تذكّر موقف خديجة رضي الله عنها مع النبي ﷺ: ماذا تفعل لتساعد صديقك؟ اذكر فعلين على الأقل، ثم اذكر اسم صحابي أو صحابية من الدرس تقتدي به في ذلك.<span class="line long"></span><span class="line long"></span></div></div>
+</section>
+
+<details class="corrige"><summary>التصحيح</summary><div class="corrige-body">
+<div class="ans"><b class="n">1)</b> غار حراء — أربعون — جبريل.</div>
+<div class="ans"><b class="n">2)</b> خطأ — صح — خطأ. (كانوا يعبدون الأصنام، والدعوة بدأت سرًّا).</div>
+<div class="ans"><b class="n">3)</b> ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾ هي أول ما نزل من القرآن الكريم، أما ﴿قُمْ فَأَنذِرْ﴾ ففي سورة المدثر.</div>
+<div class="ans"><b class="n">4)</b> 1 → ج، 2 → أ، 3 → ب، 4 → د.</div>
+<div class="ans"><b class="n">5)</b> تعبّد النبي ﷺ في غار حراء (1)، نزول جبريل بالوحي (2)، رجوعه إلى خديجة خائفًا (3)، بداية الدعوة السرية (4).</div>
+<div class="ans"><b class="n">6)</b> لكي لا تثير دعوته عداوة قريش قبل أن يقوى المسلمون، فبدأ بمن يثق بهم من أقرب الناس إليه.</div>
+<div class="ans"><b class="n">7)</b> بدأ الوحي بقوله ﴿اقْرَأْ﴾، فنفهم أن الإسلام يدعو إلى القراءة والعلم والتعلّم، وأن العلم طريق معرفة الله وبناء الإنسان.</div>
+<div class="ans"><b class="n">8)</b> جواب نموذجي: أستقبله بهدوء وأستمع إليه، وأطمئنه وأقف بجانبه ولا أتركه وحده. وأقتدي بخديجة رضي الله عنها التي طمأنت النبي ﷺ وثبّتته. (تُقبل كل إجابة معقولة تتضمن الدعم والتطمين).</div>
+</div></details>
+
+<div class="foot">التربية الإسلامية — السادس ابتدائي — بعثة الرسول والدعوة السرية</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

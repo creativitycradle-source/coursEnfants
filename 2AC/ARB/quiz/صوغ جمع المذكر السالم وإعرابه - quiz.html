@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<!--
+  GABARIT QUIZ INTERACTIF — ne contient AUCUN cours, seulement des questions.
+  Pour générer un quiz : remplacer le marqueur JSON (une seule fois, dans <script id="quiz-data">) par l'objet JSON du quiz,
+  et remplacer le titre dans <title>. Ne pas toucher au reste (CSS, script).
+
+  Format du JSON :
+  {
+    "titre": "الأرض: شكلها وتمثيلها",
+    "matiere": "الجغرافيا", "niveau": "الأولى إعدادي",
+    "accent": "#b8672a", "accentDark": "#8a4a1a", "accentSoft": "#fbeedf",
+    "questions": [
+      {"type":"mcq", "q":"...", "options":["...","...","...","..."], "answer":1, "explain":"une phrase courte"},
+      {"type":"tf",  "q":"...", "answer":true,  "explain":"une phrase courte"},
+      {"type":"num", "q":"...", "answer":3, "unit":"كلم", "tolerance":0, "explain":"une phrase courte"}
+    ]
+  }
+  Consignes : 10 questions variées (QCM, vrai/faux, numérique), difficulté croissante, les réponses justes réparties
+  sur toutes les positions ; l'explication est une phrase de correction, pas un mini-cours.
+-->
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>اختبار: صوغ جمع المذكر السالم وإعرابه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#1f7a8c; --accent-dark:#145a68; --accent-soft:#e3f2f5;
+    --good:#2f9e5b; --good-soft:#e6f5ec; --bad:#d6453d; --bad-soft:#fdebea;
+    --ink:#22303c; --muted:#667788; --bg:#eef2f5; --paper:#fff; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif;font-size:17px;line-height:1.7}
+  .wrap{max-width:720px;margin:0 auto;padding:16px}
+  header.top{background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;border-radius:var(--radius);padding:16px 20px;margin-bottom:14px}
+  header.top h1{margin:0;font-size:1.35rem;line-height:1.4}
+  header.top .meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+  .chip{background:rgba(255,255,255,.22);border-radius:999px;padding:1px 12px;font-size:.85rem;font-weight:700}
+  .progress{height:10px;background:#d9e2e8;border-radius:999px;overflow:hidden;margin:6px 0 4px}
+  .progress i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+  .counter{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;font-weight:600;margin-bottom:10px}
+  .card{background:var(--paper);border-radius:var(--radius);padding:20px;box-shadow:0 4px 18px rgba(20,40,60,.1)}
+  .qtype{display:inline-block;background:var(--accent-soft);color:var(--accent-dark);border-radius:8px;padding:0 10px;font-size:.8rem;font-weight:800;margin-bottom:6px}
+  .q{font-size:1.15rem;font-weight:700;margin:2px 0 14px}
+  .opts{display:grid;gap:10px}
+  .opt{
+    font:inherit;text-align:start;background:#fff;border:2px solid #cfdbe3;border-radius:12px;padding:10px 14px;cursor:pointer;color:var(--ink);
+    display:flex;gap:10px;align-items:center;transition:border-color .15s, background .15s;
+  }
+  .opt:hover:not(:disabled){border-color:var(--accent);background:var(--accent-soft)}
+  .opt .k{flex:none;width:30px;height:30px;border-radius:50%;background:var(--accent-soft);color:var(--accent-dark);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.9rem}
+  .opt.correct{border-color:var(--good);background:var(--good-soft)}
+  .opt.correct .k{background:var(--good);color:#fff}
+  .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+  .opt.wrong .k{background:var(--bad);color:#fff}
+  .opt:disabled{cursor:default}
+  .tf{grid-template-columns:1fr 1fr}
+  .tf .opt{justify-content:center;font-weight:800;font-size:1.1rem}
+  .numrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .numrow input{font:inherit;width:160px;padding:9px 12px;border:2px solid #cfdbe3;border-radius:12px;direction:ltr;text-align:center}
+  .numrow input:focus{outline:none;border-color:var(--accent)}
+  .unit{font-weight:700;color:var(--muted)}
+  .btn{font:inherit;font-weight:800;border:0;border-radius:999px;padding:9px 24px;cursor:pointer;background:var(--accent);color:#fff}
+  .btn:hover{background:var(--accent-dark)}
+  .btn.ghost{background:#fff;color:var(--accent-dark);border:2px solid var(--accent)}
+  .btn:disabled{opacity:.5;cursor:default}
+  .feedback{margin-top:14px;border-radius:12px;padding:10px 14px;font-weight:600;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:var(--good-soft);color:#1f6b3e}
+  .feedback.ko{background:var(--bad-soft);color:#9b2d27}
+  .nextrow{margin-top:14px;display:none;justify-content:flex-start}
+  .nextrow.show{display:flex}
+  .result{text-align:center}
+  .score{font-size:3rem;font-weight:800;color:var(--accent-dark);line-height:1.1}
+  .medal{font-size:3rem}
+  .review{text-align:start;margin-top:16px}
+  .review .item{border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:.95rem}
+  .review .item.ok{background:var(--good-soft)}
+  .review .item.ko{background:var(--bad-soft)}
+  .review .item b{display:block}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
+  .hidden{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1 id="title"></h1>
+    <div class="meta" id="meta"></div>
+  </header>
+
+  <div id="quiz">
+    <div class="progress"><i id="bar"></i></div>
+    <div class="counter"><span id="count"></span><span id="liveScore"></span></div>
+    <div class="card" id="card"></div>
+  </div>
+
+  <div class="card result hidden" id="result"></div>
+</div>
+
+<script type="application/json" id="quiz-data">{"titre": "صوغ جمع المذكر السالم وإعرابه", "matiere": "اللغة العربية", "niveau": "الثانية إعدادي", "accent": "#2c6e91", "accentDark": "#1c4d69", "accentSoft": "#e2eff6", "questions": [{"type": "mcq", "q": "ما علامة رفع جمع المذكر السالم؟", "options": ["الألف", "الواو", "الياء", "الضمة"], "answer": 1, "explain": "يُرفع جمع المذكر السالم بالواو نيابة عن الضمة."}, {"type": "tf", "q": "يُجمع «معلم» جمع مذكر سالم فنقول «معلمون».", "answer": true, "explain": "«معلم» صفة لمذكر عاقل خالية من التاء فيصح جمعها هذا الجمع."}, {"type": "mcq", "q": "أي الكلمات التالية لا تُجمع جمع مذكر سالم؟", "options": ["مجتهد", "مخلص", "أخضر", "مهندس"], "answer": 2, "explain": "«أخضر» على وزن «أفعل فعلاء» فلا يُجمع هذا الجمع."}, {"type": "num", "q": "كم حرفًا يُزاد في آخر المفرد عند صوغ جمع المذكر السالم (الواو والنون مثلًا)؟", "answer": 2, "unit": "", "tolerance": 0, "explain": "يُزاد حرفان: واو ونون رفعًا أو ياء ونون نصبًا وجرًّا."}, {"type": "mcq", "q": "في «رأيتُ المهندسين» علامة نصب «المهندسين» هي:", "options": ["الفتحة", "الواو", "الألف", "الياء"], "answer": 3, "explain": "ينصب جمع المذكر السالم بالياء نيابة عن الفتحة."}, {"type": "tf", "q": "نقول في جمع «طلحة»: «طلحون».", "answer": false, "explain": "«طلحة» ينتهي بتاء التأنيث فلا يُجمع جمع مذكر سالم."}, {"type": "mcq", "q": "جمع «قاضٍ» جمع مذكر سالم رفعًا هو:", "options": ["قاضيان", "قاضِين", "قاضُون", "قاضيون"], "answer": 2, "explain": "تُحذف ياء المنقوص ويُضمّ ما قبل الواو فنقول «قاضُون»."}, {"type": "mcq", "q": "«حضر مهندسو المدرسة»: سبب سقوط النون في «مهندسو» هو:", "options": ["الإضافة", "التوكيد", "الجزم", "النفي"], "answer": 0, "explain": "تسقط نون جمع المذكر السالم عند الإضافة."}, {"type": "tf", "q": "«عشرون» في «حضر عشرون تلميذًا» ملحق بجمع المذكر السالم ويُرفع بالواو.", "answer": true, "explain": "أسماء العقود من عشرين إلى تسعين تُلحق بجمع المذكر السالم في إعرابها."}, {"type": "num", "q": "كم جمع مذكر سالم في الجملة: «جاء المعلمون والمهندسون وحضر الطلاب»؟", "answer": 2, "unit": "", "tolerance": 0, "explain": "«المعلمون» و«المهندسون» جمعا مذكر سالم، أما «الطلاب» فجمع تكسير."}]}</script>
+<script>
+(function(){
+  var Q = JSON.parse(document.getElementById('quiz-data').textContent);
+  var root = document.documentElement.style;
+  if (Q.accent) root.setProperty('--accent', Q.accent);
+  if (Q.accentDark) root.setProperty('--accent-dark', Q.accentDark);
+  if (Q.accentSoft) root.setProperty('--accent-soft', Q.accentSoft);
+
+  document.getElementById('title').textContent = 'اختبار: ' + Q.titre;
+  var meta = document.getElementById('meta');
+  [Q.matiere, Q.niveau, Q.questions.length + ' أسئلة'].forEach(function(t){
+    if(!t) return; var s=document.createElement('span'); s.className='chip'; s.textContent=t; meta.appendChild(s);
+  });
+
+  var LETTERS = ['أ','ب','ج','د','هـ'];
+  var TYPE_LABEL = {mcq:'اختيار من متعدد', tf:'صح أم خطأ', num:'جواب رقمي'};
+  var order, idx, score, answers;
+
+  function shuffle(a){ for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;} return a; }
+  function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
+
+  function start(){
+    order = Q.questions.map(function(_,i){return i;});
+    idx = 0; score = 0; answers = [];
+    document.getElementById('quiz').classList.remove('hidden');
+    document.getElementById('result').classList.add('hidden');
+    show();
+  }
+
+  function updateHeader(){
+    document.getElementById('bar').style.width = (idx / Q.questions.length * 100) + '%';
+    document.getElementById('count').textContent = 'السؤال ' + (idx+1) + ' من ' + Q.questions.length;
+    document.getElementById('liveScore').textContent = 'النقاط: ' + score;
+  }
+
+  function show(){
+    updateHeader();
+    var q = Q.questions[order[idx]];
+    var card = document.getElementById('card'); card.innerHTML = '';
+    card.appendChild(el('span','qtype',TYPE_LABEL[q.type]||''));
+    card.appendChild(el('div','q',q.q));
+
+    var fb = el('div','feedback');
+    var next = el('div','nextrow');
+    var nbtn = el('button','btn', idx === Q.questions.length-1 ? 'عرض النتيجة' : 'السؤال التالي');
+    nbtn.onclick = function(){ idx++; if(idx>=Q.questions.length) finish(); else show(); };
+    next.appendChild(nbtn);
+
+    function settle(ok, given){
+      if(ok) score++;
+      answers.push({q:q, ok:ok, given:given});
+      document.getElementById('liveScore').textContent = 'النقاط: ' + score;
+      fb.className = 'feedback show ' + (ok?'ok':'ko');
+      fb.textContent = (ok ? '✅ أحسنت! ' : '❌ ليست الإجابة الصحيحة. ') + (q.explain||'');
+      next.classList.add('show');
+      nbtn.focus();
+    }
+
+    if(q.type === 'mcq'){
+      var wrap = el('div','opts');
+      var perm = shuffle(q.options.map(function(_,i){return i;}));
+      var btns = [];
+      perm.forEach(function(oi, pos){
+        var b = el('button','opt'); b.appendChild(el('span','k',LETTERS[pos]||'•')); b.appendChild(el('span','',q.options[oi]));
+        b.onclick = function(){
+          btns.forEach(function(x){x.disabled=true;});
+          var ok = (oi === q.answer);
+          b.classList.add(ok?'correct':'wrong');
+          if(!ok) btns[perm.indexOf(q.answer)].classList.add('correct');
+          settle(ok, q.options[oi]);
+        };
+        btns.push(b); wrap.appendChild(b);
+      });
+      card.appendChild(wrap);
+    } else if(q.type === 'tf'){
+      var w = el('div','opts tf'); var tb=[];
+      [['صح',true],['خطأ',false]].forEach(function(p){
+        var b = el('button','opt',p[0]);
+        b.onclick = function(){
+          tb.forEach(function(x){x.disabled=true;});
+          var ok = (p[1] === q.answer);
+          b.classList.add(ok?'correct':'wrong');
+          if(!ok) tb[q.answer?0:1].classList.add('correct');
+          settle(ok, p[0]);
+        };
+        tb.push(b); w.appendChild(b);
+      });
+      card.appendChild(w);
+    } else if(q.type === 'num'){
+      var row = el('div','numrow');
+      var inp = el('input'); inp.type='text'; inp.inputMode='decimal'; inp.placeholder='؟';
+      var ok = el('button','btn','تحقق');
+      row.appendChild(inp);
+      if(q.unit) row.appendChild(el('span','unit',q.unit));
+      row.appendChild(ok);
+      card.appendChild(row);
+      function check(){
+        var raw = inp.value.replace(/[٠-٩]/g,function(d){return '٠١٢٣٤٥٦٧٨٩'.indexOf(d);}).replace(',','.').replace(/\s/g,'');
+        if(raw==='' || isNaN(Number(raw))){ inp.style.borderColor='var(--bad)'; return; }
+        inp.disabled = true; ok.disabled = true;
+        var good = Math.abs(Number(raw) - q.answer) <= (q.tolerance||0);
+        inp.style.borderColor = good ? 'var(--good)' : 'var(--bad)';
+        settle(good, raw);
+      }
+      ok.onclick = check;
+      inp.addEventListener('keydown', function(e){ if(e.key==='Enter') check(); });
+      setTimeout(function(){inp.focus();},50);
+    }
+
+    card.appendChild(fb);
+    card.appendChild(next);
+  }
+
+  function finish(){
+    document.getElementById('quiz').classList.add('hidden');
+    var r = document.getElementById('result'); r.classList.remove('hidden'); r.innerHTML='';
+    var total = Q.questions.length, pct = Math.round(score/total*100);
+    var medal = pct>=90 ? '🏆' : pct>=70 ? '🌟' : pct>=50 ? '👍' : '💪';
+    var msg = pct>=90 ? 'ممتاز! أتقنت الدرس' : pct>=70 ? 'جيد جدًا، استمر' : pct>=50 ? 'جيد، راجع الأخطاء وأعد المحاولة' : 'لا بأس، راجع الدرس ثم أعد الاختبار';
+    r.appendChild(el('div','medal',medal));
+    r.appendChild(el('div','score', score + ' / ' + total));
+    r.appendChild(el('div','',msg));
+
+    var rev = el('div','review');
+    answers.forEach(function(a,i){
+      var it = el('div','item ' + (a.ok?'ok':'ko'));
+      it.appendChild(el('b','', (i+1)+') '+a.q.q));
+      var corr = a.q.type==='mcq' ? a.q.options[a.q.answer] : a.q.type==='tf' ? (a.q.answer?'صح':'خطأ') : (a.q.answer + (a.q.unit?' '+a.q.unit:''));
+      it.appendChild(el('span','', a.ok ? '✅ ' + corr : '❌ إجابتك: ' + a.given + ' — الصواب: ' + corr));
+      rev.appendChild(it);
+    });
+    r.appendChild(rev);
+
+    var act = el('div','actions');
+    var again = el('button','btn','🔁 إعادة الاختبار'); again.onclick = start;
+    var wrongBtn = el('button','btn ghost','إعادة الأسئلة الخاطئة فقط');
+    var wrongs = answers.filter(function(a){return !a.ok;});
+    if(wrongs.length){
+      wrongBtn.onclick = function(){
+        var keep = wrongs.map(function(a){return a.q;});
+        Q.questions = keep; start();
+      };
+      act.appendChild(wrongBtn);
+    }
+    act.appendChild(again);
+    r.appendChild(act);
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  var ALL = Q.questions.slice();
+  document.addEventListener('click', function(e){
+    if(e.target && e.target.textContent === '🔁 إعادة الاختبار'){ Q.questions = ALL.slice(); }
+  }, true);
+
+  start();
+})();
+</script>
+</body>
+</html>

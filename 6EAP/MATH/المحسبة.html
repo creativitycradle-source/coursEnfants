@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المحسبة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#1f7a8c;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#145a68;
+    --accent-soft:#e3f2f5;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+<header class="head"><h1>المحسبة</h1><div class="meta"><span class="chip">الرياضيات</span><span class="chip">السادس ابتدائي</span><span class="chip">⏱ 45 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+<section>
+<h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+<div class="box objectif">المحسبة آلة صغيرة تُسرّع الحساب، لكنها لا تفكر مكاننا: نحن من يختار العملية ويتحقق من المعقولية.<ul><li>أتعرف على مفاتيح المحسبة ووظيفة كل منها.</li><li>أنجز عمليات على الأعداد الصحيحة والعشرية باستعمالها.</li><li>أستعمل مفاتيح الذاكرة M+ و M− و MR لحساب تعابير مركبة وأتحقق من النتيجة بالتقدير.</li></ul></div></section>
+<section class="cours">
+<h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+<h3>1) مفاتيح المحسبة</h3>
+<table class="tbl"><tr><th>المفتاح</th><th>وظيفته</th></tr>
+<tr><td>ON/C</td><td>تشغيل المحسبة ومسح الشاشة</td></tr>
+<tr><td>OFF</td><td>إطفاء المحسبة</td></tr>
+<tr><td>0 … 9 و «.»</td><td>إدخال الأرقام والفاصلة العشرية</td></tr>
+<tr><td>+ ، − ، × ، ÷</td><td>العمليات الأربع</td></tr>
+<tr><td>=</td><td>إظهار النتيجة</td></tr>
+<tr><td>M+ / M−</td><td>إضافة العدد الظاهر إلى الذاكرة / طرحه منها</td></tr>
+<tr><td>MR (أو MRC)</td><td>استدعاء العدد المخزن؛ والضغط عليه مرة ثانية يمحو الذاكرة</td></tr></table>
+<div class="exemple"><b>مثال 1 :</b> لحساب 36 × 25: اضغط 3 6 × 2 5 = فيظهر 900.</div>
+<div class="exemple"><b>مثال 2 :</b> لحساب 7,5 + 2,25: اضغط 7 . 5 + 2 . 2 5 = فيظهر 9,75.</div>
+<h3>2) استعمال الذاكرة في الحساب المركب</h3>
+<p>لحساب (355 + 145) − (95 × 48): نحسب الجزء الأول ونخزنه، ثم الجزء الثاني ونطرحه من الذاكرة.</p>
+<p>355 + 145 = M+ &nbsp;←&nbsp; 95 × 48 = M− &nbsp;←&nbsp; MR. فنجد: 500 − 4 560 = <b>−4 060</b>.</p>
+<div class="exemple"><b>مثال 2 :</b> (25 × 4) + (36 × 3): اضغط 25 × 4 = M+ ثم 36 × 3 = M+ ثم MR فيظهر 100 + 108 = 208.</div>
+<div class="retiens"><b class="lbl">💡 أتذكر :</b> المحسبة تحسب بسرعة لكنها قد تخطئ بسبب ضغطتي خاطئة؛ لذلك أقدّر النتيجة ذهنيًا قبل الحساب وأقارنها بعده. أمسح الذاكرة قبل كل حساب جديد.</div>
+<div class="box" style="background:var(--accent-soft);margin-top:10px"><b>🔎 للتوسع :</b> بعض المحاسب البسيطة تنجز العمليات بالترتيب الذي تُدخَل به، فتعطي 8 + 5 × 2 = 26، بينما المحاسب العلمية تحترم أسبقية الضرب فتعطي 18. استعمال الذاكرة يحل هذه المشكلة في كل الحالات.</div></section>
+<section>
+<h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+<div class="activite"><p><b>العتاد :</b> محسبة، ورقة وقلم.</p><ol><li>احسب (355 + 145) − (95 × 48) بالمحسبة مستعملًا M+ و M− و MR، ودوّن تسلسل المفاتيح.</li><li>قدّر النتيجة ذهنيًا (500 − 4 500 ≈ −4 000) وقارنها بما ظهر على الشاشة.</li><li>اختر مع زميلك عمليتين أخريين، تبادلا تسلسل المفاتيح، وتحققا من نتيجة بعضكما.</li></ol></div></section>
+<section>
+<h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">أكمل / صِل</span>
+<div>صِل كل مفتاح بوظيفته: <ol><li>ON/C : <span class="line"></span></li><li>M+ : <span class="line"></span></li><li>M− : <span class="line"></span></li><li>MR (أو MRC) : <span class="line"></span></li></ol><div class="bank">تشغيل ومسح الشاشة — إضافة العدد الظاهر إلى الذاكرة — طرح العدد الظاهر من الذاكرة — استدعاء العدد المخزن في الذاكرة</div></div></div>
+<div class="ex"><span class="num">2</span><span class="type">حساب مباشر</span>
+<div>استعمل المحسبة لإنجاز العمليات التالية ثم دوّن النتيجة:<ol><li>4 827 + 3 589 = <span class="line"></span></li><li>7 000 − 2 458 = <span class="line"></span></li><li>36 × 125 = <span class="line"></span></li><li>1 296 ÷ 16 = <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">3</span><span class="type">الأعداد العشرية</span>
+<div>احسب بالمحسبة (لا تنس الفاصلة العشرية «.»):<ol><li>12,5 × 4 = <span class="line"></span></li><li>3,75 + 2,6 = <span class="line"></span></li><li>9 − 4,25 = <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">4</span><span class="type">صح أم خطأ</span>
+<div>ضع علامة ✓ أو ✗ أمام كل جملة:<ol><li>يضيف المفتاح M+ العدد الظاهر على الشاشة إلى الذاكرة. <span class="line"></span></li><li>المفتاح ON/C يطفئ المحسبة نهائيًا. <span class="line"></span></li><li>الضغط مرتين متتاليتين على مفتاح الاستدعاء MRC يمحو الذاكرة. <span class="line"></span></li><li>ناتج 95 × 48 هو 4 560. <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">5</span><span class="type">اكتشف الخطأ</span>
+<div>ضغطت سلمى على المفاتيح: 8 + 5 × 2 = فظهر لها 26 في محسبة بسيطة، بينما الجواب الصحيح هو 18 لأن الضرب له الأسبقية.<ol><li>لماذا ظهر 26؟ <span class="line"></span></li><li>اكتب تسلسل المفاتيح الذي يعطي 18 باستعمال الذاكرة. <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">6</span><span class="type">استعمال الذاكرة</span>
+<div>احسب (240 + 160) − (35 × 8) باستعمال مفاتيح الذاكرة.<ol><li>اكتب تسلسل المفاتيح كاملًا. <span class="line long"></span></li><li>النتيجة : <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">7</span><span class="type">وضعية مسألة</span>
+<div>اشترى سعيد 3 دفاتر ثمن الواحد 12,50 درهمًا و4 أقلام ثمن الواحد 7,25 دراهم، وأدّى ورقة من 100 درهم.<ol><li>ما ثمن مشترياته؟ <span class="line"></span></li><li>كم درهمًا سيسترجع؟ <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">8</span><span class="type">تحدٍّ وتقدير</span>
+<div>احسب (1 250 × 24) − (3 600 ÷ 8) + 975.<ol><li>قدّر النتيجة ذهنيًا أولًا (استعمل عددًا مدوّرًا مثل 1 250 ≈ 1 000) : <span class="line"></span></li><li>احسبها بالمحسبة : <span class="line"></span></li><li>قارن بين تقديرك والنتيجة. هل هما متقاربان؟ <span class="line"></span></li></ol></div></div>
+</section>
+<details class="corrige">
+<summary>التصحيح</summary>
+<div class="corrige-body">
+<div class="ans"><b class="n">1)</b> ON/C : تشغيل المحسبة ومسح الشاشة. M+ : إضافة العدد الظاهر إلى الذاكرة. M− : طرح العدد الظاهر من الذاكرة. MR : استدعاء العدد المخزن.</div>
+<div class="ans"><b class="n">2)</b> (1) 8 416 &nbsp; (2) 4 542 &nbsp; (3) 4 500 &nbsp; (4) 81.</div>
+<div class="ans"><b class="n">3)</b> (1) 50 &nbsp; (2) 6,35 &nbsp; (3) 4,75.</div>
+<div class="ans"><b class="n">4)</b> (1) ✓ &nbsp; (2) ✗ (يمسح الشاشة فقط، والإطفاء بمفتاح OFF) &nbsp; (3) ✓ &nbsp; (4) ✓ لأن 95 × 48 = 4 560.</div>
+<div class="ans"><b class="n">5)</b> (1) المحسبة البسيطة تنجز العمليات بالترتيب الذي أُدخلت به: 8 + 5 = 13 ثم 13 × 2 = 26، دون احترام أسبقية الضرب. (2) 5 × 2 = M+ ، ثم 8 + MR = فنحصل على 18. (يمكن أيضًا إنجاز 5 × 2 = 10 ثم إضافته إلى 8.)</div>
+<div class="ans"><b class="n">6)</b> (1) 240 + 160 = M+ ، ثم 35 × 8 = M− ، ثم MR. (2) 400 − 280 = <b>120</b>.</div>
+<div class="ans"><b class="n">7)</b> (1) الدفاتر: 3 × 12,50 = 37,50 درهمًا. الأقلام: 4 × 7,25 = 29 درهمًا. المجموع: 37,50 + 29 = <b>66,50 درهمًا</b>. (2) المتبقي: 100 − 66,50 = <b>33,50 درهمًا</b>.</div>
+<div class="ans"><b class="n">8)</b> (1) تقدير: 1 000 × 24 = 24 000 (أو 1 250 × 24 ≈ 30 000)، و3 600 ÷ 8 ≈ 450، فالنتيجة قريبة من 30 000. (2) 1 250 × 24 = 30 000 ، 3 600 ÷ 8 = 450 ، 30 000 − 450 + 975 = <b>30 525</b>. (3) التقدير القريب 30 000 قريب من 30 525، إذن النتيجة معقولة. التقدير يساعد على اكتشاف أخطاء الضغط على المفاتيح.</div>
+</div>
+</details>
+<div class="foot">الرياضيات - السادس ابتدائي - المحسبة</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

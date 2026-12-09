@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>صوغ جمع المذكر السالم وإعرابه</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2c6e91;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#1c4d69;
+    --accent-soft:#e2eff6;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+<header class="head"><h1>صوغ جمع المذكر السالم وإعرابه</h1><div class="meta"><span class="chip">اللغة العربية</span><span class="chip">الثانية إعدادي</span><span class="chip">⏱ 55 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+
+<section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2><div class="box objectif">كيف نتحدث عن أكثر من اثنين من الذكور العقلاء بكلمة واحدة تحتفظ بمفردها؟ في هذه الحصة نتعلم صوغ جمع المذكر السالم وإعرابه.<ul><li>في نهاية الحصة أعرّف جمع المذكر السالم وأذكر شروطه.</li><li>أصوغه من الاسم الصحيح والمنقوص والمقصور وأتعرّف على ما يُلحق به.</li><li>أُعرب جمع المذكر السالم وملحقاته في جمل مختلفة، وأميّزه من المثنى.</li></ul></div></section>
+
+<section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+<h3>1) تعريف جمع المذكر السالم</h3>
+<p>هو اسم يدل على أكثر من اثنين، ويُصاغ بزيادة <b>واو ونون</b> في حالة الرفع، أو <b>ياء ونون</b> في حالتي النصب والجر، على آخر مفرده، مع سلامة نظم المفرد (أي بقاء حروفه كما هي).</p>
+<div class="exemple"><b>مثال 1 :</b> مسلم ← مسلمون (رفعًا) ، مسلمين (نصبًا وجرًّا).</div>
+<div class="exemple"><b>مثال 2 :</b> مجتهد ← جاء المجتهدون ؛ كافأتُ المجتهدين ؛ تحدثتُ إلى المجتهدين.</div>
+
+<h3>2) شروط جمع المذكر السالم</h3>
+<table class="tbl"><tr><th>نوع الاسم</th><th>الشروط</th><th>مثال</th></tr>
+<tr><td>العلَم (اسم الشخص)</td><td>مذكر، عاقل، خالٍ من تاء التأنيث، غير مركّب</td><td>خالد ← خالدون ؛ عمر ← عمرون</td></tr>
+<tr><td>الصفة</td><td>مذكر عاقل، خالية من تاء التأنيث، ليست على وزن «أفعل فعلاء» ولا «فعلان فعلى»، ولا مما يستوي فيه المذكر والمؤنث</td><td>مخلص ← مخلصون ؛ مهندس ← مهندسون</td></tr></table>
+<div class="exemple"><b>لا يُجمع هذا الجمع :</b> طلحة (تاء التأنيث) ، زينب (مؤنث) ، أخضر (أفعل فعلاء) ، عطشان (فعلان فعلى) ، جريح (يستوي فيه المذكر والمؤنث) ، سيبويه (مركّب) ، كتاب (غير عاقل).</div>
+
+<h3>3) كيف نصوغ جمع المذكر السالم؟</h3>
+<table class="tbl"><tr><th>نوع المفرد</th><th>القاعدة</th><th>المفرد ← الجمع</th></tr>
+<tr><td>الصحيح</td><td>نزيد العلامة مباشرة دون تغيير</td><td>معلم ← معلمون / معلمين</td></tr>
+<tr><td>المنقوص</td><td>تُحذف ياؤه، ويُضمّ ما قبل الواو ويُكسر ما قبل الياء</td><td>قاضٍ ← قاضُون / قاضِين ؛ الداعي ← الداعُون / الداعِين</td></tr>
+<tr><td>المقصور</td><td>تُحذف ألفه ويبقى ما قبلها مفتوحًا دليلًا عليها</td><td>مصطفى ← مصطفَون / مصطفَين ؛ الأعلى ← الأعلَون / الأعلَين</td></tr>
+<tr><td>الممدود</td><td>تبقى الهمزة إن كانت أصلية أو منقلبة عن أصل</td><td>بنّاء ← بنّاءون / بنّاءين ؛ وضّاء ← وضّاءون</td></tr></table>
+<div class="exemple"><b>ملاحظة :</b> عند الإضافة تسقط النون: «مهندسو المدرسة» ، «معلمي القسم». ونون الجمع <b>مفتوحة</b> (المعلمونَ) بخلاف نون المثنى فهي <b>مكسورة</b> (المعلمانِ).</div>
+
+<h3>4) إعراب جمع المذكر السالم</h3>
+<p>يُرفع بالواو نيابة عن الضمة: جاء <b>المجتهدون</b>. ويُنصب بالياء نيابة عن الفتحة: كافأتُ <b>المجتهدين</b>. ويُجر بالياء نيابة عن الكسرة: مررتُ بـ<b>المجتهدين</b>.</p>
+<div class="exemple"><b>مثال 1 :</b> «حضر المعلمون» ← المعلمون: فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم.</div>
+<div class="exemple"><b>مثال 2 :</b> «كان التلاميذ مجتهدين» ← مجتهدين: خبر كان منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم.</div>
+
+<h3>5) ما يُلحق بجمع المذكر السالم</h3>
+<p>ألفاظ لا تستوفي شروطه لكنها تُعرب إعرابه، منها: <b>أولو</b> (بمعنى أصحاب) ، <b>عالمون</b> ، <b>أهلون</b> ، <b>سنون</b> ، <b>بنون</b> ، <b>عِلّيّون</b> ، وأسماء العقود من <b>عشرون إلى تسعون</b>.</p>
+<div class="exemple"><b>مثال 1 :</b> «حضر عشرون تلميذًا» ← عشرون: فاعل مرفوع وعلامة رفعه الواو لأنه ملحق بجمع المذكر السالم.</div>
+<div class="exemple"><b>مثال 2 :</b> «احترمتُ أولي العلم» ← أولي: مفعول به منصوب وعلامة نصبه الياء لأنه ملحق بجمع المذكر السالم، وهو مضاف.</div>
+
+<div class="retiens"><b class="lbl">💡 أتذكر :</b> جمع المذكر السالم = المفرد + (ونَ) رفعًا أو (ينَ) نصبًا وجرًّا. لا يُصاغ إلا من علَم أو صفة لمذكر عاقل خالٍ من التاء. يُرفع بالواو ويُنصب ويُجر بالياء، وتسقط نونه عند الإضافة.</div>
+<div class="exemple"><b>🚀 للتوسع :</b> الأصل في الأسماء غير العاقلة أنها لا تُجمع هذا الجمع، لكن بعض الألفاظ (مثل «سنون» و«أرضون») أُلحقت به لورودها عن العرب. وحين نجمع «قاضٍ» نحذف الياء فنقول «القاضُون» لا «القاضيون» لثقل الضمة على الياء، وأصلها «القاضِيُون».</div>
+</section>
+
+<section><h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2><div class="activite"><p><b>الأدوات :</b> بطاقات ملوّنة، قلم، سبّورة صغيرة.</p><ol><li>اكتب على 10 بطاقات كلمات مختلفة (مهندس، زينب، قاضٍ، أخضر، مصطفى، عطشان، معلم، كتاب، طلحة، مخلص).</li><li>اطرح على نفسك أسئلة الشروط: هل هو مذكر؟ عاقل؟ بلا تاء تأنيث؟ ليس على «أفعل» أو «فعلان»؟ ثم ضع البطاقة في «يُجمع» أو «لا يُجمع».</li><li>اصغ جمع المذكر السالم رفعًا ونصبًا للبطاقات التي تُجمع.</li><li>ألّف جملتين: واحدة بجمع مرفوع وأخرى بجمع منصوب أو مجرور، ثم أعربهما شفهيًا مع زميلك.</li></ol></div></section>
+
+<section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>الكلمة التي يمكن جمعها جمع مذكر سالم هي: <span class="box-sq"></span> فاطمة &nbsp; <span class="box-sq"></span> أحمر &nbsp; <span class="box-sq"></span> مهندس &nbsp; <span class="box-sq"></span> قلم</div></div>
+<div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span><div>أ) يُرفع جمع المذكر السالم بالواو. <span class="line"></span><br>ب) نقول «طلحون» في جمع «طلحة». <span class="line"></span><br>ج) نون جمع المذكر السالم مفتوحة. <span class="line"></span><br>د) «عشرون» ملحق بجمع المذكر السالم. <span class="line"></span></div></div>
+<div class="ex"><span class="num">3</span><span class="type">اجمع جمع مذكر سالم</span><div>اجمع كلًّا مما يأتي رفعًا ثم نصبًا: مسلم ، قاضٍ ، مصطفى ، بنّاء.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">4</span><span class="type">تصنيف في جدول</span><div>صنّف الكلمات إلى «تُجمع جمع مذكر سالم» و«لا تُجمع» مع ذكر السبب: مخلص ، أخضر ، زينب ، عطشان ، مجتهد ، جريح.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">5</span><span class="type">أكمل بالصيغة المناسبة</span><div>أ) جاء ... (المعلم) إلى القسم. &nbsp; ب) كافأتُ ... (المتفوق). &nbsp; ج) مررتُ بـ... (المهندس). &nbsp; د) حضر ... المدرسة (مهندس) إلى الاحتفال.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">6</span><span class="type">الإعراب</span><div>أعرب ما تحته خط: &nbsp; أ) نجح <u>المجتهدون</u>. &nbsp; ب) شكرتُ <u>المتفوقين</u>. &nbsp; ج) مررتُ بـ<u>العاملين</u>. &nbsp; د) حضر <u>عشرون</u> تلميذًا.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">تصحيح الخطأ</span><div>صحّح الخطأ: &nbsp; أ) جاء المعلمين. &nbsp; ب) رأيتُ المهندسون. &nbsp; ج) حضر معلمونَ المدرسة. &nbsp; د) جاء القاضيون.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية إدماجية</span><div>اكتب فقرة من 5 أسطر عن فريق كرة القدم في مؤسستك مستعملًا 4 جموع مذكر سالمة على الأقل (واحد مرفوع وواحد منصوب وواحد مجرور وواحد مضاف)، ثم أعرب جمعين منها.<span class="line long"></span></div></div>
+</section>
+
+<details class="corrige"><summary>التصحيح</summary><div class="corrige-body">
+<div class="ans"><b class="n">1)</b> مهندس: صفة لمذكر عاقل خالية من التاء (فاطمة مؤنثة، أحمر على وزن أفعل، قلم غير عاقل).</div>
+<div class="ans"><b class="n">2)</b> أ) صحيح. ب) خطأ: «طلحة» ينتهي بتاء التأنيث فلا يُجمع هذا الجمع. ج) صحيح: (المسلمونَ) بخلاف نون المثنى المكسورة. د) صحيح: أسماء العقود من «عشرون» إلى «تسعون» تُلحق به.</div>
+<div class="ans"><b class="n">3)</b> مسلمون / مسلمين ؛ قاضُون / قاضِين (حذف الياء) ؛ مصطفَون / مصطفَين (حذف الألف مع بقاء الفتحة) ؛ بنّاءون / بنّاءين (بقاء الهمزة).</div>
+<div class="ans"><b class="n">4)</b> تُجمع: مخلص ، مجتهد (صفتان لمذكر عاقل). لا تُجمع: أخضر (على وزن أفعل فعلاء) ، زينب (مؤنث) ، عطشان (فعلان فعلى) ، جريح (يستوي فيه المذكر والمؤنث).</div>
+<div class="ans"><b class="n">5)</b> أ) المعلمون (فاعل مرفوع بالواو). ب) المتفوقين (مفعول به منصوب بالياء). ج) المهندسين (مجرور بالباء بالياء). د) مهندسو (فاعل مرفوع بالواو، وتسقط النون للإضافة).</div>
+<div class="ans"><b class="n">6)</b> أ) المجتهدون: فاعل مرفوع وعلامة رفعه الواو لأنه جمع مذكر سالم. ب) المتفوقين: مفعول به منصوب وعلامة نصبه الياء لأنه جمع مذكر سالم. ج) العاملين: اسم مجرور بالباء وعلامة جره الياء لأنه جمع مذكر سالم. د) عشرون: فاعل مرفوع وعلامة رفعه الواو لأنه ملحق بجمع المذكر السالم.</div>
+<div class="ans"><b class="n">7)</b> أ) جاء المعلمون (فاعل يُرفع بالواو). ب) رأيتُ المهندسين (مفعول به يُنصب بالياء). ج) حضر معلمو المدرسة (تسقط النون عند الإضافة). د) جاء القاضُون (تُحذف ياء المنقوص عند الجمع).</div>
+<div class="ans"><b class="n">8)</b> الإنتاج حرّ؛ المعيار: صحة صيغ الجمع، وتنوّع المواضع الإعرابية (رفع ونصب وجر وإضافة)، وصحة إعراب جمعين على الأقل مع ذكر العلامة الأصلية والفرعية.</div>
+</div></details>
+<div class="foot">صوغ جمع المذكر السالم وإعرابه</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>
