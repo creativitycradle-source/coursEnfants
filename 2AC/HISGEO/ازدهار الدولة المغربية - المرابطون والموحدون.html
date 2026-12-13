@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ازدهار الدولة المغربية - المرابطون والموحدون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b8672a;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#8a4a1a;
+    --accent-soft:#fbeedf;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+<header class="head"><h1>ازدهار الدولة المغربية - المرابطون والموحدون</h1><div class="meta"><span class="chip">الاجتماعيات - التاريخ</span><span class="chip">الثانية إعدادي</span><span class="chip">⏱ 55 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+<section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2><div class="box objectif">كيف أصبح المغرب قلب الغرب الإسلامي (الغرب الإسلامي) في عهد دولتين كبيرتين؟ نتتبع مسار المرابطين ثم الموحدين، ونتعرف على رجالهما ومظاهر حضارتهما.<ul><li>في نهاية الحصة أحدد مراحل نشأة وازدهار وسقوط الدولتين المرابطية والموحدية.</li><li>أبرز السمات الشخصية لمؤسسيهما (ابن ياسين، يوسف بن تاشفين، ابن تومرت، عبد المؤمن).</li><li>أذكر مظاهر الحضارة من خلال شخصية ابن رشد وأقارن بين الدولتين.</li></ul></div></section>
+<section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+<h3>1) الإشكال</h3>
+<p>أسس المرابطون والموحدون أكبر دولتين في الغرب الإسلامي (الغرب الإسلامي)، وبلغ المغرب في عهدهما أوج قوته. فكيف تطورت الدولتان؟ وما هي سمات مؤسسيهما؟ وما مظاهر حضارتهما؟</p>
+<h3>2) الدولة المرابطية</h3>
+<p>انطلقت الحركة المرابطية من قبائل صنهاجة بالصحراء، ونظّمها <b>عبد الله بن ياسين</b> حول الرباط (الرباط) تنظيمًا دينيًا وعسكريًا، وذلك في منتصف القرن 5هـ / 11م. أما المؤسس الحقيقي للدولة فهو <b>يوسف بن تاشفين</b> (وُلد حوالي سنة 1010)، وكان متواضعًا تقيًا لا يأخذ إلا الضرائب الشرعية. أسس مدينة <b>مراكش</b> عاصمةً للدولة (حوالي 1070)، وانتصر على النصارى في معركة <b>الزلاقة</b> سنة 1086. امتدت الدولة من الصحراء جنوبًا إلى الأندلس شمالًا. وبعد وفاة يوسف (بداية القرن 12م) ضعفت الدولة، ثم انهارت أمام الموحدين سنة 1147.</p>
+<div class="exemple"><b>مثال 1 :</b> الرباط المرابطي: مكان للتعبد والتدريب العسكري جمع أتباع ابن ياسين وأعطاهم الانضباط والقوة.</div>
+<div class="exemple"><b>مثال 2 :</b> زهد يوسف بن تاشفين: اكتفى بالضرائب الشرعية ولم يفرض ما يُثقل كاهل الناس، فكسب تأييد السكان.</div>
+<h3>3) الدولة الموحدية</h3>
+<p>ظهرت الحركة الموحدية مع <b>محمد بن تومرت</b> (المهدي) من قبيلة مصمودة، وُلد في الثمانينات من القرن 11م، وكان فقيرًا عالمًا بالعلوم الدينية، سافر إلى المشرق لطلب العلم، ثم أعلن نفسه مهديًا وتوفي حوالي 1130. خلفه تلميذه <b>عبد المؤمن بن علي الكومي</b> الذي دخل مراكش سنة 1147. اتسعت الدولة فشملت المغرب الأقصى والمغرب الأوسط وإفريقية والأندلس. وبعد هزيمة <b>العقاب</b> أمام النصارى سنة 1212 أخذت الدولة تضعف، ثم سقطت بيد المرينيين سنة 1269.</p>
+<div class="exemple"><b>مثال 1 :</b> ابن تومرت: ترك فقره وتفرغ للعلم والرحلة إلى المشرق، فاكتسب مكانة دينية جعلت الناس يلتفون حوله.</div>
+<div class="exemple"><b>مثال 2 :</b> عبد المؤمن: واصل مشروع أستاذه فأسقط مراكش (1147) ووحّد المغرب والأندلس وجزءًا من المغرب العربي (المغرب الأوسط وإفريقية).</div>
+<h3>4) جدول زمني ومقارنة</h3>
+<table class="tbl"><tr><th>المقارنة</th><th>المرابطون</th><th>الموحدون</th></tr>
+<tr><td>المؤسس / الزعيم</td><td>ابن ياسين ثم ابن تاشفين</td><td>ابن تومرت ثم عبد المؤمن</td></tr>
+<tr><td>الأصل</td><td>صنهاجة (الصحراء)</td><td>مصمودة</td></tr>
+<tr><td>العاصمة</td><td>مراكش</td><td>مراكش (دخلها عبد المؤمن 1147)</td></tr>
+<tr><td>معركة كبرى</td><td>الزلاقة 1086 (نصر)</td><td>العقاب 1212 (هزيمة)</td></tr>
+<tr><td>النهاية</td><td>انهيار 1147 أمام الموحدين</td><td>سقوط 1269 بيد المرينيين</td></tr></table>
+<h3>5) مظاهر الحضارة: ابن رشد</h3>
+<p><b>ابن رشد</b> (أبو الوليد محمد) وُلد بقرطبة سنة 1126، عالم موسوعي في الطب والفقه والأدب والفلسفة، وكان قاضيًا وشارحًا لأرسطو. تُرجمت مؤلفاته إلى اللاتينية وأثّرت في أوربا قرونًا. استدعاه الموحدون إلى المغرب وتوفي بمراكش سنة 1198.</p>
+<div class="exemple"><b>مثال :</b> شرح ابن رشد لأرسطو جعل الأوربيين يطلعون على الفلسفة اليونانية عبر الترجمة اللاتينية لأعماله.</div>
+<div class="retiens"><b class="lbl">💡 أتذكر :</b> طوّر المرابطون والموحدون الدولة المغربية سياسيًا وفكريًا، ووحّدوا المغرب والأندلس وجزءًا من المغرب العربي. وبعد انهيار الموحدين ضعف الغرب الإسلامي وسقطت الأندلس.</div>
+<div class="exemple"><b>🚀 لنذهب أبعد :</b> لاحظ أن الدولتين انطلقتا من حركة دينية منظمة (الرباط عند المرابطين، وحركة المهدي عند الموحدين). فكّر: لماذا كان التنظيم الديني والعسكري مصدر قوة في بداية الدولة؟</div></section>
+<section><h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2><div class="activite"><p><b>الأدوات :</b> ورقة كبيرة، أقلام ملوّنة، مسطرة.</p><ol><li>ارسم محورًا زمنيًا من 1000 إلى 1300 (تقسيم لكل 50 سنة).</li><li>سجّل عليه بلون أحمر أحداث المرابطين (1070، 1086، 1147) وبلون أخضر أحداث الموحدين (1147، 1212، 1269).</li><li>أضف حدثين يخصان ابن رشد (1126 و1198).</li><li>اكتب جملتين تبيّنان ما يجمع الدولتين وما يميّز إحداهما عن الأخرى.</li></ol></div></section>
+<section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>نظّم قبائل صنهاجة حول الرباط: <span class="box-sq"></span> يوسف بن تاشفين &nbsp; <span class="box-sq"></span> عبد الله بن ياسين &nbsp; <span class="box-sq"></span> ابن تومرت &nbsp; <span class="box-sq"></span> عبد المؤمن</div></div>
+<div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span><div>أ) كان يوسف بن تاشفين لا يأخذ إلا الضرائب الشرعية. <span class="line"></span><br>ب) انتصر الموحدون في معركة الزلاقة سنة 1086. <span class="line"></span><br>ج) توفي ابن رشد بمراكش سنة 1198. <span class="line"></span><br>د) سقطت الدولة الموحدية بيد المرابطين. <span class="line"></span></div></div>
+<div class="ex"><span class="num">3</span><span class="type">وصل (الشخصية ⟷ الإنجاز)</span><div>صِل: ابن تاشفين • ابن تومرت • عبد المؤمن • ابن رشد ⟷ دخول مراكش 1147 ، شرح أرسطو ، تأسيس مراكش والزلاقة ، إعلان نفسه مهديًا<span class="line long"></span></div></div>
+<div class="ex"><span class="num">4</span><span class="type">رتّب زمنيًا (شريط زمني)</span><div>رتّب من الأقدم إلى الأحدث: هزيمة العقاب ، الزلاقة ، سقوط الموحدين بيد المرينيين ، دخول عبد المؤمن مراكش.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">5</span><span class="type">أكمل</span><div>وُلد ابن رشد بمدينة ... سنة ... ، وتوفي بمراكش سنة ... ، وكان قاضيًا وشارحًا لكتب ...<span class="line long"></span></div></div>
+<div class="ex"><span class="num">6</span><span class="type">تحليل خريطة موصوفة</span><div>خريطة تُظهر امتداد الدولة المرابطية: تبدأ من الصحراء في الجنوب مرورًا بمراكش في الداخل وصولًا إلى الأندلس في الشمال. وخريطة الدولة الموحدية تشمل المغرب الأقصى والمغرب الأوسط وإفريقية والأندلس.<br>أ) ما الأمصار التي ضمّتها كل دولة؟ ب) أي الدولتين كانت أوسع شرقًا ولماذا؟ ج) ما العاصمة المشتركة؟<span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">أسباب التراجع والسقوط</span><div>اذكر سببين لضعف الدولة المرابطية وسببين لضعف الدولة الموحدية (استعن بالدرس: وفاة القائد القوي، الهزائم، المنافسين).<span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span><div>طلب منك معلم التاريخ أن تقارن بين الدولتين. اكتب فقرة من 5 أسطر تبيّن فيها: المؤسسين وسماتهم، أبرز الأحداث بتواريخها، ثم مظهرًا من مظاهر الحضارة.<span class="line long"></span><span class="line long"></span><span class="line long"></span></div></div>
+</section>
+<details class="corrige"><summary>التصحيح</summary><div class="corrige-body">
+<div class="ans"><b class="n">1)</b> عبد الله بن ياسين: نظّم الحركة حول الرباط دينيًا وعسكريًا.</div>
+<div class="ans"><b class="n">2)</b> أ) صحيح. ب) خطأ: الزلاقة نصر للمرابطين بقيادة يوسف بن تاشفين. ج) صحيح. د) خطأ: سقطت بيد المرينيين سنة 1269.</div>
+<div class="ans"><b class="n">3)</b> ابن تاشفين ← تأسيس مراكش والزلاقة ؛ ابن تومرت ← إعلان نفسه مهديًا ؛ عبد المؤمن ← دخول مراكش 1147 ؛ ابن رشد ← شرح أرسطو.</div>
+<div class="ans"><b class="n">4)</b> الزلاقة (1086) ← دخول عبد المؤمن مراكش (1147) ← هزيمة العقاب (1212) ← سقوط الموحدين بيد المرينيين (1269).</div>
+<div class="ans"><b class="n">5)</b> قرطبة ؛ 1126 ؛ 1198 ؛ أرسطو.</div>
+<div class="ans"><b class="n">6)</b> أ) المرابطون: الصحراء والمغرب والأندلس ؛ الموحدون: المغرب الأقصى والأوسط وإفريقية والأندلس. ب) الدولة الموحدية لأنها شملت المغرب الأوسط وإفريقية. ج) مراكش.</div>
+<div class="ans"><b class="n">7)</b> المرابطون: ضعف الدولة بعد وفاة يوسف بن تاشفين، وظهور الحركة الموحدية المنافسة التي أسقطتها سنة 1147. الموحدون: هزيمة العقاب أمام النصارى سنة 1212 ثم ضغط المرينيين الذين أسقطوا الدولة سنة 1269.</div>
+<div class="ans"><b class="n">8)</b> الإجابة حرّة؛ المعيار: ذكر ابن ياسين/ابن تاشفين وابن تومرت/عبد المؤمن وسماتهم، وتواريخ مثل 1086 و1147 و1212 و1269، ومظهرًا حضاريًا مثل ابن رشد.</div>
+<div class="ans"><b class="n">النشاط)</b> المحور الزمني: 1070 مراكش، 1086 الزلاقة، 1126 ميلاد ابن رشد، 1147 سقوط المرابطين ودخول مراكش، 1198 وفاة ابن رشد، 1212 العقاب، 1269 سقوط الموحدين.</div>
+</div></details>
+<div class="foot">ازدهار الدولة المغربية - المرابطون والموحدون</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

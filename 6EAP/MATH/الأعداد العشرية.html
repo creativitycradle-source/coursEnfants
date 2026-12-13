@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الأعداد العشرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2563b8;
+    --accent-dark:#1b4a8f;
+    --accent-soft:#e4eefb;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+<header class="head"><h1>الأعداد العشرية</h1><div class="meta"><span class="chip">الرياضيات</span><span class="chip">السادس ابتدائي</span><span class="chip">⏱ 45 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+
+<section>
+<h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+<div class="box objectif">نستعمل الأعداد العشرية كل يوم: ثمن قلم <bdi dir="ltr">3,75</bdi> دراهم، طول حبل <bdi dir="ltr">2,5</bdi> م، زمن عدّاء <bdi dir="ltr">12,4</bdi> ث. في هذه الحصة نتعلم قراءتها وكتابتها ومقارنتها.<ul><li>في نهاية الحصة أعرف العدد العشري وأقرأه وأكتبه (écriture décimale).</li><li>أستعمل جدول الأعداد لأحدد قيمة كل رقم، وأكتب العدد على شكل كسر عشري (fraction décimale).</li><li>أقارن أعدادًا عشرية وأرتبها، وأؤطر عددًا عشريًا وأعطي قيمة مقربة له (encadrement).</li></ul></div></section>
+
+<section class="cours">
+<h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+<h3>1) ما هو العدد العشري؟</h3>
+<p>العدد العشري (nombre décimal) هو عدد يُكتب بفاصلة (virgule). الجزء الذي على يسار الفاصلة هو الجزء الصحيح، والذي على يمينها هو الجزء العشري. والعدد الصحيح الطبيعي عدد عشري أيضًا، لأنه يمكن كتابته بفاصلة وأصفار.</p>
+<div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">6,45</bdi> عدد عشري: جزؤه الصحيح <bdi dir="ltr">6</bdi> وجزؤه العشري <bdi dir="ltr">45</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">25 = 25,0 = 25,00</bdi> ، فالعدد <bdi dir="ltr">25</bdi> عدد عشري أيضًا.</div>
+
+<h3>2) الكتابة على شكل كسر عشري</h3>
+<p>الكسر العشري مقامه <bdi dir="ltr">10</bdi> أو <bdi dir="ltr">100</bdi> أو <bdi dir="ltr">1000</bdi> ... ويمكن كتابة كل عدد عشري على شكل كسر عشري، كما يمكن تفكيكه إلى مجموع.</p>
+<div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">0,7 = 7/10 = 70/100 = 700/1000</bdi> و <bdi dir="ltr">4,98 = 498/100</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">56,95 = 56 + 9/10 + 5/100 = 56 + 0,9 + 0,05 = 56 + (9 × 0,1) + (5 × 0,01)</bdi>.</div>
+
+<h3>3) الأصفار على يمين الجزء العشري</h3>
+<p>إضافة أصفار على يمين الجزء العشري أو حذفها لا يغيّر قيمة العدد.</p>
+<div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">3,4 = 3,40 = 3,400</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">7,50 = 7,5</bdi> ، و <bdi dir="ltr">0,80 = 0,8</bdi>.</div>
+
+<h3>4) جدول الأعداد</h3>
+<p>يفصل الفاصلة بين الجزء الصحيح (آلاف، مئات، عشرات، وحدات) والجزء العشري (أعشار، أجزاء من مائة، أجزاء من ألف). هذا هو العدد <bdi dir="ltr">6451,105</bdi> في الجدول:</p>
+<table class="tbl"><tr><th>آلاف</th><th>مئات</th><th>عشرات</th><th>وحدات</th><th>الفاصلة</th><th>أعشار</th><th>أجزاء من مائة</th><th>أجزاء من ألف</th></tr>
+<tr><td><bdi dir="ltr">6</bdi></td><td><bdi dir="ltr">4</bdi></td><td><bdi dir="ltr">5</bdi></td><td><bdi dir="ltr">1</bdi></td><td><b>،</b></td><td><bdi dir="ltr">1</bdi></td><td><bdi dir="ltr">0</bdi></td><td><bdi dir="ltr">5</bdi></td></tr></table>
+<div class="exemple"><b>مثال 1 :</b> في <bdi dir="ltr">6451,105</bdi> رقم الأعشار هو <bdi dir="ltr">1</bdi> ورقم الأجزاء من ألف هو <bdi dir="ltr">5</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> في <bdi dir="ltr">3,72</bdi> رقم الأعشار هو <bdi dir="ltr">7</bdi> ورقم الأجزاء من مائة هو <bdi dir="ltr">2</bdi>.</div>
+
+<h3>5) مقارنة الأعداد العشرية</h3>
+<p>نقارن أولًا الجزأين الصحيحين. إذا تساويا قارنا رقمَي الأعشار، ثم رقمَي الأجزاء من مائة، وهكذا.</p>
+<div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">7,2 > 6,9</bdi> لأن <bdi dir="ltr">7 > 6</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">6,45 < 6,5</bdi> لأن الجزأين الصحيحين متساويان، ورقم الأعشار <bdi dir="ltr">4 < 5</bdi>. (انتبه: <bdi dir="ltr">6,5 = 6,50</bdi>.)</div>
+
+<h3>6) التأطير والقيمة المقربة</h3>
+<p>نؤطّر عددًا بين عددين متتاليين بدقة معينة (أي بفارق <bdi dir="ltr">0,1</bdi> أو <bdi dir="ltr">0,01</bdi> ...). العدد الأصغر هو القيمة المقربة بالنقصان، والأكبر هي القيمة المقربة بالزيادة.</p>
+<div class="exemple"><b>مثال 1 :</b> تأطير <bdi dir="ltr">6,88</bdi> إلى الأجزاء من مائة: <bdi dir="ltr">6,87 < 6,88 < 6,89</bdi>. إذن <bdi dir="ltr">6,87</bdi> قيمة مقربة لـ <bdi dir="ltr">6,88</bdi> بدقة <bdi dir="ltr">0,01</bdi> بالنقصان، و <bdi dir="ltr">6,89</bdi> قيمة مقربة بدقة <bdi dir="ltr">0,01</bdi> بالزيادة.</div>
+<div class="exemple"><b>مثال 2 :</b> تأطير <bdi dir="ltr">4,36</bdi> إلى الأعشار: <bdi dir="ltr">4,3 < 4,36 < 4,4</bdi>.</div>
+
+<div class="retiens"><b class="lbl">💡 أتذكر :</b> العدد العشري يُكتب بفاصلة، والعدد الصحيح الطبيعي عدد عشري أيضًا. الأصفار على يمين الجزء العشري لا تغيّر قيمة العدد. عند المقارنة نبدأ بالجزء الصحيح ثم الأعشار ثم الأجزاء من مائة.</div>
+<div class="box" style="background:var(--accent-soft);margin-top:10px"><b>🔎 للتوسع :</b> قيمة الرقم تقل عشر مرات كلما انتقلنا خطوة إلى اليمين: <bdi dir="ltr">1 ← 0,1 ← 0,01 ← 0,001</bdi>. وتوجد أعداد لا تُكتب بعدد محدود من الأرقام بعد الفاصلة، مثل <bdi dir="ltr">1/3</bdi>، وهي ليست أعدادًا عشرية.</div>
+</section>
+
+<section>
+<h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+<div class="activite"><p><b>العتاد :</b> ورقة مربعات، مسطرة، أقلام ملونة.</p>
+<ol><li>ارسم شريطًا طوله <bdi dir="ltr">10</bdi> مربعات، واعتبره يمثل وحدة واحدة (<bdi dir="ltr">1</bdi>). كل مربع يمثل <bdi dir="ltr">0,1</bdi>.</li><li>لوّن <bdi dir="ltr">3</bdi> مربعات بالأزرق، واكتب العدد الذي لونته بالفاصلة وعلى شكل كسر عشري.</li><li>قسّم مربعًا واحدًا إلى <bdi dir="ltr">10</bdi> أجزاء صغيرة: كل جزء يمثل <bdi dir="ltr">0,01</bdi>. لوّن <bdi dir="ltr">5</bdi> منها بالأحمر.</li><li>اكتب العدد الذي لونته كله (<bdi dir="ltr">3</bdi> مربعات و<bdi dir="ltr">5</bdi> أجزاء صغيرة)، ثم قارنه مع عدد زميلك.</li></ol></div></section>
+
+<section>
+<h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+<div class="ex"><span class="num">1</span><span class="type">قراءة وكتابة</span>
+<div>اكتب كل عدد بالأرقام:<ol><li>خمس وحدات وثلاثة أعشار : <span class="line"></span></li><li>سبع وحدات وتسعة أجزاء من مائة : <span class="line"></span></li><li>عشرون وحدة وأربعة أعشار وسبعة أجزاء من مائة : <span class="line"></span></li></ol>ثم اكتب بالحروف العدد <bdi dir="ltr">0,6</bdi> : <span class="line"></span></div></div>
+
+<div class="ex"><span class="num">2</span><span class="type">جدول الأعداد</span>
+<div>في العدد <bdi dir="ltr">8273,964</bdi> اكتب :<ol><li>رقم العشرات : <span class="line"></span></li><li>رقم الأعشار : <span class="line"></span></li><li>رقم الأجزاء من مائة : <span class="line"></span></li><li>رقم الأجزاء من ألف : <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">3</span><span class="type">صح أم خطأ</span>
+<div>ضع علامة ✓ أو ✗ :<ol><li><bdi dir="ltr">7,50 = 7,5</bdi> <span class="line"></span></li><li><bdi dir="ltr">25 = 25,00</bdi> <span class="line"></span></li><li><bdi dir="ltr">2,05 = 2,5</bdi> <span class="line"></span></li><li><bdi dir="ltr">3,04 = 3,4</bdi> <span class="line"></span></li></ol>أكمل : <bdi dir="ltr">9,2 = 9,20 = 9,…</bdi> <span class="line"></span></div></div>
+
+<div class="ex"><span class="num">4</span><span class="type">الكسور العشرية</span>
+<div>أكمل :<ol><li><bdi dir="ltr">0,7 = …/10 = …/100</bdi> : <span class="line"></span></li><li><bdi dir="ltr">4,98 = …/100</bdi> : <span class="line"></span></li><li><bdi dir="ltr">0,35 = …/100</bdi> : <span class="line"></span></li><li><bdi dir="ltr">125/1000 = …</bdi> : <span class="line"></span></li><li><bdi dir="ltr">603/100 = …</bdi> : <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">5</span><span class="type">تفكيك وتركيب</span>
+<div><ol><li>فكّك : <bdi dir="ltr">23,48 = 23 + (… × 0,1) + (… × 0,01)</bdi> <span class="line"></span></li><li>فكّك : <bdi dir="ltr">7,36 = 7 + … + …</bdi> <span class="line"></span></li><li>ركّب : <bdi dir="ltr">12 + (5 × 0,1) + (4 × 0,01) = …</bdi> <span class="line"></span></li><li>ركّب : <bdi dir="ltr">9 + 0,07 = …</bdi> <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">6</span><span class="type">مقارنة وترتيب</span>
+<div>1) ضع العلامة المناسبة ( &lt; أو &gt; أو = ) :<ol><li><bdi dir="ltr">6,45</bdi> <span class="line" style="min-width:40px"></span> <bdi dir="ltr">6,5</bdi></li><li><bdi dir="ltr">3,4</bdi> <span class="line" style="min-width:40px"></span> <bdi dir="ltr">3,40</bdi></li><li><bdi dir="ltr">12,09</bdi> <span class="line" style="min-width:40px"></span> <bdi dir="ltr">12,9</bdi></li><li><bdi dir="ltr">0,8</bdi> <span class="line" style="min-width:40px"></span> <bdi dir="ltr">0,08</bdi></li></ol>2) رتّب تصاعديًا : <bdi dir="ltr">5,2 ؛ 5,02 ؛ 5,25 ؛ 5,205</bdi><span class="line long"></span></div></div>
+
+<div class="ex"><span class="num">7</span><span class="type">التأطير والقيمة المقربة</span>
+<div><ol><li>أطّر <bdi dir="ltr">2,57</bdi> إلى الأعشار : <span class="line"></span> &lt; <bdi dir="ltr">2,57</bdi> &lt; <span class="line"></span></li><li>أطّر <bdi dir="ltr">7,08</bdi> إلى الأجزاء من مائة : <span class="line"></span> &lt; <bdi dir="ltr">7,08</bdi> &lt; <span class="line"></span></li><li>أعط القيمة المقربة لـ <bdi dir="ltr">6,88</bdi> بدقة <bdi dir="ltr">0,01</bdi> بالنقصان ثم بالزيادة : <span class="line"></span> ، <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span>
+<div>في سباق الجري سجّل كريم <bdi dir="ltr">14,35</bdi> ثانية، وسجّلت رانيا <bdi dir="ltr">14,3</bdi> ثانية، وسجّل حمزة <bdi dir="ltr">14,05</bdi> ثانية. (الأقل زمنًا هو الأسرع.)<ol><li>رتّب العدّائين من الأسرع إلى الأبطأ. <span class="line"></span></li><li>من الفائز في السباق؟ <span class="line"></span></li><li>أطّر زمن كريم إلى الأعشار. <span class="line"></span></li></ol></div></div>
+</section>
+
+<details class="corrige">
+<summary>التصحيح</summary>
+<div class="corrige-body">
+<div class="ans"><b class="n">1)</b> (1) <bdi dir="ltr">5,3</bdi> &nbsp; (2) <bdi dir="ltr">7,09</bdi> (نضع صفرًا في خانة الأعشار) &nbsp; (3) <bdi dir="ltr">20,47</bdi> &nbsp; وبالحروف: <bdi dir="ltr">0,6</bdi> هو «ستة أعشار».</div>
+<div class="ans"><b class="n">2)</b> (1) <bdi dir="ltr">7</bdi> &nbsp; (2) <bdi dir="ltr">9</bdi> &nbsp; (3) <bdi dir="ltr">6</bdi> &nbsp; (4) <bdi dir="ltr">4</bdi>.</div>
+<div class="ans"><b class="n">3)</b> (1) ✓ &nbsp; (2) ✓ &nbsp; (3) ✗ لأن <bdi dir="ltr">2,05 < 2,5</bdi> &nbsp; (4) ✗ لأن <bdi dir="ltr">3,04 < 3,4</bdi> &nbsp; والتكملة: <bdi dir="ltr">9,2 = 9,20 = 9,200</bdi>.</div>
+<div class="ans"><b class="n">4)</b> (1) <bdi dir="ltr">7/10 = 70/100</bdi> &nbsp; (2) <bdi dir="ltr">498/100</bdi> &nbsp; (3) <bdi dir="ltr">35/100</bdi> &nbsp; (4) <bdi dir="ltr">0,125</bdi> &nbsp; (5) <bdi dir="ltr">6,03</bdi>.</div>
+<div class="ans"><b class="n">5)</b> (1) <bdi dir="ltr">23 + (4 × 0,1) + (8 × 0,01)</bdi> &nbsp; (2) <bdi dir="ltr">7 + 0,3 + 0,06</bdi> &nbsp; (3) <bdi dir="ltr">12,54</bdi> &nbsp; (4) <bdi dir="ltr">9,07</bdi>.</div>
+<div class="ans"><b class="n">6)</b> 1) (1) <bdi dir="ltr">6,45 < 6,5</bdi> &nbsp; (2) <bdi dir="ltr">3,4 = 3,40</bdi> &nbsp; (3) <bdi dir="ltr">12,09 < 12,9</bdi> &nbsp; (4) <bdi dir="ltr">0,8 > 0,08</bdi>. &nbsp; 2) نكتب الأعداد بثلاثة أرقام عشرية: <bdi dir="ltr">5,200 ؛ 5,020 ؛ 5,250 ؛ 5,205</bdi> فالترتيب: <bdi dir="ltr">5,02 < 5,2 < 5,205 < 5,25</bdi>.</div>
+<div class="ans"><b class="n">7)</b> (1) <bdi dir="ltr">2,5 < 2,57 < 2,6</bdi> &nbsp; (2) <bdi dir="ltr">7,07 < 7,08 < 7,09</bdi> &nbsp; (3) بالنقصان <bdi dir="ltr">6,87</bdi> وبالزيادة <bdi dir="ltr">6,89</bdi>.</div>
+<div class="ans"><b class="n">8)</b> (1) نكتب <bdi dir="ltr">14,3 = 14,30</bdi> ثم نقارن: <bdi dir="ltr">14,05 < 14,30 < 14,35</bdi>، فالترتيب من الأسرع: حمزة، ثم رانيا، ثم كريم. (2) الفائز هو <b>حمزة</b> لأن زمنه الأصغر. (3) <bdi dir="ltr">14,3 < 14,35 < 14,4</bdi>.</div>
+<div class="ans"><b class="n">النشاط)</b> <bdi dir="ltr">3</bdi> مربعات = <bdi dir="ltr">0,3 = 3/10 = 30/100</bdi>. ثم <bdi dir="ltr">5</bdi> أجزاء من مربع = <bdi dir="ltr">0,05</bdi>. والعدد الكامل <bdi dir="ltr">0,3 + 0,05 = 0,35 = 35/100</bdi>.</div>
+</div>
+</details>
+
+<div class="foot">الرياضيات - السادس ابتدائي - الأعداد العشرية</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

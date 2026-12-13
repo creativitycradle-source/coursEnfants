@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>متوازي الأضلاع – فيشة تعلّم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2563a8;        
+    --accent-dark:#1a4a82;
+    --accent-soft:#e6effa;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>متوازي الأضلاع (Parallélogramme)</h1>
+    <div class="meta">
+      <span class="chip">الرياضيات</span>
+      <span class="chip">الأولى إعدادي</span>
+      <span class="chip">⏱ 90 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      نلاحظ متوازي الأضلاع في النوافذ والأبواب والبلاط وفي الرافعات المتحركة. في هذه الحصة نكتشف خصائصه ونستعملها لنبرهن أن رباعيًا ما هو متوازي أضلاع.
+      <ul>
+        <li>في نهاية الحصة، أعرف تعريف متوازي الأضلاع وأذكر خصائصه (الأقطار، الأضلاع المتقابلة، الزوايا).</li>
+        <li>في نهاية الحصة، أستعمل الخاصية المباشرة لحساب أطوال وقياسات زوايا.</li>
+        <li>في نهاية الحصة، أستعمل الخاصيات العكسية لأبرهن أن رباعيًا هو متوازي أضلاع.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>I. التعريف</h3>
+    <p>متوازي الأضلاع (Parallélogramme) هو رباعي (quadrilatère) أضلاعه المتقابلة محمولة على مستقيمات متوازية.</p>
+    <p>أي أن <bdi dir="ltr">(AB) // (DC)</bdi> و <bdi dir="ltr">(AD) // (BC)</bdi> في الرباعي <bdi dir="ltr">ABCD</bdi>.</p>
+    <svg width="230" height="130" viewBox="0 0 230 130" role="img" aria-label="متوازي الأضلاع ABCD ومركزه O" style="display:block;margin:6px auto">
+<polygon points="30,105 170,105 210,30 70,30" fill="#e6effa" stroke="#1a4a82" stroke-width="2.5"/>
+<line x1="30" y1="105" x2="210" y2="30" stroke="#f4a259" stroke-width="2" stroke-dasharray="5 3"/>
+<line x1="170" y1="105" x2="70" y2="30" stroke="#f4a259" stroke-width="2" stroke-dasharray="5 3"/>
+<circle cx="120" cy="67.5" r="3.5" fill="#1a4a82"/>
+<g font-size="15" font-weight="700" fill="#1a4a82" font-family="Arial,sans-serif"><text x="14" y="121">A</text><text x="172" y="123">B</text><text x="212" y="30">C</text><text x="56" y="24">D</text><text x="124" y="84" fill="#b35d00">O</text></g></svg>
+    <div class="exemple"><b>مثال 1 :</b> ورقة نقدية أو صفحة دفتر مائلة الشكل: كل ضلعين متقابلين فيها متوازيان، فهي متوازي أضلاع.</div>
+    <div class="exemple"><b>مثال 2 :</b> المعين (Losange) والمستطيل (Rectangle) والمربع (Carré) كلها حالات خاصة من متوازي الأضلاع لأن أضلاعها المتقابلة متوازية.</div>
+
+    <h3>II. الخاصيات</h3>
+
+    <h3>1) الأقطار (Diagonales)</h3>
+    <p><bdi dir="ltr">ABCD</bdi> متوازي أضلاع مركزه <bdi dir="ltr">O</bdi> (centre du parallélogramme): قطراه <bdi dir="ltr">[AC]</bdi> و <bdi dir="ltr">[BD]</bdi> يتقاطعان في منتصفهما <bdi dir="ltr">O</bdi>.</p>
+    <div class="exemple"><b>مثال 1 :</b> إذا كان <bdi dir="ltr">ABCD</bdi> متوازي أضلاع و <bdi dir="ltr">AC = 10 cm</bdi> فإن <bdi dir="ltr">OA = OC = 5 cm</bdi>.</div>
+    <div class="exemple"><b>مثال 2 :</b> إذا كان <bdi dir="ltr">BD = 7 cm</bdi> فإن <bdi dir="ltr">OB = OD = 3,5 cm</bdi>.</div>
+    <p><b>العكس (Réciproque):</b> إذا كان قطرا رباعي يتقاطعان في منتصفهما فإن هذا الرباعي متوازي أضلاع.</p>
+
+    <h3>2) الأضلاع المتقابلة (Côtés opposés)</h3>
+    <p>الخاصية المباشرة: أضلاع متوازي الأضلاع المتقابلة متقايسة: <bdi dir="ltr">AB = DC</bdi> و <bdi dir="ltr">AD = BC</bdi>.</p>
+    <p>العكس: إذا كانت الأضلاع المتقابلة لرباعي متقايسة مثنى مثنى فهو متوازي أضلاع.</p>
+    <p>عكس خاص: إذا كان لرباعي ضلعان متقابلان متقايسان ومحمولان على مستقيمين متوازيين فهو متوازي أضلاع.</p>
+    <div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">ABCD</bdi> متوازي أضلاع و <bdi dir="ltr">AB = 6 cm</bdi> و <bdi dir="ltr">AD = 4 cm</bdi> ⟵ <bdi dir="ltr">DC = 6 cm</bdi> و <bdi dir="ltr">BC = 4 cm</bdi>.</div>
+    <div class="exemple"><b>مثال 2 :</b> في الرباعي <bdi dir="ltr">EFGH</bdi>: <bdi dir="ltr">EF = HG = 5 cm</bdi> و <bdi dir="ltr">(EF) // (HG)</bdi> ⟵ <bdi dir="ltr">EFGH</bdi> متوازي أضلاع.</div>
+
+    <h3>3) الزوايا المتقابلة والمتتالية (Angles)</h3>
+    <p>الزوايا المتقابلة في متوازي الأضلاع متقايسة: <bdi dir="ltr">∠ABC = ∠ADC</bdi> و <bdi dir="ltr">∠DAB = ∠DCB</bdi>. وعكسًا: كل رباعي زواياه المتقابلة متقايسة هو متوازي أضلاع.</p>
+    <p>كل زاويتين متتاليتين متكاملتان (supplémentaires): مجموعهما <bdi dir="ltr">180°</bdi>.</p>
+    <table class="tbl">
+      <tr><th>الزاويتان المتتاليتان</th><th>المجموع</th><th>مثال إذا كان ∠A = 70°</th></tr>
+      <tr><td><bdi dir="ltr">∠DAB + ∠ABC</bdi></td><td><bdi dir="ltr">180°</bdi></td><td><bdi dir="ltr">∠B = 110°</bdi></td></tr>
+      <tr><td><bdi dir="ltr">∠ABC + ∠BCD</bdi></td><td><bdi dir="ltr">180°</bdi></td><td><bdi dir="ltr">∠C = 70°</bdi></td></tr>
+      <tr><td><bdi dir="ltr">∠BCD + ∠CDA</bdi></td><td><bdi dir="ltr">180°</bdi></td><td><bdi dir="ltr">∠D = 110°</bdi></td></tr>
+      <tr><td><bdi dir="ltr">∠CDA + ∠DAB</bdi></td><td><bdi dir="ltr">180°</bdi></td><td><bdi dir="ltr">∠A = 70°</bdi></td></tr>
+    </table>
+
+    <div class="retiens"><b class="lbl">💡 أتذكّر :</b> <bdi dir="ltr">ABCD</bdi> متوازي أضلاع ⟺ أضلاعه المتقابلة متوازية ⟺ قطراه يتقاطعان في منتصفهما ⟺ أضلاعه المتقابلة متقايسة ⟺ زواياه المتقابلة متقايسة. ولإثبات أنه متوازي أضلاع يكفي أن يكون ضلعان متقابلان متوازيين ومتقايسين.</div>
+
+    <div class="box" style="background:var(--green-soft);border-inline-start:6px solid var(--green);margin:10px 0">
+      <b>🚀 للتوسّع :</b> في كل متوازي أضلاع، المركز <bdi dir="ltr">O</bdi> هو مركز تماثل (centre de symétrie) للشكل: التماثل المركزي (symétrie centrale) بالنسبة إلى <bdi dir="ltr">O</bdi> يحوّل <bdi dir="ltr">A</bdi> إلى <bdi dir="ltr">C</bdi> و <bdi dir="ltr">B</bdi> إلى <bdi dir="ltr">D</bdi>. وهذا يفسّر تقايس الأضلاع والزوايا المتقابلة.
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>العتاد :</b> أربعة أشرطة من الورق المقوّى (طولان 8 cm وطولان 5 cm)، مشابك صغيرة، مسطرة مدرّجة، مقياس زوايا، ورقة بيضاء.</p>
+      <ol>
+        <li>ثبّت الأشرطة بالمشابك لتشكّل رباعيًا مفصليًا بحيث يكون كل شريطين متقابلين متساويين في الطول.</li>
+        <li>ضع الشكل على الورقة وارسم حدوده، ثم غيّر ميلانه وارسمه مرة ثانية. ماذا تلاحظ على كل ضلعين متقابلين؟ <span class="line long"></span></li>
+        <li>قس الزوايا في أحد الرسمين: ماذا تلاحظ على الزاويتين المتقابلتين؟ وعلى مجموع زاويتين متتاليتين؟ <span class="line long"></span></li>
+        <li>ارسم القطرين وقس المسافات من نقطة تقاطعهما إلى الرؤوس. ماذا تستنتج؟ <span class="line long"></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">إتمام (الفرضية – الخاصية – الاستنتاج)</span>
+      <div>أتمّ الجدول التالي:
+      <table class="tbl">
+        <tr><th>الفرضية</th><th>الخاصية المستعملة</th><th>الاستنتاج</th></tr>
+        <tr><td><bdi dir="ltr">ABCD</bdi> متوازي أضلاع مركزه <bdi dir="ltr">O</bdi></td><td><span class="line"></span></td><td><bdi dir="ltr">O</bdi> منتصف <bdi dir="ltr">[AC]</bdi></td></tr>
+        <tr><td><bdi dir="ltr">AB = DC</bdi> و <bdi dir="ltr">(AB) // (DC)</bdi></td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+        <tr><td><span class="line"></span></td><td>الزوايا المتقابلة متقايسة</td><td><bdi dir="ltr">∠ABC = ∠ADC</bdi></td></tr>
+        <tr><td><bdi dir="ltr">[EG]</bdi> و <bdi dir="ltr">[FH]</bdi> يتقاطعان في منتصفهما</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+      </table></div></div>
+
+    <div class="ex"><span class="num">2</span><span class="type">حساب أطوال وزوايا</span>
+      <div><bdi dir="ltr">ABCD</bdi> متوازي أضلاع حيث <bdi dir="ltr">AB = 5 cm</bdi> و <bdi dir="ltr">BC = 3,5 cm</bdi> و <bdi dir="ltr">∠DAB = 65°</bdi>.
+      <ol><li>أحسب <bdi dir="ltr">DC</bdi> و <bdi dir="ltr">AD</bdi> ثم محيط <bdi dir="ltr">ABCD</bdi>: <span class="line"></span></li>
+      <li>أحسب <bdi dir="ltr">∠ABC</bdi> و <bdi dir="ltr">∠BCD</bdi> و <bdi dir="ltr">∠CDA</bdi>: <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">3</span><span class="type">الأقطار وعكسها</span>
+      <div><ol><li><bdi dir="ltr">ABCD</bdi> متوازي أضلاع مركزه <bdi dir="ltr">O</bdi> حيث <bdi dir="ltr">AC = 10 cm</bdi> و <bdi dir="ltr">BD = 7 cm</bdi>. أحسب <bdi dir="ltr">OA</bdi> و <bdi dir="ltr">OB</bdi>: <span class="line"></span></li>
+      <li><bdi dir="ltr">[EG]</bdi> و <bdi dir="ltr">[FH]</bdi> يتقاطعان في <bdi dir="ltr">I</bdi> حيث <bdi dir="ltr">IE = IG = 3 cm</bdi> و <bdi dir="ltr">IF = IH = 4 cm</bdi>. ما طبيعة الرباعي <bdi dir="ltr">EFGH</bdi>؟ علّل: <span class="line long"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">4</span><span class="type">اختيار الرباعي الصحيح</span>
+      <div>في كل حالة، هل الرباعي <bdi dir="ltr">ABCD</bdi> متوازي أضلاع؟ ضع علامة ✔ أو ✘ مع التعليل:
+      <ol><li><bdi dir="ltr">AB = DC = 4 cm</bdi> و <bdi dir="ltr">(AB) // (DC)</bdi> <span class="line"></span></li>
+      <li><bdi dir="ltr">AB = DC = 4 cm</bdi> و <bdi dir="ltr">AD = 5 cm</bdi> و <bdi dir="ltr">BC = 6 cm</bdi> (دون أي معطى آخر) <span class="line"></span></li>
+      <li><bdi dir="ltr">∠A = ∠C = 70°</bdi> و <bdi dir="ltr">∠B = ∠D = 110°</bdi> <span class="line"></span></li>
+      <li><bdi dir="ltr">∠A = 70°</bdi> و <bdi dir="ltr">∠B = 100°</bdi> و <bdi dir="ltr">∠C = 70°</bdi> و <bdi dir="ltr">∠D = 120°</bdi> <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">5</span><span class="type">برهان</span>
+      <div><bdi dir="ltr">ABCD</bdi> متوازي أضلاع حيث <bdi dir="ltr">AB = 9 cm</bdi>. نأخذ <bdi dir="ltr">E</bdi> على <bdi dir="ltr">[AB]</bdi> و <bdi dir="ltr">F</bdi> على <bdi dir="ltr">[DC]</bdi> بحيث <bdi dir="ltr">AE = CF = 4 cm</bdi>.
+      <ol><li>أبيّن أن <bdi dir="ltr">AECF</bdi> متوازي أضلاع: <span class="line long"></span></li>
+      <li>أحسب <bdi dir="ltr">EB</bdi> ثم أستنتج <bdi dir="ltr">DF</bdi>: <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">6</span><span class="type">برهان – متوازيا أضلاع متجاوران</span>
+      <div><bdi dir="ltr">ABCD</bdi> و <bdi dir="ltr">BEFC</bdi> متوازيا أضلاع، حيث <bdi dir="ltr">BC = 4 cm</bdi>.
+      <ol><li>أبيّن أن <bdi dir="ltr">(AD)</bdi> و <bdi dir="ltr">(EF)</bdi> موازيان للمستقيم <bdi dir="ltr">(BC)</bdi> وأن <bdi dir="ltr">AD = EF</bdi>: <span class="line long"></span></li>
+      <li>أستنتج أن <bdi dir="ltr">AEFD</bdi> متوازي أضلاع: <span class="line"></span></li>
+      <li>أبيّن أن <bdi dir="ltr">[AF]</bdi> و <bdi dir="ltr">[ED]</bdi> لهما نفس المنتصف. إذا كان <bdi dir="ltr">AF = 9 cm</bdi> و <bdi dir="ltr">ED = 6 cm</bdi>، أحسب المسافتين من هذا المنتصف إلى <bdi dir="ltr">A</bdi> وإلى <bdi dir="ltr">D</bdi>: <span class="line long"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">7</span><span class="type">برهان – التماثل حول المركز</span>
+      <div><bdi dir="ltr">EFGH</bdi> متوازي أضلاع مركزه <bdi dir="ltr">I</bdi>، و <bdi dir="ltr">A</bdi> نقطة من <bdi dir="ltr">[HF]</bdi> حيث <bdi dir="ltr">HF = 12 cm</bdi> و <bdi dir="ltr">HA = 2 cm</bdi>. <bdi dir="ltr">B</bdi> مماثلة <bdi dir="ltr">A</bdi> بالنسبة إلى <bdi dir="ltr">I</bdi>.
+      <ol><li>أحسب <bdi dir="ltr">IA</bdi> ثم <bdi dir="ltr">IB</bdi> (علمًا أن <bdi dir="ltr">I</bdi> منتصف <bdi dir="ltr">[HF]</bdi>): <span class="line"></span></li>
+      <li>أبيّن أن <bdi dir="ltr">AEBG</bdi> متوازي أضلاع: <span class="line long"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span>
+      <div>يصنع نجّار إطارين لنافذة: <bdi dir="ltr">ABCD</bdi> متوازي أضلاع و <bdi dir="ltr">BEDF</bdi> متوازي أضلاع مركزه <bdi dir="ltr">O</bdi> بحيث <bdi dir="ltr">BD = 10 cm</bdi> و <bdi dir="ltr">EF = 6 cm</bdi> و <bdi dir="ltr">AC = 14 cm</bdi>.
+      <ol><li>أبيّن أن <bdi dir="ltr">O</bdi> منتصف <bdi dir="ltr">[AC]</bdi>: <span class="line long"></span></li>
+      <li>أبيّن أن <bdi dir="ltr">AECF</bdi> متوازي أضلاع: <span class="line long"></span></li>
+      <li>أحسب <bdi dir="ltr">OA</bdi> و <bdi dir="ltr">OE</bdi>، ثم أحسب طول الشريط اللازم لصنع القطرين <bdi dir="ltr">[AC]</bdi> و <bdi dir="ltr">[EF]</bdi> معًا: <span class="line"></span></li></ol></div></div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">نشاط)</b> الأضلاع المتقابلة متوازية ومتقايسة (8 cm و 5 cm). الزاويتان المتقابلتان متقايستان، ومجموع كل زاويتين متتاليتين 180°. نقطة تقاطع القطرين هي منتصف كل منهما: المسافتان المقاستان من نقطة التقاطع إلى رأسين متقابلين متساويتان.</div>
+      <div class="ans"><b class="n">1)</b> السطر 1: «قطرا متوازي الأضلاع يتقاطعان في منتصفهما». السطر 2: «رباعي له ضلعان متقابلان متقايسان ومتوازيان» ⟵ <bdi dir="ltr">ABCD</bdi> متوازي أضلاع. السطر 3: الفرضية «<bdi dir="ltr">ABCD</bdi> متوازي أضلاع». السطر 4: «عكس خاصية الأقطار» ⟵ <bdi dir="ltr">EFGH</bdi> متوازي أضلاع.</div>
+      <div class="ans"><b class="n">2)</b> <bdi dir="ltr">DC = AB = 5 cm</bdi> و <bdi dir="ltr">AD = BC = 3,5 cm</bdi>. المحيط <bdi dir="ltr">= 2 × (5 + 3,5) = 17 cm</bdi>. الزاويتان <bdi dir="ltr">∠ABC = 180° − 65° = 115°</bdi> (متتاليتان)، <bdi dir="ltr">∠BCD = ∠DAB = 65°</bdi> (متقابلتان)، <bdi dir="ltr">∠CDA = ∠ABC = 115°</bdi>.</div>
+      <div class="ans"><b class="n">3)</b> (1) <bdi dir="ltr">OA = AC ÷ 2 = 5 cm</bdi> و <bdi dir="ltr">OB = BD ÷ 2 = 3,5 cm</bdi>. (2) <bdi dir="ltr">I</bdi> منتصف <bdi dir="ltr">[EG]</bdi> (<bdi dir="ltr">IE = IG</bdi>) ومنتصف <bdi dir="ltr">[FH]</bdi> (<bdi dir="ltr">IF = IH</bdi>)، إذن القطران يتقاطعان في منتصفهما، فـ <bdi dir="ltr">EFGH</bdi> متوازي أضلاع.</div>
+      <div class="ans"><b class="n">4)</b> (1) ✔: ضلعان متقابلان متقايسان ومتوازيان. (2) ✘: لا شيء يؤكد التوازي والضلعان الآخران غير متقايسين (5 ≠ 6)، فلا يمكن أن يكون متوازي أضلاع. (3) ✔: الزوايا المتقابلة متقايسة مثنى مثنى. (4) ✘: <bdi dir="ltr">∠B ≠ ∠D</bdi> (100° ≠ 120°) فالزوايا المتقابلة غير متقايسة.</div>
+      <div class="ans"><b class="n">5)</b> (1) <bdi dir="ltr">(AE)</bdi> هو <bdi dir="ltr">(AB)</bdi> و <bdi dir="ltr">(CF)</bdi> هو <bdi dir="ltr">(DC)</bdi>، و <bdi dir="ltr">(AB) // (DC)</bdi> لأن <bdi dir="ltr">ABCD</bdi> متوازي أضلاع، فـ <bdi dir="ltr">(AE) // (CF)</bdi>. ولدينا <bdi dir="ltr">AE = CF = 4 cm</bdi>، إذن <bdi dir="ltr">AECF</bdi> متوازي أضلاع (ضلعان متقابلان متقايسان ومتوازيان). (2) <bdi dir="ltr">EB = 9 − 4 = 5 cm</bdi>، و <bdi dir="ltr">DC = AB = 9 cm</bdi> فـ <bdi dir="ltr">DF = 9 − 4 = 5 cm</bdi>.</div>
+      <div class="ans"><b class="n">6)</b> (1) <bdi dir="ltr">ABCD</bdi> متوازي أضلاع: <bdi dir="ltr">(AD) // (BC)</bdi> و <bdi dir="ltr">AD = BC = 4 cm</bdi>. <bdi dir="ltr">BEFC</bdi> متوازي أضلاع: <bdi dir="ltr">(EF) // (BC)</bdi> و <bdi dir="ltr">EF = BC = 4 cm</bdi>. إذن <bdi dir="ltr">(AD) // (EF)</bdi> و <bdi dir="ltr">AD = EF = 4 cm</bdi>. (2) رباعي له ضلعان متقابلان متقايسان ومتوازيان، فـ <bdi dir="ltr">AEFD</bdi> متوازي أضلاع. (3) <bdi dir="ltr">[AF]</bdi> و <bdi dir="ltr">[ED]</bdi> قطرا <bdi dir="ltr">AEFD</bdi> فيتقاطعان في منتصفهما <bdi dir="ltr">O</bdi>: <bdi dir="ltr">OA = 9 ÷ 2 = 4,5 cm</bdi> و <bdi dir="ltr">OD = 6 ÷ 2 = 3 cm</bdi>.</div>
+      <div class="ans"><b class="n">7)</b> (1) <bdi dir="ltr">IA = IH − HA = 6 − 2 = 4 cm</bdi> ، <bdi dir="ltr">IB = IA = 4 cm</bdi> لأن <bdi dir="ltr">B</bdi> مماثلة <bdi dir="ltr">A</bdi> بالنسبة إلى <bdi dir="ltr">I</bdi> (فـ <bdi dir="ltr">I</bdi> منتصف <bdi dir="ltr">[AB]</bdi>). (2) <bdi dir="ltr">I</bdi> منتصف <bdi dir="ltr">[AB]</bdi>، وهو أيضًا منتصف <bdi dir="ltr">[EG]</bdi> لأنه مركز <bdi dir="ltr">EFGH</bdi>. قطرا <bdi dir="ltr">AEBG</bdi> يتقاطعان في منتصفهما فهو متوازي أضلاع.</div>
+      <div class="ans"><b class="n">8)</b> (1) <bdi dir="ltr">O</bdi> مركز <bdi dir="ltr">BEDF</bdi> فهو منتصف <bdi dir="ltr">[BD]</bdi>، و <bdi dir="ltr">[BD]</bdi> قطر <bdi dir="ltr">ABCD</bdi> فمنتصفه مركز <bdi dir="ltr">ABCD</bdi>، وهو أيضًا منتصف <bdi dir="ltr">[AC]</bdi>. (2) <bdi dir="ltr">O</bdi> منتصف <bdi dir="ltr">[AC]</bdi> ومنتصف <bdi dir="ltr">[EF]</bdi> (قطر <bdi dir="ltr">BEDF</bdi>)، فـ <bdi dir="ltr">AECF</bdi> متوازي أضلاع. (3) <bdi dir="ltr">OA = 14 ÷ 2 = 7 cm</bdi> و <bdi dir="ltr">OE = 6 ÷ 2 = 3 cm</bdi>. طول الشريط <bdi dir="ltr">= AC + EF = 14 + 6 = 20 cm</bdi>.</div>
+    </div>
+  </details>
+
+  <div class="foot">الأولى إعدادي – الرياضيات – الأشكال الرباعية</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

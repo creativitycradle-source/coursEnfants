@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الرسول صلى الله عليه وسلم مبلغا</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#1b6b5a;
+    --accent-dark:#124c40;
+    --accent-soft:#e0f1ed;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+<header class="head"><h1>الإقتداء: الرسول ﷺ مبلِّغًا</h1><div class="meta"><span class="chip">التربية الإسلامية</span><span class="chip">السادس ابتدائي</span><span class="chip">⏱ 45 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+
+<section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2><div class="box objectif">بقيت الدعوة سرية ثلاث سنوات، ثم جاء أمر الله لنبيّه ﷺ بإعلانها. فكيف نفّذ النبي ﷺ هذا الأمر؟ وماذا نتعلّم منه لنقتدي به اليوم؟
+<ul><li>أذكر الآيتين اللتين أمرتا النبي ﷺ بإعلان الدعوة وأشرح معناهما.</li><li>أحكي كيف جهر النبي ﷺ بالدعوة على جبل الصفا وماذا كان ردّ قومه.</li><li>أستخلص قيم الطاعة والشجاعة والصدق والصبر وأطبّقها في حياتي.</li></ul></div></section>
+
+<section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+<h3>1) الأمر الإلهي بإعلان الدعوة</h3>
+<p>بعد ثلاث سنوات من الدعوة السرية جاء الأمر من الله تعالى بإعلان الدعوة أمام الناس، فنزل في سورة الحجر قوله تعالى: <b>﴿فَاصْدَعْ بِمَا تُؤْمَرُ وَأَعْرِضْ عَنِ الْمُشْرِكِينَ﴾</b> (الحجر: 94)، ثم طمأن الله نبيّه بقوله: <b>﴿إِنَّا كَفَيْنَاكَ الْمُسْتَهْزِئِينَ﴾</b> (الحجر: 95).</p>
+<div class="exemple"><b>مثال 1 :</b> ﴿فَاصْدَعْ بِمَا تُؤْمَرُ﴾ أمر بالجهر بالدعوة وإظهارها دون خوف.</div>
+<div class="exemple"><b>مثال 2 :</b> ﴿إِنَّا كَفَيْنَاكَ الْمُسْتَهْزِئِينَ﴾ وعد من الله بحماية نبيّه ﷺ من الذين يسخرون منه.</div>
+
+<h3>2) الجهر بالدعوة على جبل الصفا</h3>
+<p>أطاع النبي ﷺ أمر ربّه فصعد جبل الصفا ونادى بطون قريش. فلما اجتمعوا سألهم: لو أخبرتكم أن خيلًا تريد أن تهجم عليكم من سفح هذا الجبل، أكنتم مصدّقيّ؟ فأجابوا أنهم لم يجرّبوا عليه كذبًا قطّ. عندها أنذرهم النبي ﷺ بعذاب شديد قادم إن لم يؤمنوا بالله وحده، فقال أبو لهب: <b>«تَبًّا لَكَ أَلِهَذَا جَمَعْتَنَا»</b> (حديث متفق عليه).</p>
+<div class="exemple"><b>مثال 1 :</b> قريش شهدت للنبي ﷺ بالصدق قبل أن يدعوها، فكانت شهادتها حجة عليها.</div>
+<div class="exemple"><b>مثال 2 :</b> نادى النبي ﷺ قومه بصوت مسموع من مكان مرتفع حتى يسمعه الجميع، فجهر بالحق دون تردّد.</div>
+
+<h3>3) بعد الإعلان: الأذى والثبات</h3>
+<p>واجه النبي ﷺ بعد الجهر بالدعوة عداوة المشركين وسخريتهم، لكنه لم يتوقف، واستمر يدعو إلى التوحيد (عبادة الله وحده).</p>
+
+<h3>4) القيم التي نتعلمها</h3>
+<table class="tbl"><tr><th>القيمة</th><th>أين تظهر في الدرس؟</th><th>كيف أقتدي بالنبي ﷺ اليوم؟</th></tr>
+<tr><td>طاعة أمر الله</td><td>نفّذ ما أُمر به فجهر بالدعوة</td><td>أطيع أوامر الله وأؤدّي واجباتي</td></tr>
+<tr><td>الشجاعة</td><td>وقف على الصفا أمام قومه وأعلن الحق</td><td>أقول الحق ولا أخجل من قيمي</td></tr>
+<tr><td>الصدق والأمانة</td><td>اعترف قومه بأنه لم يكذب عليهم قط</td><td>أصدق في كلامي فيثق بي الناس</td></tr>
+<tr><td>الصبر</td><td>تحمّل عداوة المشركين وسخريتهم</td><td>أصبر على من يستهزئ بي وأردّ بالحسنى</td></tr>
+<tr><td>التبليغ</td><td>أبلغ الناس رسالة التوحيد</td><td>أنقل الخير الذي تعلمته بأسلوب حسن</td></tr></table>
+<div class="retiens"><b class="lbl">💡 أتذكر :</b> بعد ثلاث سنوات من الدعوة السرية أمر الله نبيّه بإعلانها، فصعد ﷺ جبل الصفا ونادى قريشًا، وشهدوا له بالصدق، فأنذرهم، فردّ أبو لهب بالسبّ. وصبر النبي ﷺ على الأذى وواصل دعوته إلى التوحيد.</div>
+<div class="retiens"><b class="lbl">💡 للتوسع :</b> الدعوة تكون بالكلمة الطيبة والسلوك الحسن، فمن اقتدى بالنبي ﷺ قال الحق بأدب، ولم يردّ على الإساءة بمثلها. وأبو لهب هو الذي سبّ النبي ﷺ يوم الصفا، وفيه نزلت سورة المسد.</div>
+</section>
+
+<section><h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2><div class="activite"><p><b>الأدوات :</b> ورقة كبيرة، أقلام ملونة، مسطرة.</p><ol>
+<li>أرسم جبلًا وأكتب عليه «الصفا»، وأرسم حوله مجموعة من الأشخاص يمثّلون قريشًا.</li>
+<li>أكتب في فقاعة فوق الجبل سؤال النبي ﷺ لقومه، وفي فقاعة أخرى جوابهم عنه.</li>
+<li>أكتب في فقاعة ثالثة ردّ أبي لهب، ثم أكتب بجانبها آية تطمين الله لنبيّه: ﴿إِنَّا كَفَيْنَاكَ الْمُسْتَهْزِئِينَ﴾.</li>
+<li>أختار قيمتين من الدرس وأكتب تحت كل واحدة موقفًا من حياتي أطبّقها فيه، ثم أعرض عملي على زميلي.</li></ol></div></section>
+
+<section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>الجبل الذي صعده النبي ﷺ ليجهر بالدعوة هو:<ul><li><span class="box-sq"></span>جبل أحد</li><li><span class="box-sq"></span>جبل الصفا</li><li><span class="box-sq"></span>جبل النور</li></ul></div></div>
+<div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span><div>ضع علامة (✓) أو (✗):<ul><li>استمرت الدعوة السرية ثلاث سنوات. <span class="line"></span></li><li>قال أبو لهب للنبي ﷺ كلمة طيبة بعد أن سمع دعوته. <span class="line"></span></li><li>توقف النبي ﷺ عن الدعوة بعد سخرية المشركين. <span class="line"></span></li></ul></div></div>
+<div class="ex"><span class="num">3</span><span class="type">أكمل الآية (مع بنك الكلمات)</span><div>أكمل بما يناسب من الكلمات الآتية:<div class="bank">الْمُسْتَهْزِئِينَ &nbsp;—&nbsp; تُؤْمَرُ &nbsp;—&nbsp; الْمُشْرِكِينَ</div>﴿فَاصْدَعْ بِمَا <span class="line"></span> وَأَعْرِضْ عَنِ <span class="line"></span>﴾ ... ﴿إِنَّا كَفَيْنَاكَ <span class="line"></span>﴾.</div></div>
+<div class="ex"><span class="num">4</span><span class="type">رتّب الأحداث</span><div>أرقّم الأحداث من 1 إلى 4:<ul><li><span class="line"></span> اشتداد عداوة المشركين وسخريتهم واستمرار النبي ﷺ في الدعوة.</li><li><span class="line"></span> صعود النبي ﷺ جبل الصفا ونداؤه لقريش.</li><li><span class="line"></span> الدعوة سرًّا مدة ثلاث سنوات.</li><li><span class="line"></span> نزول الأمر الإلهي بإعلان الدعوة.</li></ul></div></div>
+<div class="ex"><span class="num">5</span><span class="type">وصل</span><div>أصل كل قيمة بما يناسبها:<ol><li>طاعة أمر الله &nbsp;(أ) اعتراف قريش بأنها لم تجرّب عليه كذبًا</li><li>الصدق والأمانة &nbsp;(ب) الجهر بالدعوة بعد نزول الأمر</li><li>الشجاعة &nbsp;(ج) مواصلة الدعوة رغم السخرية</li><li>الصبر &nbsp;(د) الوقوف على الصفا ومخاطبة قريش علنًا</li></ol>الأجوبة: 1 → <span class="line"></span> &nbsp; 2 → <span class="line"></span> &nbsp; 3 → <span class="line"></span> &nbsp; 4 → <span class="line"></span></div></div>
+<div class="ex"><span class="num">6</span><span class="type">أجب بجملة</span><div>لماذا سألهم النبي ﷺ قبل أن يُنذرهم: هل كنتم ستصدّقونني؟ وبماذا أجابوه؟<span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">استنتاج</span><div>ماذا يعني التبليغ؟ واذكر قيمتين من قيم النبي ﷺ ساعدتاه على تبليغ رسالته.<span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية مشكلة</span><div>في القسم، سخر منك زميل لأنك رفضت أن تغشّ في الامتحان وقلت إن الغش حرام. ما تصرفك؟ اذكر ثلاثة تصرفات تقتدي فيها بالنبي ﷺ، وبيّن القيمة التي يمثّلها كل تصرف.<span class="line long"></span><span class="line long"></span></div></div>
+</section>
+
+<details class="corrige"><summary>التصحيح</summary><div class="corrige-body">
+<div class="ans"><b class="n">1)</b> جبل الصفا.</div>
+<div class="ans"><b class="n">2)</b> صح — خطأ — خطأ. (قال أبو لهب: «تَبًّا لَكَ أَلِهَذَا جَمَعْتَنَا»، واستمر النبي ﷺ في الدعوة).</div>
+<div class="ans"><b class="n">3)</b> ﴿فَاصْدَعْ بِمَا <b>تُؤْمَرُ</b> وَأَعْرِضْ عَنِ <b>الْمُشْرِكِينَ</b>﴾ ... ﴿إِنَّا كَفَيْنَاكَ <b>الْمُسْتَهْزِئِينَ</b>﴾.</div>
+<div class="ans"><b class="n">4)</b> الدعوة سرًّا ثلاث سنوات (1)، نزول الأمر بإعلان الدعوة (2)، صعود النبي ﷺ جبل الصفا ونداؤه لقريش (3)، اشتداد العداوة والسخرية واستمرار الدعوة (4).</div>
+<div class="ans"><b class="n">5)</b> 1 → ب، 2 → أ، 3 → د، 4 → ج.</div>
+<div class="ans"><b class="n">6)</b> ليُظهر لهم أنهم يعرفون صدقه، فأجابوا أنهم لم يجرّبوا عليه كذبًا قطّ، فتصبح شهادتهم حجّة عليهم حين يُخبرهم بالحق.</div>
+<div class="ans"><b class="n">7)</b> التبليغ هو إيصال رسالة الله إلى الناس. ومن القيم التي ساعدت النبي ﷺ: الصدق والأمانة، والشجاعة، والصبر. (تُقبل أي قيمتين من الدرس).</div>
+<div class="ans"><b class="n">8)</b> جواب نموذجي: أقول الحق بشجاعة وأثبت على موقفي (الشجاعة)، أصبر ولا أردّ على السخرية بالسخرية (الصبر)، وأشرح له بأدب لماذا الغش حرام وأنصحه بالصدق (التبليغ والصدق). (تُقبل كل إجابة معقولة تتضمن ثلاثة تصرفات مع قيمها).</div>
+<div class="ans"><b class="n">نشاط)</b> الفقاعات: سؤال النبي ﷺ عن الخيل، وجواب قريش بأنهم لم يجرّبوا عليه كذبًا، وردّ أبي لهب «تَبًّا لَكَ أَلِهَذَا جَمَعْتَنَا»، والآية ﴿إِنَّا كَفَيْنَاكَ الْمُسْتَهْزِئِينَ﴾. وأي مثال معقول للقيمتين.</div>
+</div></details>
+
+<div class="foot">التربية الإسلامية — السادس ابتدائي — الرسول ﷺ مبلِّغًا</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

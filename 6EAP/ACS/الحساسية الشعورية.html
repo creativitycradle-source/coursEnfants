@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الحساسية الشعورية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2f8f4e;
+    --accent-dark:#206a37;
+    --accent-soft:#e3f4e8;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+  svg text{font-family:"Cairo","Segoe UI",Tahoma,Arial,sans-serif}
+  .fig{text-align:center;margin:8px 0}
+  .fig small{display:block;color:var(--muted);font-weight:600}
+  .flow{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;margin:8px 0}
+  .flow .st{background:var(--accent-soft);border:2px solid var(--accent);border-radius:10px;padding:2px 12px;font-weight:700;text-align:center}
+  .flow .ar{color:var(--accent-dark);font-weight:800;font-size:1.3rem}
+</style>
+</head>
+<body>
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة الفيشة (للتلميذ)</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>الحساسية الشعورية</h1>
+    <div class="meta">
+      <span class="chip">النشاط العلمي</span>
+      <span class="chip">السادس ابتدائي</span>
+      <span class="chip">⏱ ساعة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      عائلة تتناول وجبة غداء في الطبيعة عند سفح جبل، فتقول سعاد وأحمد: «ما هذه الرائحة الكريهة؟» بينما تؤكد ليلى أنها لا تشمّ شيئًا! كيف يعرف جسمنا ما يحدث حوله؟ ولماذا يختلف الناس في إحساسهم؟ هذا ما سنكتشفه اليوم.
+      <ul>
+        <li>في نهاية الحصة أعرف مكوّنات الجهاز العصبي (Système nerveux) وأحدّد مواضعها في الجسم؛</li>
+        <li>أستطيع تسمية أعضاء الحواس ودور كل منها، وأعرف المنبّهات (Stimulus) التي تلتقطها؛</li>
+        <li>أصف مسار الإحساس الواعي: مستقبل ← عصب حسي ← مركز عصبي؛</li>
+        <li>أطبّق ما تعلمته على مواقف من حياتي اليومية (رائحة القهوة، مذاق الطعام…).</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>1) ملاحظة: النزهة عند سفح الجبل</h3>
+    <p>أحسّت سعاد وأحمد برائحة كريهة، وأنكرت ليلى وجودها، وقال أحمد إن حساسيته الشمّية ضعيفة. نستنتج أن الإحساس يحتاج إلى <b>عضو حس</b> يلتقط المعلومة، وإلى <b>أعصاب</b> تنقلها، وإلى <b>مركز عصبي</b> يستقبلها؛ وأن حساسية الأشخاص قد تختلف من شخص لآخر.</p>
+
+    <h3>2) الجهاز العصبي: مكوّناته ومواضعه</h3>
+    <div class="fig"><svg viewBox="0 0 300 330" width="230" role="img" aria-label="الجهاز العصبي">
+<circle cx="150" cy="45" r="32" fill="#fdf1e3" stroke="#8a6a4a" stroke-width="2"/>
+<path d="M150 77 L150 95 M105 105 Q150 90 195 105 L205 215 L95 215 Z" fill="#fdf1e3" stroke="#8a6a4a" stroke-width="2"/>
+<path d="M95 215 L100 310 M205 215 L200 310" stroke="#8a6a4a" stroke-width="2" fill="none"/>
+<ellipse cx="150" cy="38" rx="22" ry="17" fill="#f3a6b8" stroke="#b5476a" stroke-width="2"/>
+<path d="M150 55 L150 200" stroke="#2f8f4e" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g stroke="#e0a000" stroke-width="2.5" fill="none" stroke-linecap="round">
+<path d="M150 110 L108 135 L88 185"/><path d="M150 110 L192 135 L212 185"/>
+<path d="M150 200 L125 250 L120 305"/><path d="M150 200 L175 250 L180 305"/>
+<path d="M150 140 L120 150"/><path d="M150 140 L180 150"/></g>
+<g font-size="15" font-weight="800" text-anchor="middle">
+<line x1="172" y1="30" x2="244" y2="25" stroke="#555" stroke-width="1.2"/><circle cx="256" cy="24" r="12" fill="#fff" stroke="#555"/><text x="256" y="30" fill="#222">١</text>
+<line x1="152" y1="165" x2="242" y2="160" stroke="#555" stroke-width="1.2"/><circle cx="254" cy="159" r="12" fill="#fff" stroke="#555"/><text x="254" y="165" fill="#222">٢</text>
+<line x1="123" y1="250" x2="50" y2="262" stroke="#555" stroke-width="1.2"/><circle cx="38" cy="263" r="12" fill="#fff" stroke="#555"/><text x="38" y="269" fill="#222">٣</text></g></svg><small>رسم مبسّط للجهاز العصبي (Système nerveux)</small></div>
+    <table class="tbl">
+      <tr><th>رقم</th><th>المكوّن</th><th>موضعه في الجسم</th></tr>
+      <tr><td>١</td><td>الدماغ (Encéphale)</td><td>داخل الجمجمة (في الرأس)</td></tr>
+      <tr><td>٢</td><td>النخاع الشوكي (Moelle épinière)</td><td>داخل العمود الفقري (في الظهر)</td></tr>
+      <tr><td>٣</td><td>الأعصاب (Nerfs)</td><td>تنتشر في كل أنحاء الجسم، وتربط الدماغ والنخاع الشوكي بأعضاء الجسم</td></tr>
+    </table>
+    <div class="exemple"><b>مثال 1:</b> الدماغ محميّ بعظام الجمجمة، والنخاع الشوكي محميّ بالعمود الفقري، ولذلك نحافظ على رأسنا وظهرنا من الصدمات.</div>
+    <div class="exemple"><b>مثال 2:</b> الأعصاب تشبه أسلاكًا كهربائية دقيقة تمتد من الدماغ والنخاع الشوكي إلى اليدين والرجلين والوجه وبقية الأعضاء.</div>
+
+    <h3>3) كيف عرف أحمد أنها أمّه؟ (حاسة البصر)</h3>
+    <p>رأى أحمد امرأة فقال: «صباح الخير يا أمي». ما جرى: الضوء القادم من المرأة <b>دخل العين</b>، فالتقطته المستقبلات الحسية الموجودة في <b>الشبكية</b> (Rétine)، ثم انتقلت المعلومة عبر <b>العصب البصري</b> (Nerf optique) إلى <b>الدماغ</b> الذي تعرّف على الوجه.</p>
+    <table class="tbl">
+      <tr><th>العضو</th><th>دوره</th></tr>
+      <tr><td>القرنية والبؤبؤ</td><td>يسمحان بدخول الضوء إلى العين</td></tr>
+      <tr><td>العدسة</td><td>تركّز الضوء الداخل إلى العين</td></tr>
+      <tr><td>الشبكية</td><td>تحتوي على المستقبلات الحسية التي تلتقط الضوء</td></tr>
+      <tr><td>العصب البصري</td><td>ينقل الخبر الحسي من العين إلى الدماغ</td></tr>
+      <tr><td>الدماغ</td><td>يستقبل المعلومة ويفسّرها (فيتولّد الإحساس)</td></tr>
+    </table>
+    <div class="retiens"><b class="lbl">💡 تعريف:</b> أعضاء الحواس تلتقط معلومات من الوسط الخارجي فتولّد <b>إحساسات</b>؛ وهذا هو <b>الإحساس الواعي</b> (Sensibilité consciente). والضوء والروائح <b>منبّهات</b> (Excitants) للجهاز العصبي.</div>
+
+    <h3>4) كيف نعرف رائحة طيبة؟ (حاسة الشم)</h3>
+    <p>تدخل جزيئات الرائحة مع الهواء عبر الأنف إلى <b>التجويفين الأنفيين</b>، حيث توجد في الغشاء المخاطي مستقبلات حسية شمّية تلتقطها، ثم ينقل <b>العصب الشمّي</b> (Nerf olfactif) الخبر إلى <b>الدماغ</b> فنشعر بالرائحة ونحكم عليها (طيبة أو كريهة).</p>
+    <table class="tbl">
+      <tr><th>العضو</th><th>دوره</th></tr>
+      <tr><td>الأنف (التجويفان الأنفيان)</td><td>يستقبل الهواء المحمّل بالروائح</td></tr>
+      <tr><td>الغشاء المخاطي الشمّي</td><td>يحمل المستقبلات الحسية التي تلتقط الرائحة</td></tr>
+      <tr><td>العصب الشمّي</td><td>ينقل الخبر الحسي إلى الدماغ</td></tr>
+      <tr><td>الدماغ</td><td>يفسّر الخبر ويولّد الإحساس بالرائحة</td></tr>
+    </table>
+
+    <h3>5) أعضاء الحواس والأعصاب التي تربطها بالمركز العصبي</h3>
+    <table class="tbl">
+      <tr><th>الحاسة</th><th>العضو (المستقبل)</th><th>المنبّه</th><th>العصب الحسي</th><th>المركز العصبي</th></tr>
+      <tr><td>البصر</td><td>العين</td><td>الضوء</td><td>العصب البصري</td><td>الدماغ</td></tr>
+      <tr><td>الشم</td><td>الأنف</td><td>الروائح (مواد في الهواء)</td><td>العصب الشمّي</td><td>الدماغ</td></tr>
+      <tr><td>الذوق</td><td>اللسان</td><td>مواد مذاقية</td><td>العصب الذوقي</td><td>الدماغ</td></tr>
+      <tr><td>السمع</td><td>الأذن</td><td>الأصوات</td><td>العصب السمعي</td><td>الدماغ</td></tr>
+      <tr><td>اللمس</td><td>الجلد</td><td>الملموسات (حرارة، ضغط…)</td><td>أعصاب الجلد الحسية</td><td>الدماغ والنخاع الشوكي</td></tr>
+    </table>
+    <div class="exemple"><b>مثال 1:</b> العين والأذن والأنف واللسان مرتبطة <b>مباشرة بالدماغ</b> بواسطة أعصاب.</div>
+    <div class="exemple"><b>مثال 2:</b> الجلد (اللمس) وحده مرتبط <b>بالدماغ وبالنخاع الشوكي</b> معًا، لأن الجلد يغطي الجسم كله.</div>
+
+    <h3>6) مسار الإحساس الواعي</h3>
+    <div class="flow">
+      <span class="st">المنبّه<br>(ضوء، رائحة…)</span><span class="ar">←</span>
+      <span class="st">المستقبل<br>(عضو الحس)</span><span class="ar">←</span>
+      <span class="st">العصب الحسي<br>(بصري، شمّي، ذوقي، سمعي…)</span><span class="ar">←</span>
+      <span class="st">المركز العصبي<br>(الدماغ)</span>
+    </div>
+
+    <div class="retiens"><b class="lbl">💡 أتذكّر:</b> يتكوّن الجهاز العصبي عند الإنسان من <b>الدماغ</b> و<b>النخاع الشوكي</b> و<b>الأعصاب</b>. الإحساس الواعي نشاط عصبي يمكّننا من التفاعل مع الوسط الخارجي: <b>مستقبل (أعضاء الحس: العين، الجلد، الأنف، اللسان، الأذن) ← عصب حسي ← مركز عصبي (الدماغ)</b>.</div>
+
+    <div class="box" style="background:var(--warm-soft);border-inline-start:6px solid var(--warm);margin-top:10px">
+      <b>🚀 للتوسّع:</b> لماذا لا يشمّ الجميع الرائحة نفسها بالقوة نفسها؟ لأن حساسية أعضاء الحس تختلف من شخص إلى آخر، ويمكن أن تضعف مؤقتًا (مثل الزكام الذي يغلق الأنف ويقلّل الإحساس بالروائح والمذاق). ولأن الدماغ هو الذي يولّد الإحساس، فالأذية في المسار (المستقبل أو العصب أو الدماغ) تُضعف الإحساس أو تُلغيه. وللتفكير: كيف نحافظ على أعضاء حواسنا؟ (حماية العينين من الضوء القوي، والأذنين من الأصوات العالية، والأنف من الغبار والمواد المهيّجة).
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط تطبيقي: تجربة الأنف المسدود</h2>
+    <div class="activite">
+      <p><b>المادة:</b> قطعة تفاح، قطعة جزر (أو بصل)، عصابة للعينين، ورقة وقلم، زميل يساعدك.</p>
+      <ol>
+        <li>يعصب زميلك عينيك حتى لا ترى ما يُقدَّم لك.</li>
+        <li>يعطيك قطعة من الغذاء الأول وأنت تسدّ أنفك بأصابعك، فتحاول أن تتعرّف عليها، ثم سجّل جوابك.</li>
+        <li>أعد التجربة نفسها مع الغذاء الثاني، وأنفك مسدود دائمًا.</li>
+        <li>كرّر التجربة مع الغذاءين وأنفك مفتوح. سجّل النتائج في جدول: (الغذاء – أنف مسدود – أنف مفتوح).</li>
+        <li>قارن، ثم استنتج دور الأنف في تمييز الأغذية، وحدّد العضو الذي يلتقط كل إحساس.</li>
+      </ol>
+      <span class="line long"></span>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">أكمل الفراغات</span>
+      <div>يتكوّن الجهاز العصبي من <span class="line"></span> الموجود داخل الجمجمة، و<span class="line"></span> الموجود داخل العمود الفقري، و<span class="line"></span> التي تنتشر في كل أنحاء الجسم. وتلتقط <span class="line"></span> المعلومات من الوسط الخارجي فتولّد <span class="line"></span>.</div></div>
+
+    <div class="ex"><span class="num">2</span><span class="type">صحيح أم خطأ؟ (صحّح الخطأ)</span>
+      <div><ol>
+        <li>النخاع الشوكي موجود داخل الجمجمة. <span class="line"></span></li>
+        <li>الضوء والروائح منبّهات للجهاز العصبي. <span class="line"></span></li>
+        <li>جميع أعضاء الحواس مرتبطة بالنخاع الشوكي فقط. <span class="line"></span></li>
+        <li>العصب البصري ينقل الخبر الحسي من العين إلى الدماغ. <span class="line"></span></li>
+        <li>الإحساس الواعي يمكّننا من التفاعل مع الوسط الخارجي. <span class="line"></span></li>
+      </ol></div></div>
+
+    <div class="ex"><span class="num">3</span><span class="type">أصل بسهم</span>
+      <div>أصل كل عضو حس بالعصب الذي يربطه بالدماغ:
+      <table class="tbl">
+        <tr><th>العضو</th><th>العصب</th></tr>
+        <tr><td>الأنف</td><td>العصب السمعي</td></tr>
+        <tr><td>اللسان</td><td>العصب البصري</td></tr>
+        <tr><td>العين</td><td>العصب الذوقي</td></tr>
+        <tr><td>الأذن</td><td>العصب الشمّي</td></tr>
+      </table>
+      الأزواج الصحيحة: <span class="line long"></span></div></div>
+
+    <div class="ex"><span class="num">4</span><span class="type">رتّب مراحل الإحساس</span>
+      <div>سمع محمد جرس المدرسة. رتّب المراحل من 1 إلى 4:<br>
+      (&nbsp;&nbsp;) العصب السمعي ينقل الخبر الحسي &nbsp;&nbsp; (&nbsp;&nbsp;) الأذن (المستقبل) تلتقط الصوت<br>
+      (&nbsp;&nbsp;) الدماغ يستقبل الخبر فيحسّ محمد بالجرس &nbsp;&nbsp; (&nbsp;&nbsp;) صوت الجرس (المنبّه)</div></div>
+
+    <div class="ex"><span class="num">5</span><span class="type">تسمية رسم</span>
+      <div>أكتب اسم كل مكوّن من مكوّنات الجهاز العصبي في الرسم:
+      <div class="fig"><svg viewBox="0 0 300 330" width="230" role="img" aria-label="الجهاز العصبي">
+<circle cx="150" cy="45" r="32" fill="#fdf1e3" stroke="#8a6a4a" stroke-width="2"/>
+<path d="M150 77 L150 95 M105 105 Q150 90 195 105 L205 215 L95 215 Z" fill="#fdf1e3" stroke="#8a6a4a" stroke-width="2"/>
+<path d="M95 215 L100 310 M205 215 L200 310" stroke="#8a6a4a" stroke-width="2" fill="none"/>
+<ellipse cx="150" cy="38" rx="22" ry="17" fill="#f3a6b8" stroke="#b5476a" stroke-width="2"/>
+<path d="M150 55 L150 200" stroke="#2f8f4e" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g stroke="#e0a000" stroke-width="2.5" fill="none" stroke-linecap="round">
+<path d="M150 110 L108 135 L88 185"/><path d="M150 110 L192 135 L212 185"/>
+<path d="M150 200 L125 250 L120 305"/><path d="M150 200 L175 250 L180 305"/>
+<path d="M150 140 L120 150"/><path d="M150 140 L180 150"/></g>
+<g font-size="15" font-weight="800" text-anchor="middle">
+<line x1="172" y1="30" x2="244" y2="25" stroke="#555" stroke-width="1.2"/><circle cx="256" cy="24" r="12" fill="#fff" stroke="#555"/><text x="256" y="30" fill="#222">أ</text>
+<line x1="152" y1="165" x2="242" y2="160" stroke="#555" stroke-width="1.2"/><circle cx="254" cy="159" r="12" fill="#fff" stroke="#555"/><text x="254" y="165" fill="#222">ب</text>
+<line x1="123" y1="250" x2="50" y2="262" stroke="#555" stroke-width="1.2"/><circle cx="38" cy="263" r="12" fill="#fff" stroke="#555"/><text x="38" y="269" fill="#222">ج</text></g></svg></div>
+      أ: <span class="line"></span> &nbsp; ب: <span class="line"></span> &nbsp; ج: <span class="line"></span><br>
+      أي عضو حس مرتبط بالدماغ وبالنخاع الشوكي معًا؟ <span class="line"></span></div></div>
+
+    <div class="ex"><span class="num">6</span><span class="type">استخراج معلومات (حاسة الذوق)</span>
+      <div>أذكر العضو المسؤول عن الإحساس بالمذاق وما يوجد فيه من مستقبلات حسية، ثم اذكر دور كل عنصر في مسار الإحساس بالمذاق:
+      <table class="tbl">
+        <tr><th>العنصر</th><th>اسمه</th><th>دوره</th></tr>
+        <tr><td>المستقبل</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+        <tr><td>العصب الحسي</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+        <tr><td>المركز العصبي</td><td><span class="line"></span></td><td><span class="line"></span></td></tr>
+      </table></div></div>
+
+    <div class="ex"><span class="num">7</span><span class="type">وضعية مسألة: رائحة القهوة</span>
+      <div>عند عودتي من المدرسة، أحسست برائحة القهوة.<br>
+      1) ما الأعضاء التي تدخل في هذا الإحساس؟ <span class="line long"></span>
+      2) أنجز رسمًا بالأسهم يبيّن مسار هذا الإحساس بالترتيب: <span class="line long"></span><span class="line long"></span>
+      3) ما نوع هذا الإحساس؟ وما المنبّه؟ <span class="line long"></span></div></div>
+
+    <div class="ex"><span class="num">8</span><span class="type">وضعية مسألة: النزهة وحساسية الأشخاص</span>
+      <div>في نزهة عند سفح جبل، أحسّت سعاد وأحمد برائحة كريهة بينما أنكرت ليلى وجودها، وقال أحمد إن حساسيته الشمّية ضعيفة.<br>
+      1) ما المنبّه الذي أحسّ به أحمد وسعاد؟ وما العضو الذي التقطه؟ <span class="line long"></span>
+      2) صف مسار الإحساس من الأنف حتى الدماغ. <span class="line long"></span>
+      3) اقترح تفسيرين محتملين لعدم إحساس ليلى بالرائحة. <span class="line long"></span>
+      4) أي جزء من المسار إذا تعطّل يمنع الإحساس بالرائحة؟ <span class="line long"></span></div></div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">النشاط:</b> مع الأنف المسدود يصعب أو يستحيل التمييز بين الغذاءين (خاصة إن كانت الرائحة هي الفارق)، ومع الأنف المفتوح يسهل التعرّف عليهما. الاستنتاج: للأنف (حاسة الشم) دور مهم في الإحساس بالروائح، وهي تساعد على تمييز الأغذية؛ والمنبّه هو المواد الموجودة في الهواء، والمستقبلات في الأنف، والإحساس يتولّد في الدماغ. (قد تختلف النتائج حسب التلاميذ.)</div>
+      <div class="ans"><b class="n">1)</b> الدماغ؛ النخاع الشوكي؛ الأعصاب؛ أعضاء الحواس؛ إحساسات (الإحساس الواعي).</div>
+      <div class="ans"><b class="n">2)</b> 1: خطأ، النخاع الشوكي داخل العمود الفقري (والدماغ داخل الجمجمة). 2: صحيح. 3: خطأ، هي مرتبطة مباشرة بالدماغ، ما عدا الجلد فهو مرتبط بالدماغ وبالنخاع الشوكي. 4: صحيح. 5: صحيح.</div>
+      <div class="ans"><b class="n">3)</b> الأنف ← العصب الشمّي؛ اللسان ← العصب الذوقي؛ العين ← العصب البصري؛ الأذن ← العصب السمعي.</div>
+      <div class="ans"><b class="n">4)</b> 1: صوت الجرس (المنبّه)؛ 2: الأذن تلتقط الصوت؛ 3: العصب السمعي ينقل الخبر؛ 4: الدماغ يستقبل الخبر فيحسّ محمد بالجرس.</div>
+      <div class="ans"><b class="n">5)</b> أ: الدماغ؛ ب: النخاع الشوكي؛ ج: الأعصاب. العضو المرتبط بالدماغ وبالنخاع الشوكي: الجلد (اللمس).</div>
+      <div class="ans"><b class="n">6)</b> عضو الذوق هو اللسان. المستقبل: المستقبلات الحسية الذوقية في اللسان، دورها التقاط المواد المذاقية. العصب الحسي: العصب الذوقي، دوره نقل الخبر الحسي من اللسان إلى الدماغ. المركز العصبي: الدماغ، دوره استقبال الخبر وتوليد الإحساس بالمذاق.</div>
+      <div class="ans"><b class="n">7)</b> 1) الأنف (المستقبلات الشمّية)، العصب الشمّي، والدماغ. 2) رائحة القهوة (منبّه) ← الأنف (مستقبلات شمّية) ← العصب الشمّي ← الدماغ. 3) إحساس شمّي (إحساس واعي)؛ المنبّه هو الرائحة، أي المواد العطرية المنتشرة في الهواء.</div>
+      <div class="ans"><b class="n">8)</b> 1) الرائحة (مواد في الهواء)؛ التقطها الأنف بمستقبلاته الشمّية. 2) المنبّه ← مستقبلات الأنف ← العصب الشمّي ← الدماغ الذي يولّد الإحساس. 3) أجوبة ممكنة: حساسيتها الشمّية ضعيفة أو أضعف من حساسية الآخرين؛ أنفها مسدود بسبب الزكام؛ أو لم تنتبه للرائحة. 4) أي جزء من المسار: المستقبلات في الأنف، أو العصب الشمّي، أو الدماغ.</div>
+    </div>
+  </details>
+
+  <div class="foot">النشاط العلمي – السادس ابتدائي – الوحدة 2: صحة الإنسان والتفاعل مع الطبيعة</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+
+</body>
+</html>

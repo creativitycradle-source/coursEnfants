@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التركيب على التوالي والتركيب على التوازي</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2e8b57;        
+    --accent-dark:#1f6b3e;
+    --accent-soft:#e6f5ec;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة الورقة للتلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>التركيب على التوالي والتركيب على التوازي</h1>
+    <div class="meta">
+      <span class="chip">الفيزياء والكيمياء</span>
+      <span class="chip">الأولى إعدادي</span>
+      <span class="chip">⏱ 60 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      في الشارع وفي البيت وفي القسم، نرى بعض المصابيح مضاءة وأخرى مطفأة. كيف نربط عدة مصابيح بمولد واحد؟ سنكتشف طريقتين: التركيب على التوالي والتركيب على التوازي.
+      <ul>
+        <li>في نهاية الحصة، أعرف تركيب ثنائيات القطب على التوالي (montage en série) وعلى التوازي (montage en dérivation).</li>
+        <li>أستطيع التعرف على نوع التركيب انطلاقا من تبيانة الدارة.</li>
+        <li>أعرف العقدة (nœud) والفرع (branche) وأحدد الفرع الرئيسي والفروع المشتقة.</li>
+        <li>أتوقع ما يحدث لباقي المصابيح عند فك مصباح أو احتراقه في كل تركيب.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>1) التركيب على التوالي (montage en série)</h3>
+    <p>في التركيب على التوالي تكون جميع ثنائيات القطب المستقبلة (dipôles récepteurs) موصولة الواحد تلو الآخر، فتشكل <b>حلقة واحدة</b> (une seule boucle) مع المولد.</p>
+<figure style="margin:6px auto;text-align:center"><svg viewBox="0 0 280 150" width="280" role="img" aria-label="تركيب على التوالي: حلقة واحدة" style="max-width:100%;height:auto;background:#fff;border:1px solid #cfdbe3;border-radius:10px"><g stroke="#22303c" stroke-width="2" fill="none"><path d="M30 20H250V130H30Z"/></g><rect x="16" y="66" width="28" height="18" fill="#fff"/><path d="M17 69H43M23 80H37" stroke="#22303c" stroke-width="3"/><text x="50" y="79" font-size="11" fill="#667788">G</text><circle cx="100" cy="20" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M89.4 9.4L110.6 30.6M110.6 9.4L89.4 30.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="100" y="-1" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L1</text><circle cx="180" cy="20" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M169.4 9.4L190.6 30.6M190.6 9.4L169.4 30.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="180" y="-1" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L2</text></svg><figcaption style="font-size:.85rem;color:#667788">تركيب على التوالي: حلقة واحدة</figcaption></figure>
+    <div class="exemple"><b>تجربة :</b> نركب المصباح L1 لوحده فيتوهج توهجا عاديا. ثم نضيف المصباح L2 على التوالي معه فيصبح توهج المصباحين <b>ضعيفا</b>. وإذا فككنا أحدهما (أو احترق) انطفأ الآخر أيضا.</div>
+    <div class="exemple"><b>مثال من الحياة :</b> سلسلة مصابيح الزينة القديمة: إذا احترق مصباح واحد انطفأت السلسلة كلها.</div>
+    <div class="retiens"><b class="lbl">💡 خلاصة :</b> حلقة واحدة؛ إذا تعطل أحد ثنائيات القطب أو فُك توقف الباقي؛ يتوقف التوهج على عدد ثنائيات القطب الموجودة على التوالي (كلما زاد العدد ضعف التوهج). <b>ملاحظة :</b> ترتيب ثنائيات القطب في التركيب على التوالي لا يؤثر في اشتغالها.</div>
+
+    <h3>2) التركيب على التوازي أو الاشتقاق (montage en dérivation)</h3>
+    <p>الدارة تحتوي على <b>حلقتين أو أكثر</b>. الفرع الذي يحتوي على المولد هو <b>الفرع الرئيسي</b> (branche principale)، والفروع الأخرى هي <b>الفروع المشتقة</b> (branches dérivées).</p>
+<figure style="margin:6px auto;text-align:center"><svg viewBox="0 0 280 150" width="280" role="img" aria-label="تركيب على التوازي" style="max-width:100%;height:auto;background:#fff;border:1px solid #cfdbe3;border-radius:10px"><g stroke="#22303c" stroke-width="2" fill="none"><path d="M30 20V130M30 20H230M30 130H230M130 20V130M130 20V130M230 20V130"/></g><rect x="16" y="66" width="28" height="18" fill="#fff"/><path d="M17 69H43M23 80H37" stroke="#22303c" stroke-width="3"/><text x="50" y="79" font-size="11" fill="#667788">G</text><circle cx="130" cy="75" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M119.4 64.4L140.6 85.6M140.6 64.4L119.4 85.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="130" y="54" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L1</text><circle cx="230" cy="75" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M219.4 64.4L240.6 85.6M240.6 64.4L219.4 85.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="230" y="54" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L2</text><circle cx="130" cy="20" r="4" fill="#d9822b"/><text x="116" y="14" font-size="12" font-weight="800" fill="#b35d00">A</text><circle cx="130" cy="130" r="4" fill="#d9822b"/><text x="116" y="146" font-size="12" font-weight="800" fill="#b35d00">B</text></svg><figcaption style="font-size:.85rem;color:#667788">تركيب على التوازي</figcaption></figure>
+    <div class="exemple"><b>تجربة :</b> نضيف المصباح L2 على التوازي مع L1. يتوهج المصباحان توهجا <b>عاديا</b>، وكل مصباح يشكل مع المولد حلقة مستقلة. إذا فككنا L1 يبقى L2 مضيئا. النقطتان A و B تسميان <b>عقدتين</b>.</div>
+    <div class="exemple"><b>مثال من الحياة :</b> مصابيح البيت وأجهزته الكهربائية، ومصابيح السيارة: كلها مركبة على التوازي، لذلك يشتغل كل جهاز بمفرده.</div>
+    <table class="tbl">
+      <tr><th>المقارنة</th><th>على التوالي (série)</th><th>على التوازي (dérivation)</th></tr>
+      <tr><td>عدد الحلقات</td><td>حلقة واحدة</td><td>حلقتان أو أكثر</td></tr>
+      <tr><td>توهج المصابيح</td><td>يضعف كلما زاد عددها</td><td>لا يتغير بتغير عددها</td></tr>
+      <tr><td>فك مصباح أو احتراقه</td><td>ينطفئ الباقي</td><td>يبقى الباقي مضاء</td></tr>
+    </table>
+    <p><b>العقدة (nœud) :</b> نقطة تلتقي فيها ثلاثة أسلاك موصلة على الأقل. <b>الفرع (branche) :</b> جزء من الدارة محصور بين عقدتين ويحتوي على ثنائي قطب واحد على الأقل.</p>
+    <div class="retiens"><b class="lbl">💡 خلاصة :</b> حلقتان أو أكثر؛ إذا تعطل أحد ثنائيات القطب استمر الباقي في الاشتغال؛ لا يتغير التوهج بتغير عدد ثنائيات القطب الموجودة على التوازي.</div>
+    <div class="retiens"><b class="lbl">🔎 للتوسع :</b> لهذا السبب تركب التجهيزات المنزلية على التوازي: فهي تشتغل مستقلة، فإذا تعطل جهاز أو أطفأناه استمرت الأجهزة الأخرى في الاشتغال بنفس الأداء.</div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>المادة :</b> عمود كهربائي (مولد)، مصباحان متماثلان، قاطع تيار، أسلاك توصيل.</p>
+      <ol>
+        <li>ركّب المصباح L1 مع المولد والقاطع، أغلق الدارة ولاحظ توهجه.</li>
+        <li>أضف L2 <b>على التوالي</b> مع L1، أغلق الدارة وقارن توهج المصباحين مع الخطوة 1. ثم فُكّ L1 وسجل ما يحدث لـ L2.</li>
+        <li>أعد التركيب مع المصباح L1 فقط، ثم أضف L2 <b>على التوازي</b> معه. لاحظ التوهج. ثم فُكّ L1 وسجل ما يحدث لـ L2.</li>
+        <li>ارسم التبيانة في كل حالة، وأنجز الجدول: عدد الحلقات، التوهج، ماذا يحدث عند فك مصباح.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span>
+<div>في التركيب على التوالي، تشكل ثنائيات القطب مع المولد: <br><span class="box-sq"></span>حلقة واحدة &nbsp; <span class="box-sq"></span>حلقتين &nbsp; <span class="box-sq"></span>ثلاث حلقات دائما</div></div>
+<div class="ex"><span class="num">2</span><span class="type">صحيح أم خطأ</span>
+<div>صحّح الجمل الخاطئة:<ol><li>إذا احترق مصباح في تركيب على التوالي انطفأت باقي المصابيح. <span class="line"></span></li><li>توهج المصابيح على التوازي يضعف كلما زاد عددها. <span class="line"></span></li><li>العقدة نقطة يلتقي فيها سلكان موصلان فقط. <span class="line"></span></li><li>ترتيب ثنائيات القطب على التوالي يؤثر في اشتغالها. <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">3</span><span class="type">إتمام الفراغات</span>
+<div><div class="bank">حلقة واحدة – مشتقة – رئيسي – عقدتان</div>في التركيب على التوالي توجد <span class="line"></span>. الفرع الذي يحتوي على المولد فرع <span class="line"></span>، والفروع الأخرى فروع <span class="line"></span>. في تركيب مصباحين على التوازي توجد <span class="line"></span> A و B.</div></div>
+<div class="ex"><span class="num">4</span><span class="type">التعرف على التركيب</span>
+<div>حدد نوع التركيب في كل تبيانة (على التوالي أم على التوازي)، وسمّ العقد إن وجدت:<figure style="margin:6px auto;text-align:center"><svg viewBox="0 0 280 150" width="280" role="img" aria-label="التبيانة (أ)" style="max-width:100%;height:auto;background:#fff;border:1px solid #cfdbe3;border-radius:10px"><g stroke="#22303c" stroke-width="2" fill="none"><path d="M30 20H250V130H30Z"/></g><rect x="16" y="66" width="28" height="18" fill="#fff"/><path d="M17 69H43M23 80H37" stroke="#22303c" stroke-width="3"/><text x="50" y="79" font-size="11" fill="#667788">G</text><circle cx="80" cy="20" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M69.4 9.4L90.6 30.6M90.6 9.4L69.4 30.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="80" y="-1" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L1</text><circle cx="140" cy="20" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M129.4 9.4L150.6 30.6M150.6 9.4L129.4 30.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="140" y="-1" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L2</text><circle cx="200" cy="20" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M189.4 9.4L210.6 30.6M210.6 9.4L189.4 30.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="200" y="-1" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L3</text></svg><figcaption style="font-size:.85rem;color:#667788">التبيانة (أ)</figcaption></figure><p>التبيانة (أ): <span class="line"></span></p><figure style="margin:6px auto;text-align:center"><svg viewBox="0 0 280 150" width="280" role="img" aria-label="التبيانة (ب)" style="max-width:100%;height:auto;background:#fff;border:1px solid #cfdbe3;border-radius:10px"><g stroke="#22303c" stroke-width="2" fill="none"><path d="M30 20V130M30 20H230M30 130H230M110 20V130M110 20V130M170 20V130M230 20V130"/></g><rect x="16" y="66" width="28" height="18" fill="#fff"/><path d="M17 69H43M23 80H37" stroke="#22303c" stroke-width="3"/><text x="50" y="79" font-size="11" fill="#667788">G</text><circle cx="110" cy="75" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M99.4 64.4L120.6 85.6M120.6 64.4L99.4 85.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="110" y="54" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L1</text><circle cx="170" cy="75" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M159.4 64.4L180.6 85.6M180.6 64.4L159.4 85.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="170" y="54" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L2</text><circle cx="230" cy="75" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M219.4 64.4L240.6 85.6M240.6 64.4L219.4 85.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="230" y="54" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L3</text></svg><figcaption style="font-size:.85rem;color:#667788">التبيانة (ب)</figcaption></figure><p>التبيانة (ب): <span class="line"></span></p></div></div>
+<div class="ex"><span class="num">5</span><span class="type">قراءة تبيانة</span>
+<div>في الدارة التالية:<figure style="margin:6px auto;text-align:center"><svg viewBox="0 0 280 150" width="280" role="img" aria-label="دارة بها L1 و L2 ومحرك M" style="max-width:100%;height:auto;background:#fff;border:1px solid #cfdbe3;border-radius:10px"><g stroke="#22303c" stroke-width="2" fill="none"><path d="M30 20V130M30 20H230M30 130H230M130 20V130M230 20V130"/></g><rect x="16" y="66" width="28" height="18" fill="#fff"/><path d="M17 69H43M23 80H37" stroke="#22303c" stroke-width="3"/><text x="50" y="79" font-size="11" fill="#667788">G</text><circle cx="130" cy="75" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M119.4 64.4L140.6 85.6M140.6 64.4L119.4 85.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="130" y="54" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L1</text><circle cx="230" cy="48" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><path d="M219.4 37.4L240.6 58.6M240.6 37.4L219.4 58.6" stroke="#22303c" stroke-width="2" fill="none"/><text x="230" y="27" text-anchor="middle" font-size="12" fill="#1f6b3e" font-weight="700">L2</text><circle cx="230" cy="102" r="15" fill="#fff" stroke="#22303c" stroke-width="2"/><text x="230" y="107" text-anchor="middle" font-size="14" font-weight="800" fill="#22303c">M</text><circle cx="130" cy="20" r="4" fill="#d9822b"/><circle cx="130" cy="130" r="4" fill="#d9822b"/></svg><figcaption style="font-size:.85rem;color:#667788">دارة بها L1 و L2 ومحرك M</figcaption></figure><ol><li>هل L2 مركب مع المحرك M على التوالي أم على التوازي؟ <span class="line"></span></li><li>ماذا يحدث إذا فككنا L2؟ <span class="line"></span></li><li>ماذا يحدث إذا فككنا L1؟ <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">6</span><span class="type">تحليل دارة</span>
+<div>نركب ثلاثة مصابيح L1 و L2 و L3 على التوازي مع مولد.<ol><li>كم فرعا مشتقا توجد؟ <span class="line"></span></li><li>ماذا يحدث لـ L2 و L3 إذا فككنا L1؟ <span class="line"></span></li><li>ماذا يحدث لـ L1 و L2 إذا احترق L3؟ <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">7</span><span class="type">جدول</span>
+<div>نركب 1 ثم 2 ثم 3 مصابيح متماثلة على التوالي مع مولد. أتمم الجدول بـ: توهج عادي / ضعيف / ضعيف جدا.<table class="tbl"><tr><th>عدد المصابيح</th><th>1</th><th>2</th><th>3</th></tr><tr><td>التوهج</td><td><span class="line"></span></td><td><span class="line"></span></td><td><span class="line"></span></td></tr></table></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span>
+<div>ركّبت سلمى سلسلة من أربعة مصابيح صغيرة لتزيين غرفتها. لاحظت أن توهجها ضعيف، وأنه عندما يحترق أحدها تنطفئ السلسلة كلها. <ol><li>ما نوع التركيب المستعمل؟ علّل. <span class="line"></span></li><li>ماذا تقترح على سلمى لتتوهج المصابيح توهجا عاديا ولا تنطفئ كلها عند احتراق أحدها؟ <span class="line long"></span></li><li>لماذا لا يستعمل هذا التركيب في تجهيز البيت؟ <span class="line long"></span></li></ol></div></div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> حلقة واحدة، لأن جميع ثنائيات القطب موصولة الواحد تلو الآخر.</div>
+      <div class="ans"><b class="n">2)</b> (1) صحيح. (2) خطأ: على التوازي لا يتغير التوهج بتغير عدد المصابيح. (3) خطأ: العقدة نقطة يلتقي فيها ثلاثة أسلاك موصلة على الأقل. (4) خطأ: ترتيب ثنائيات القطب على التوالي لا يؤثر في اشتغالها.</div>
+      <div class="ans"><b class="n">3)</b> حلقة واحدة – رئيسي – مشتقة – عقدتان.</div>
+      <div class="ans"><b class="n">4)</b> (أ) على التوالي: حلقة واحدة وبدون عقد. (ب) على التوازي: ثلاثة فروع مشتقة، والعقدتان هما نقطتا التقاء الفروع الثلاثة (أعلى وأسفل).</div>
+      <div class="ans"><b class="n">5)</b> (1) L2 والمحرك M على التوالي لأنهما في نفس الفرع. (2) إذا فككنا L2 توقف المحرك (انقطع فرعه) وبقي L1 مضاء. (3) إذا فككنا L1 استمر L2 والمحرك في الاشتغال لأن فرعهما مستقل.</div>
+      <div class="ans"><b class="n">6)</b> (1) ثلاثة فروع مشتقة (كل فرع يحتوي مصباحا)، أما الفرع الرئيسي فهو الذي يحتوي على المولد. (2) يبقى L2 و L3 مضاءين. (3) يبقى L1 و L2 مضاءين.</div>
+      <div class="ans"><b class="n">7)</b> مصباح واحد: توهج عادي. مصباحان: توهج ضعيف. ثلاثة مصابيح: توهج ضعيف جدا.</div>
+      <div class="ans"><b class="n">8)</b> (1) تركيب على التوالي، لأن توهجها ضعيف ولأن انقطاع أحدها يطفئ الكل. (2) أن تركب المصابيح على التوازي. (3) لأن مصباحا واحدا معطلا سيطفئ كل الأجهزة، بينما على التوازي يشتغل كل جهاز باستقلال.
+      <br><b>نشاط :</b> على التوالي: توهج أضعف من المصباح الوحيد، وعند فك L1 ينطفئ L2. على التوازي: توهج عادي لكل مصباح، وعند فك L1 يبقى L2 مضاء.</div>
+    </div>
+  </details>
+
+  <div class="foot">الكهرباء – الأولى إعدادي – الفيزياء والكيمياء</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

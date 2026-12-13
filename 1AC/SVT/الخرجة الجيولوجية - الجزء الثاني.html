@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الخرجة الجيولوجية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2e8b57;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#1f6b41;
+    --accent-soft:#e3f4ea;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>الخرجة الجيولوجية (الجزء الثاني)</h1>
+    <div class="meta">
+      <span class="chip">علوم الحياة والأرض</span>
+      <span class="chip">الأولى إعدادي</span>
+      <span class="chip">⏱ 55 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      بعد أن حضّرنا الخرجة الجيولوجية، حان وقت الخروج إلى الميدان! هناك نكتشف مباشرة بنيات وظواهر جيولوجية، ثم نعود إلى القسم لنستثمر ما جمعناه. فما المعلومات التي يمكن جمعها أثناء الخرجة؟
+      <ul>
+        <li>في نهاية الحصة أكون قادرا على توجيه الخريطة الطبوغرافية في الميدان (orienter la carte) باستعمال البوصلة (la boussole).</li>
+        <li>في نهاية الحصة أكون قادرا على التمييز بين الشمال الجغرافي (NG) والشمال المغناطيسي (NM) وعلى تسمية الجهات الأصلية والفرعية.</li>
+        <li>في نهاية الحصة أكون قادرا على تعريف المكشف الصخري (l'affleurement) وعلى جمع العينات والقيام بالقياسات الميدانية.</li>
+        <li>في نهاية الحصة أكون قادرا على إنجاز تقرير الخرجة (compte-rendu) وتحديد مكوناته.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>4. إنجاز الخرجة الجيولوجية</h3>
+    <p>إنجاز الخرجة مرحلة اكتشاف مباشر للبنيات والظواهر الجيولوجية في الميدان. ولكي نستفيد منها، يجب أن نعرف كيف نحدد موقعنا، وكيف نتعرف على الصخور، وماذا نجمع.</p>
+
+    <h3>4-2. توجيه الخريطة الطبوغرافية في الميدان</h3>
+    <p>توجيه الخريطة (orientation de la carte) ضروري لنحدد موقعنا بالنسبة للمشهد المحيط بنا، أي لتصبح الاتجاهات على الورق موافقة للاتجاهات في الواقع. يشار إلى اتجاه الشمال في الخريطة بسهمين:</p>
+    <table class="tbl">
+      <tr><th>السهم</th><th>شكل نهايته</th><th>معناه</th></tr>
+      <tr><td>الأول</td><td>ينتهي بنجمة</td><td>الشمال الجغرافي (NG : nord géographique)</td></tr>
+      <tr><td>الثاني</td><td>ينتهي بشكل إبرة</td><td>الشمال المغناطيسي (NM : nord magnétique)</td></tr>
+    </table>
+    <div style="text-align:center;margin:6px 0">
+      <svg viewBox="0 0 260 260" width="230" height="230" role="img" aria-label="وردة الاتجاهات">
+        <circle cx="130" cy="130" r="100" fill="#fff" stroke="#2e8b57" stroke-width="3"/>
+        <circle cx="130" cy="130" r="86" fill="none" stroke="#9ccaaf" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <polygon points="130,38 142,130 130,122 118,130" fill="#d6453d"/>
+        <polygon points="130,222 142,130 130,138 118,130" fill="#667788"/>
+        <polygon points="222,130 130,118 138,130 130,142" fill="#2e8b57"/>
+        <polygon points="38,130 130,118 122,130 130,142" fill="#2e8b57"/>
+        <line x1="130" y1="130" x2="195" y2="65" stroke="#1f6b41" stroke-width="2"/>
+        <line x1="130" y1="130" x2="195" y2="195" stroke="#1f6b41" stroke-width="2"/>
+        <line x1="130" y1="130" x2="65" y2="195" stroke="#1f6b41" stroke-width="2"/>
+        <line x1="130" y1="130" x2="65" y2="65" stroke="#1f6b41" stroke-width="2"/>
+        <circle cx="130" cy="130" r="6" fill="#22303c"/>
+        <g font-family="Arial,sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#22303c">
+          <text x="130" y="26">N</text><text x="130" y="250">S</text>
+          <text x="244" y="136">E</text><text x="16" y="136">O</text>
+          <text x="208" y="62" font-size="14">NE</text><text x="208" y="206" font-size="14">SE</text>
+          <text x="52" y="206" font-size="14">SO</text><text x="52" y="62" font-size="14">NO</text>
+        </g>
+      </svg>
+      <div style="font-size:.85rem;color:#667788">وردة الاتجاهات: N شمال، S جنوب، E شرق، O غرب (ouest)</div>
+    </div>
+    <p>الجهات الأصلية أربع: الشمال (nord) والجنوب (sud) والشرق (est) والغرب (ouest). وبينها جهات فرعية: الشمال الشرقي (NE) والجنوب الشرقي (SE) والجنوب الغربي (SO) والشمال الغربي (NO). تكفي غالبا هذه الجهات الثماني، ويمكن الذهاب إلى 16 جهة مثل شمال-شمال-شرق (nord-nord-est) وشرق-شمال-شرق (est-nord-est).</p>
+    <p><b>خطوات توجيه الخريطة:</b> نضع البوصلة فوق الخريطة، ثم ندير الخريطة إلى أن يشير السهم المغناطيسي (الشمال) للبوصلة نحو أعلى الخريطة.</p>
+    <div class="exemple"><b>مثال 1 :</b> تلميذ يقف في حقل ويحمل خريطة. يضع البوصلة عليها ويدير الخريطة حتى يشير سهم البوصلة نحو أعلى الورقة، فيصبح الجانب الأيمن من الخريطة موافقا للشرق في الواقع.</div>
+    <div class="exemple"><b>مثال 2 :</b> يريد فوج تلاميذ الانتقال نحو الجنوب الغربي (SO) عند الوادي. بعد توجيه الخريطة يتبعون الاتجاه المقابل لـ SO على الخريطة فلا يضلّون الطريق.</div>
+
+    <h3>4-3. المكشف الصخري (l'affleurement)</h3>
+    <p>المكشف الصخري منطقة تكون فيها صخرة باطن الأرض ظاهرة للعيان. ففي أغلب الأحيان توجد الصخور في العمق مغطاة بالتربة أو بالنباتات أو بالبنايات.</p>
+    <div class="exemple"><b>مثال 1 :</b> جرف صخري على جانب البحر أو جدار جبل تظهر فيه الصخور عارية.</div>
+    <div class="exemple"><b>مثال 2 :</b> جانب طريق جبلية شُقّ في الجبل فكشف عن الصخور، أو ضفة وادي حفر فيها الماء.</div>
+
+    <h3>4-4. جمع العينات والقياسات الميدانية</h3>
+    <p>نجمع من المكشف عينات من الأحافير (fossiles) والصخور، ونقوم بقياسات واختبارات ميدانية. هذه المعطيات مهمة لاستثمارها في القسم، لأنها تمكّن من تحديد طبيعة الصخور ومن إعادة بناء كيفية تكوّن المشهد.</p>
+
+    <h3>5. استثمار الخرجة الجيولوجية</h3>
+    <p>أنشطة الاستثمار تكون سندا لتفسير الظواهر الجيولوجية الخارجية. وأهمها إنجاز <b>تقرير الخرجة</b> (compte-rendu): وثيقة تركيبية شخصية أو في مجموعة صغيرة، مرتبة ومنظمة، تتضمن رسوما وصورا، ويتضمن:</p>
+    <table class="tbl">
+      <tr><th>المكوّن</th><th>محتواه</th></tr>
+      <tr><td>التموضع (localisation)</td><td>نص قصير + رسم لموقع الخرجة بالنسبة لمعالم</td></tr>
+      <tr><td>وصف الموقع</td><td>وصف مع رسم تخطيطي مرفق بالعناوين (légende)</td></tr>
+      <tr><td>المحطات (arrêts)</td><td>الملاحظات، الأسئلة المطروحة، رسوم وصور مميزة لكل محطة</td></tr>
+    </table>
+    <div class="retiens"><b class="lbl">💡 أتذكر :</b> نوجّه الخريطة بوضع البوصلة عليها وإدارتها حتى يشير سهم الشمال المغناطيسي نحو أعلى الخريطة. المكشف الصخري موضع تظهر فيه صخرة باطن الأرض. نجمع العينات ونقوم بقياسات ميدانية، ثم ننجز تقرير الخرجة (التموضع، وصف الموقع، المحطات).</div>
+    <div class="exemple" style="background:#fff3e4;border-color:#f4a259"><b>💭 للتوسع :</b> الشمال المغناطيسي هو الذي تشير إليه إبرة البوصلة بفعل المجال المغناطيسي للأرض، وقد يختلف قليلا عن الشمال الجغرافي الذي يمر بقطب الأرض الجغرافي. لذلك نشير إلى الشمالين معا في الخريطة. وللتقرير الجيد نكتب الملاحظات في الميدان نفسه مع التاريخ والمكان حتى لا ننساها.</div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>العنوان :</b> توجيه خريطة في ساحة المدرسة. <b>المواد :</b> بوصلة، خريطة بسيطة للساحة (أو ورقة رسمتها بنفسك)، قلم، دفتر.</p>
+      <ol>
+        <li>اخرج إلى الساحة مع مجموعتك وضع الخريطة على سطح مستو (طاولة أو كتاب صلب).</li>
+        <li>ضع البوصلة فوق الخريطة وانتظر حتى تستقر الإبرة.</li>
+        <li>أدر الخريطة ببطء إلى أن يشير سهم الشمال المغناطيسي للبوصلة نحو أعلى الخريطة.</li>
+        <li>حدد على الخريطة معلمين (مثل البوابة والشجرة) وقارنهما بموقعهما في الواقع، ثم اكتب الجهة التي يوجد فيها كل معلم بالنسبة لموقعك (N أو SE ...).</li>
+        <li>أنجز في دفترك رسما صغيرا لمكان وقوفك مع بيان موقع الشمال.</li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span>
+      <div>ما هي المرحلة التي نكتشف فيها مباشرة البنيات والظواهر الجيولوجية؟
+      <ul><li><span class="box-sq"></span>تحضير الخرجة</li><li><span class="box-sq"></span>إنجاز الخرجة في الميدان</li><li><span class="box-sq"></span>رسم الخريطة في القسم</li></ul></div></div>
+
+    <div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span>
+      <div>اكتب «صح» أو «خطأ» :
+      <ol><li>السهم الذي ينتهي بنجمة يدل على الشمال الجغرافي. <span class="line"></span></li>
+      <li>السهم الذي ينتهي بشكل إبرة يدل على الشمال الجغرافي. <span class="line"></span></li>
+      <li>تكفي غالبا ثماني جهات لتحديد الاتجاهات. <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">3</span><span class="type">ملء الفراغات</span>
+      <div>أكمل بما يناسب :
+      <div class="bank">المغناطيسي - أعلى - الغرب - البوصلة</div>
+      لتوجيه الخريطة نضع <span class="line"></span> عليها وندير الخريطة حتى يشير السهم <span class="line"></span> نحو <span class="line"></span> الخريطة. الجهة المقابلة للشرق هي <span class="line"></span>.</div></div>
+
+    <div class="ex"><span class="num">4</span><span class="type">ربط</span>
+      <div>اربط كل اختصار بمعناه :
+      <ol><li>NG &nbsp;&nbsp; ◯ &nbsp;&nbsp;&nbsp; ◯ الجنوب الغربي</li>
+      <li>NM &nbsp;&nbsp; ◯ &nbsp;&nbsp;&nbsp; ◯ الشمال الشرقي</li>
+      <li>NE &nbsp;&nbsp; ◯ &nbsp;&nbsp;&nbsp; ◯ الشمال الجغرافي</li>
+      <li>SO &nbsp;&nbsp; ◯ &nbsp;&nbsp;&nbsp; ◯ الشمال المغناطيسي</li></ol></div></div>
+
+    <div class="ex"><span class="num">5</span><span class="type">قراءة رسم (البوصلة)</span>
+      <div>
+      <svg viewBox="0 0 200 130" width="260" height="170" role="img" aria-label="بوصلة فوق خريطة">
+        <rect x="5" y="5" width="190" height="120" fill="#f6fafb" stroke="#667788" stroke-width="2"/>
+        <circle cx="100" cy="65" r="45" fill="#fff" stroke="#2e8b57" stroke-width="3"/>
+        <polygon points="100,28 107,65 100,60 93,65" fill="#d6453d"/>
+        <polygon points="100,102 107,65 100,70 93,65" fill="#667788"/>
+        <circle cx="100" cy="65" r="4" fill="#22303c"/>
+        <text x="100" y="22" text-anchor="middle" font-size="14" font-family="Arial" font-weight="700">N</text>
+        <text x="100" y="118" text-anchor="middle" font-size="14" font-family="Arial" font-weight="700">S</text>
+        <text x="40" y="70" text-anchor="middle" font-size="14" font-family="Arial" font-weight="700">O</text>
+        <text x="160" y="70" text-anchor="middle" font-size="14" font-family="Arial" font-weight="700">E</text>
+      </svg>
+      <ol><li>إلى أي جهة يشير السهم الأحمر؟ <span class="line"></span></li>
+      <li>ما اسم الجهة المقابلة لها؟ <span class="line"></span></li>
+      <li>ما الجهة الفرعية الواقعة بين الشمال والغرب؟ <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">6</span><span class="type">تعريف وتعليل</span>
+      <div>١) عرّف المكشف الصخري (l'affleurement). <span class="line long"></span>
+      ٢) لماذا لا نرى الصخور في أغلب الأماكن؟ <span class="line long"></span></div></div>
+
+    <div class="ex"><span class="num">7</span><span class="type">ترتيب</span>
+      <div>رتب الخطوات التالية لتوجيه الخريطة (اكتب الأرقام 1 إلى 3) :
+      <ul><li><span class="line" style="min-width:30px"></span> نُدير الخريطة حتى يشير سهم البوصلة نحو أعلى الخريطة</li>
+      <li><span class="line" style="min-width:30px"></span> نضع البوصلة فوق الخريطة</li>
+      <li><span class="line" style="min-width:30px"></span> نتحقق من تطابق معالم الخريطة مع المشهد</li></ul></div></div>
+
+    <div class="ex"><span class="num">8</span><span class="type">وضعية مشكلة</span>
+      <div>ستنظم أستاذتكم خرجة جيولوجية إلى جرف صخري قرب البحر، وتطلب من مجموعتك إعداد الخرجة ثم كتابة تقرير. <br>١) كيف ستوجّه خريطتك عند وصولك؟ <span class="line long"></span>
+      ٢) ماذا ستجمع من المكشف وماذا ستقيس؟ ولماذا؟ <span class="line long"></span>
+      ٣) اذكر ثلاثة عناصر يجب أن يتضمنها التقرير. <span class="line long"></span></div></div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">1)</b> إنجاز الخرجة في الميدان : هي مرحلة الاكتشاف المباشر للبنيات والظواهر الجيولوجية.</div>
+      <div class="ans"><b class="n">2)</b> ١) صح. ٢) خطأ، فالسهم الذي ينتهي بشكل إبرة هو الشمال المغناطيسي (NM). ٣) صح.</div>
+      <div class="ans"><b class="n">3)</b> البوصلة - المغناطيسي - أعلى - الغرب.</div>
+      <div class="ans"><b class="n">4)</b> NG = الشمال الجغرافي، NM = الشمال المغناطيسي، NE = الشمال الشرقي، SO = الجنوب الغربي.</div>
+      <div class="ans"><b class="n">5)</b> ١) إلى الشمال (N). ٢) الجنوب (S). ٣) الشمال الغربي (NO).</div>
+      <div class="ans"><b class="n">6)</b> ١) المكشف الصخري منطقة تكون فيها صخرة باطن الأرض ظاهرة للعيان. ٢) لأن الصخور توجد في العمق في الغالب، مغطاة بالتربة أو النباتات أو البنايات.</div>
+      <div class="ans"><b class="n">7)</b> 1 : نضع البوصلة فوق الخريطة، 2 : ندير الخريطة حتى يشير السهم نحو أعلى الخريطة، 3 : نتحقق من تطابق المعالم مع المشهد.</div>
+      <div class="ans"><b class="n">8)</b> ١) نضع البوصلة فوق الخريطة وندير الخريطة حتى يشير سهم الشمال المغناطيسي نحو أعلى الخريطة. ٢) نجمع عينات من الصخور والأحافير ونقوم بقياسات واختبارات ميدانية، لأنها تمكّن من تحديد طبيعة الصخور وإعادة بناء تكوّن المشهد. ٣) مثلا: التموضع مع رسم الموقع، وصف الموقع مع رسم موضح بالعناوين، المحطات مع الملاحظات والأسئلة والصور.</div>
+      <div class="ans"><b class="n">النشاط)</b> عند استقرار إبرة البوصلة وإدارة الخريطة يصبح اتجاه الشمال على الورقة موافقا للشمال الحقيقي، وتوافق معالم الخريطة المعالم الواقعية. الجهات المكتوبة تختلف حسب موقع التلميذ.</div>
+    </div>
+  </details>
+
+  <div class="foot">مادة علوم الحياة والأرض · مستوى السنة الأولى إعدادي (1AC) · مصدر الدرس: AlloSchool</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>
