@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحركية الإرادية والتحركية اللاإرادية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2e8b57;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#206a41;
+    --accent-soft:#e4f4ea;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ (بدون تصحيح)</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+  <header class="head"><h1>التحركية الإرادية والتحركية اللاإرادية</h1><div class="meta"><span class="chip">النشاط العلمي</span><span class="chip">السادس ابتدائي</span><span class="chip">⏱ 45 دقيقة</span></div></header>
+  <div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+  <section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">عندما يضرب الطبيب ركبتك بمطرقة صغيرة تتحرك ساقك دون أن تقرّر ذلك، لكنك تحرّك يدك بإرادتك لتكتب. ما الفرق بين الحركتين؟<ul><li>أميّز بين الحركة الإرادية والحركة اللاإرادية (الانعكاس).</li><li>أسمّي الأعضاء المتدخلة في كل نوع وأحدّد دور كل عضو.</li><li>أستنتج دور الحركة اللاإرادية في حماية الجسم.</li></ul></div></section>
+  <section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+    <h3>1) التحركية الإرادية</h3>
+<p>هي نشاط عصبي يمكّننا من القيام بحركات <b>بإرادتنا</b>. تتدخل فيها ثلاثة عناصر : <b>مركز عصبي</b> هو الباحة الحركية في الدماغ حيث تتولد السيالة العصبية، ثم <b>النخاع الشوكي والعصب الحركي</b> اللذان ينقلان السيالة الحركية، ثم <b>المستجيب الحركي</b> (العضلة) الذي ينجز الحركة.</p>
+<div class="exemple"><b>مثال 1 :</b> تقرّر عائشة أن تكتب : الدماغ يحلّل القرار ويرسله، النخاع الشوكي والعصب الحركي ينقلانه، واليد تمسك القلم. <br><b>مثال 2 :</b> قرارك بركل الكرة حركة إرادية تمرّ بالمراحل نفسها.</div>
+<p>ملاحظة : الباحة الحركية اليمنى تتحكم في حركات النصف الأيسر من الجسم والعكس صحيح.</p>
+<h3>2) التحركية اللاإرادية (الانعكاس)</h3>
+<p>هي رد فعل <b>لاإرادي وسريع</b> ناتج عن إهاجة أحد أعضاء الحس. تتدخل فيها خمسة عناصر :</p>
+<table class="tbl"><tr><th>العنصر</th><th>دوره</th><th>مثال</th></tr><tr><td>مستقبل حسي</td><td>يستقبل الإهاجة</td><td>الجلد، العين</td></tr><tr><td>موصل حسي</td><td>ينقل السيالة الحسية</td><td>العصب الحسي</td></tr><tr><td>مركز عصبي</td><td>يحوّل السيالة الحسية إلى حركية</td><td>النخاع الشوكي</td></tr><tr><td>موصل حركي</td><td>ينقل السيالة الحركية</td><td>العصب الحركي</td></tr><tr><td>مستجيب حركي</td><td>ينجز الحركة</td><td>العضلة</td></tr></table>
+<div class="exemple"><b>مثال 1 :</b> تلمس باتول إبريقا ساخنا فتسحب يدها بسرعة. <br><b>مثال 2 :</b> سائق انشغل بهاتفه فأيقظه منبّه السيارة فابتعد بسرعة عن الطريق.</div>
+    <div class="retiens"><b class="lbl">💡 أتذكّر :</b> الحركة الإرادية مركزها الدماغ (الباحة الحركية). الحركة اللاإرادية (الانعكاس) سريعة ومركزها العصبي النخاع الشوكي، وهي تحمينا من الأخطار.</div>
+    <div class="exemple" style="border-inline-start-color:var(--warm);background:var(--warm-soft)"><b>🚀 للتوسّع (لمن يريد أن يذهب أبعد) :</b> دلّت تجربة على ضفدعة أُتلف دماغها على أن الدماغ لا يتدخل في الانعكاس، وأن النخاع الشوكي هو المسؤول عنه. فكّر : لماذا نسحب اليد قبل أن نشعر بالألم؟</div>
+  </section>
+  <section><h2 class="sec-title"><span class="ico">🧩</span>نشاط تطبيقي</h2>
+    <div class="activite"><p><b>الأدوات :</b> ورقة، قلم، رفيق للعمل، كرة صغيرة.</p><ol><li>اطلب من رفيقك أن يجلس ويعلّق ساقيه، ثم اضرب ركبته ضربة خفيفة بحافة اليد بلطف. ماذا يحدث؟</li><li>اطلب منه أن يقرّر رفع يده ثم يرفعها. ما الفرق بين الحالتين؟</li><li>ارسم خطاطتين : واحدة للحركة الإرادية وأخرى للانعكاس مع تسمية الأعضاء.</li><li>اذكر ثلاثة أمثلة أخرى من كل نوع.</li></ol></div></section>
+  <section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2><div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>المركز العصبي في الانعكاس هو : <br><span class="box-sq"></span> الباحة الحركية &nbsp; <span class="box-sq"></span> النخاع الشوكي &nbsp; <span class="box-sq"></span> العضلة</div></div><div class="ex"><span class="num">2</span><span class="type">صواب أم خطأ</span><div>أ) سحب اليد من جسم ساخن حركة إرادية. <span class="line"></span><br>ب) الانعكاس سريع. <span class="line"></span><br>ج) العضلة هي المستجيب الحركي. <span class="line"></span></div></div><div class="ex"><span class="num">3</span><span class="type">صنّف</span><div>صنّف : الكتابة، سحب اليد من النار، ركل الكرة، إغماض العين عند الضوء القوي. <span class="line long"></span></div></div><div class="ex"><span class="num">4</span><span class="type">أكمل</span><div><div class="bank">الباحة الحركية - النخاع الشوكي - العضلة</div>في الحركة الإرادية يتولد القرار في <span class="line"></span> وتنفّذه <span class="line"></span> بعد مرور السيالة عبر <span class="line"></span>.</div></div><div class="ex"><span class="num">5</span><span class="type">رتّب</span><div>رتّب عناصر الانعكاس : مستجيب حركي - مستقبل حسي - مركز عصبي - موصل حسي - موصل حركي. <span class="line long"></span></div></div><div class="ex"><span class="num">6</span><span class="type">خطاطة</span><div>ارسم خطاطة بسيطة للأعضاء المتدخلة في الحركة الإرادية وأخرى للانعكاس مع دور كل عضو. <span class="line long"></span></div></div><div class="ex"><span class="num">7</span><span class="type">علّل</span><div>لماذا يُعدّ الانعكاس مهما لحماية الجسم؟ <span class="line long"></span></div></div><div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span><div>وضع حمّادي هاتفه أمام عينيه أثناء القيادة فأطلق منبّه سيارة صوتا فابتعد بسرعة. 1) سمّ نوع الحركة. 2) حدّد المستقبل الحسي والمستجيب الحركي. 3) اشرح دورها في الوقاية. <span class="line long"></span><span class="line long"></span></div></div></section>
+  <details class="corrige"><summary>التصحيح</summary><div class="corrige-body"><div class="ans"><b class="n">1)</b> النخاع الشوكي.</div><div class="ans"><b class="n">2)</b> أ) خطأ : حركة لاإرادية (انعكاس). ب) صواب. ج) صواب.</div><div class="ans"><b class="n">3)</b> إرادية : الكتابة، ركل الكرة. لاإرادية : سحب اليد من النار، إغماض العين.</div><div class="ans"><b class="n">4)</b> الباحة الحركية - العضلة - النخاع الشوكي.</div><div class="ans"><b class="n">5)</b> مستقبل حسي ← موصل حسي ← مركز عصبي ← موصل حركي ← مستجيب حركي.</div><div class="ans"><b class="n">6)</b> الإرادية : باحة حركية ← نخاع شوكي وعصب حركي ← عضلة. الانعكاس : مستقبل حسي ← عصب حسي ← نخاع شوكي ← عصب حركي ← عضلة.</div><div class="ans"><b class="n">7)</b> لأنه سريع ويبعد الجسم تلقائيا عن الخطر قبل أن نفكر.</div><div class="ans"><b class="n">8)</b> 1) انعكاس (حركة لاإرادية). 2) المستقبل الحسي الأذن، والمستجيب الحركي عضلات الجسم. 3) يحمي من حادث لأنه سريع ولا ينتظر القرار.</div>
+    <div class="ans"><b class="n">النشاط :</b> ركبة : انعكاس سريع دون قرار. رفع اليد : حركة إرادية بقرار من الدماغ.</div></div></details>
+  <div class="foot">أُعدّت اعتمادا على درس «الحصة 2-2 : التحركية الإرادية والتحركية اللاإرادية» (AlloSchool) وفق المنهاج المغربي</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

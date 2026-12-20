@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تراجع الجهاد وبداية حرب الاسترداد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b8672a;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#8a4a1a;
+    --accent-soft:#fbeedf;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ (بدون تصحيح)</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+  <header class="head"><h1>تراجع الجهاد وبداية حرب الاسترداد</h1><div class="meta"><span class="chip">التاريخ</span><span class="chip">الثانية إعدادي</span><span class="chip">⏱ 55 دقيقة</span></div></header>
+  <div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+  <section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">في القرن 13م تغيّرت موازين القوى بين المسلمين والممالك المسيحية في الأندلس، وانعكس ذلك على المغرب. كيف تفكّكت دولة الموحدين وما موقف المرينيين؟<ul><li>أتعرّف نتائج حرب الاسترداد (La Reconquista) في الأندلس وأحدّد أهم المعارك والمدن.</li><li>أفسّر تفكّك دولة الموحدين وظهور الدول الجديدة في المغرب الإسلامي.</li><li>أبيّن مظاهر تراجع الجهاد المريني وبداية التهديد الإيبيري للسواحل المغربية.</li></ul></div></section>
+  <section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+    <h3>1) حرب الاسترداد ونتائجها</h3>
+<p>بعد 1212م عجز الغرب الإسلامي عن دعم الإسلام في الأندلس، فقويت الممالك المسيحية (قشتالة، أراغون، البرتغال) وتوسّعت جنوبا. هُزم الموحدون بقيادة محمد الناصر في <b>معركة العقاب (Las Navas de Tolosa) سنة 1212م</b> أمام قشتالة. ثم استولت قشتالة على قرطبة وإشبيلية، واستردّت أراغون بلنسية ومرسية. ولم يبق للمسلمين إلا <b>مملكة بني الأحمر (غرناطة) 1232 - 1492م</b> التي ضمّت غرناطة ومالقة والمرية والجزيرة الخضراء.</p>
+<div class="exemple"><b>مثال 1 :</b> 1212م : هزيمة الموحدين في العقاب. <br><b>مثال 2 :</b> بقاء مملكة غرناطة (بني الأحمر) وحدها إلى سنة 1492م.</div>
+<h3>2) تفكّك دولة الموحدين</h3>
+<p>بعد العقاب ضعف نفوذ الموحدين وظهرت دول مستقلة :</p>
+<table class="tbl"><tr><th>الدولة</th><th>المجال</th><th>الفترة</th></tr><tr><td>الحفصيون</td><td>إفريقية (تونس)</td><td>1228 - 1574م</td></tr><tr><td>بنو عبد الواد (الزيانيون)</td><td>المغرب الأوسط</td><td>1235 - 1550م</td></tr><tr><td>المرينيون</td><td>المغرب الأقصى</td><td>1269 - 1465م</td></tr></table>
+<p>المرينيون (بنو مرين) حركة زناتية ظهرت في شرق المغرب، وبدأت طموحاتهم السياسية مع عبد الحق بن محيو (1215م)، ودخلوا مراكش عاصمة الموحدين سنة 1269م في عهد أبي يوسف يعقوب.</p>
+<h3>3) المرينيون وتراجع الجهاد</h3>
+<p>حاول المرينيون إحياء تراث الموحدين وتوحيد الغرب الإسلامي لكنهم فشلوا بسبب قوة الممالك المسيحية واستقلال الحفصيين وبني عبد الواد. وبدأ جهادهم في الأندلس بطلب من أمراء بني الأحمر، وانتهت طموحاتهم بهزيمة أبي الحسن في <b>معركة طريف سنة 1340م</b>. وبعد وفاة أبي عنان سنة 1358م دخلت الدولة في ضعف، وحكم الوطاسيون ثم السعديون. واستغلّ الإيبيريون الضعف فاحتلّ البرتغاليون <b>سبتة سنة 1415م</b>.</p>
+<div class="exemple"><b>مثال 1 :</b> سقوط مراكش بيد المرينيين سنة 1269م. <br><b>مثال 2 :</b> احتلال سبتة سنة 1415م أول خطوة من التوسّع الإيبيري على السواحل المغربية.</div>
+    <div class="retiens"><b class="lbl">💡 أتذكّر :</b> 1212م العقاب ← ضعف الموحدين ← ظهور الحفصيين وبني عبد الواد والمرينيين ← 1340م طريف ← 1415م احتلال سبتة، وبقيت غرناطة آخر معقل للمسلمين.</div>
+    <div class="exemple" style="border-inline-start-color:var(--warm);background:var(--warm-soft)"><b>🚀 للتوسّع (لمن يريد أن يذهب أبعد) :</b> لماذا فشل المرينيون في توحيد الغرب الإسلامي؟ فكّر في العوامل الثلاثة : قوة الممالك المسيحية، استقلال الدول المجاورة، وضعف الدولة بعد أبي عنان.</div>
+  </section>
+  <section><h2 class="sec-title"><span class="ico">🧩</span>نشاط تطبيقي</h2>
+    <div class="activite"><p><b>الأدوات :</b> ورقة كبيرة، أقلام ملوّنة، مسطرة.</p><ol><li>ارسم خطا زمنيا من 1200م إلى 1500م.</li><li>ضع عليه التواريخ : 1212، 1228، 1235، 1269، 1340، 1358، 1415، 1465، 1492.</li><li>لوّن أحداث الأندلس بالأخضر وأحداث المغرب بالبرتقالي.</li><li>اكتب تحت كل تاريخ جملة قصيرة.</li></ol></div></section>
+  <section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2><div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>انهزم الموحدون بقيادة محمد الناصر سنة 1212م في معركة : <br><span class="box-sq"></span> الزلاقة &nbsp; <span class="box-sq"></span> العقاب &nbsp; <span class="box-sq"></span> طريف</div></div><div class="ex"><span class="num">2</span><span class="type">صواب أم خطأ</span><div>أ) كانت قشتالة من أبرز ممالك حرب الاسترداد. <span class="line"></span><br>ب) دخل المرينيون مراكش سنة 1269م. <span class="line"></span><br>ج) بقيت غرناطة إلى سنة 1212م فقط. <span class="line"></span><br>د) احتلّ البرتغاليون سبتة سنة 1415م. <span class="line"></span></div></div><div class="ex"><span class="num">3</span><span class="type">أكمل</span><div><div class="bank">الحفصيون - بنو عبد الواد - المرينيون</div>استقلّ <span class="line"></span> في تونس، و<span class="line"></span> في المغرب الأوسط، وحكم <span class="line"></span> المغرب الأقصى.</div></div><div class="ex"><span class="num">4</span><span class="type">ربط</span><div>اربط كل تاريخ بالحدث : 1212 • 1269 • 1340 • 1415 ⟷ دخول المرينيين مراكش • احتلال سبتة • معركة العقاب • معركة طريف.<span class="line long"></span></div></div><div class="ex"><span class="num">5</span><span class="type">رتّب زمنيا</span><div>رتّب : احتلال سبتة - معركة العقاب - معركة طريف - دخول مراكش. <span class="line long"></span></div></div><div class="ex"><span class="num">6</span><span class="type">علّل</span><div>لماذا فشل المرينيون في إحياء وحدة الغرب الإسلامي؟ اذكر سببين. <span class="line long"></span></div></div><div class="ex"><span class="num">7</span><span class="type">عرض قصير</span><div>اذكر ثلاث نتائج لحرب الاسترداد على الأندلس. <span class="line long"></span></div></div><div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span><div>تقول لك صديقتك : «انتهى الوجود الإسلامي في الأندلس سنة 1212م». هل هذا صحيح؟ اعتمد على ما درسته لتصحّح كلامها مع ذكر مملكة وتاريخ، ثم اربط ذلك بما وقع في المغرب. <span class="line long"></span><span class="line long"></span></div></div></section>
+  <details class="corrige"><summary>التصحيح</summary><div class="corrige-body"><div class="ans"><b class="n">1)</b> معركة العقاب.</div><div class="ans"><b class="n">2)</b> أ) صواب. ب) صواب. ج) خطأ : بقيت غرناطة إلى سنة 1492م. د) صواب.</div><div class="ans"><b class="n">3)</b> الحفصيون - بنو عبد الواد - المرينيون.</div><div class="ans"><b class="n">4)</b> 1212 ⟷ معركة العقاب ؛ 1269 ⟷ دخول المرينيين مراكش ؛ 1340 ⟷ معركة طريف ؛ 1415 ⟷ احتلال سبتة.</div><div class="ans"><b class="n">5)</b> معركة العقاب (1212م) ← دخول مراكش (1269م) ← معركة طريف (1340م) ← احتلال سبتة (1415م).</div><div class="ans"><b class="n">6)</b> أسباب ممكنة : قوة الممالك المسيحية في الأندلس، استقلال الحفصيين وبني عبد الواد، ضعف الدولة بعد أبي عنان (يكفي سببان).</div><div class="ans"><b class="n">7)</b> من النتائج : استرداد قرطبة وإشبيلية (قشتالة)، استرداد بلنسية ومرسية (أراغون)، انحصار المسلمين في مملكة بني الأحمر بغرناطة.</div><div class="ans"><b class="n">8)</b> هذا غير صحيح : هُزم الموحدون في العقاب سنة 1212م لكن بقيت مملكة بني الأحمر (غرناطة) إلى سنة 1492م. أما في المغرب فتفكّكت دولة الموحدين وظهر الحفصيون وبنو عبد الواد والمرينيون الذين دخلوا مراكش سنة 1269م.</div>
+    <div class="ans"><b class="n">النشاط :</b> الترتيب الصحيح : 1212 العقاب، 1228 الحفصيون، 1235 بنو عبد الواد، 1269 المرينيون في مراكش، 1340 طريف، 1358 وفاة أبي عنان، 1415 سبتة، 1465 نهاية المرينيين، 1492 سقوط غرناطة.</div></div></details>
+  <div class="foot">أُعدّت اعتمادا على درس «تراجع الجهاد وبداية حرب الاسترداد» (AlloSchool) وفق المنهاج المغربي</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

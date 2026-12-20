@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التيار الكهربائي المستمر</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2e8b57;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#206a41;
+    --accent-soft:#e4f4ea;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ (بدون تصحيح)</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+  <header class="head"><h1>التيار الكهربائي المستمر</h1><div class="meta"><span class="chip">الفيزياء والكيمياء</span><span class="chip">الأولى إعدادي</span><span class="chip">⏱ 55 دقيقة</span></div></header>
+  <div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+  <section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">عندما تضيء مصباح الغرفة يمرّ تيار كهربائي في الأسلاك. كيف نحدّد اتجاهه؟ وكيف نقيس شدّته والتوتر بين طرفي مصباح؟<ul><li>أحدّد اتجاه التيار الكهربائي وأتعرّف الصمام الثنائي (Diode) والصمام الثنائي الضوئي (DEL).</li><li>أقيس شدة التيار بالأمبيرمتر والتوتر بالفولطمتر وأحوّل وحدات الشدة.</li><li>أطبّق قانون العقد وخاصيات التوتر في التركيب على التوالي وعلى التوازي.</li></ul></div></section>
+  <section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+    <h3>1) اتجاه التيار الكهربائي</h3>
+<p>خارج المولّد، يمرّ التيار من القطب الموجب (+) نحو القطب السالب (−) : هذا هو <b>الاتجاه الاصطلاحي</b> للتيار.</p>
+<p><b>الصمام الثنائي (Diode)</b> ثنائي قطب مستقطب : يسمح بمرور التيار في اتجاه واحد فقط. والـ <b>DEL</b> صمام ثنائي يصدر الضوء أيضا عند مرور التيار. إذا كان الصمام في الاتجاه الممرِّر (passante) فهو كقاطع مغلق، وفي الاتجاه المانع (non passante) فهو كقاطع مفتوح.</p>
+<div class="exemple"><b>مثال 1 :</b> إذا وصلنا DEL بالمولّد وقطبه الموجب مرتبط بالقطب الموجب للمولّد فإنه يضيء. <br><b>مثال 2 :</b> إذا عكسنا الربط فلا يمرّ التيار ولا يضيء.</div>
+<h3>2) شدة التيار الكهربائي</h3>
+<p>رمزها <b>I</b>، وحدتها الأمبير (A)، تُقاس بـ<b>الأمبيرمتر</b> الذي يُركَّب <b>على التوالي</b>. 1 kA = 1000 A و 1 A = 1000 mA.</p>
+<p><b>على التوالي :</b> للشدة نفس القيمة في جميع نقط الدارة : I = I₁ = I₂ (مثال : 0,4 A في كل مكان).</p>
+<p><b>على التوازي :</b> <b>قانون العقد</b> : شدة التيار الخارج من المولّد تساوي مجموع شدتي التيارين في الفرعين : I = I₁ + I₂.</p>
+<div class="exemple"><b>مثال 1 :</b> 0,40 A = 0,25 A + 0,15 A. <br><b>مثال 2 :</b> إذا كانت I = 0,9 A و I₁ = 0,5 A فإن I₂ = 0,9 − 0,5 = 0,4 A.</div>
+<h3>3) التوتر الكهربائي</h3>
+<p>رمزه <b>U</b>، وحدته الفولط (V)، يُقاس بـ<b>الفولطمتر</b> الذي يُركَّب <b>على التوازي</b> مع ثنائي القطب.</p>
+<p><b>على التوالي :</b> U = U₁ + U₂ (مثال : 4,5 V = 1,5 V + 3 V). <b>على التوازي :</b> التوتر نفسه بين طرفي كل فرع (4,5 V في كل مكان).</p>
+<div class="exemple"><b>مثال 1 :</b> مولّد 6 V ومصباحان على التوالي : U₁ + U₂ = 6 V. <br><b>مثال 2 :</b> مصباحان على التوازي مع مولّد 6 V : لكل مصباح التوتر 6 V.</div>
+    <div class="retiens"><b class="lbl">💡 أتذكّر :</b> الأمبيرمتر على التوالي والفولطمتر على التوازي. على التوالي : الشدة نفسها والتوتر يُجمع. على التوازي : التوتر نفسه والشدة تُجمع (قانون العقد).</div>
+    <div class="exemple" style="border-inline-start-color:var(--warm);background:var(--warm-soft)"><b>🚀 للتوسّع (لمن يريد أن يذهب أبعد) :</b> لماذا تُركَّب مصابيح المنزل على التوازي؟ لأن لكل مصباح نفس التوتر ولأن انقطاع أحدها لا يطفئ الباقي. أما في الأضواء الزينة القديمة على التوالي، فاحتراق مصباح واحد يقطع الدارة كلها.</div>
+  </section>
+  <section><h2 class="sec-title"><span class="ico">🧩</span>نشاط تطبيقي</h2>
+    <div class="activite"><p><b>الأدوات :</b> مولّد (بطارية 4,5 V)، مصباحان، أسلاك، قاطع، أمبيرمتر، فولطمتر، DEL.</p><ol><li>أنجز دارة بسيطة : مولّد وقاطع ومصباحان على التوالي، وركّب الأمبيرمتر على التوالي. سجّل الشدة قبل المصباح الأول وبعد الثاني.</li><li>ركّب الفولطمتر على التوازي مع كل مصباح ثم مع المولّد، وسجّل U₁ وU₂ وU.</li><li>أنجز دارة بمصباحين على التوازي وقِس الشدة في الفرع الرئيسي وفي كل فرع، ثم تحقّق من I = I₁ + I₂.</li><li>استبدل أحد المصابيح بـ DEL وبدّل اتجاه ربطه. ماذا تلاحظ؟</li></ol></div></section>
+  <section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2><div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>يُقاس التوتر الكهربائي بـ : <br><span class="box-sq"></span> الأمبيرمتر على التوالي &nbsp; <span class="box-sq"></span> الفولطمتر على التوازي &nbsp; <span class="box-sq"></span> الفولطمتر على التوالي</div></div><div class="ex"><span class="num">2</span><span class="type">صواب أم خطأ</span><div>أ) خارج المولّد يمرّ التيار من القطب السالب إلى الموجب. <span class="line"></span><br>ب) الصمام الثنائي يسمح بمرور التيار في اتجاهين. <span class="line"></span><br>ج) على التوالي، للتيار نفس الشدة في كل نقطة. <span class="line"></span><br>د) على التوازي، للفرعين نفس التوتر. <span class="line"></span></div></div><div class="ex"><span class="num">3</span><span class="type">تحويل الوحدات</span><div>حوّل : 250 mA = <span class="line"></span> A &nbsp;&nbsp; 0,8 A = <span class="line"></span> mA &nbsp;&nbsp; 2 kA = <span class="line"></span> A</div></div><div class="ex"><span class="num">4</span><span class="type">أكمل</span><div><div class="bank">التوالي - التوازي - مجموع - نفس</div>قانون العقد : شدة التيار في الفرع الرئيسي هي <span class="line"></span> شدتي الفرعين، وذلك في تركيب على <span class="line"></span>. وفي هذا التركيب يكون للتوتر <span class="line"></span> القيمة في الفرعين.</div></div><div class="ex"><span class="num">5</span><span class="type">حساب : قانون العقد</span><div>في تركيب على التوازي : I = 0,60 A و I₁ = 0,35 A. أحسب I₂. <span class="line long"></span></div></div><div class="ex"><span class="num">6</span><span class="type">حساب : التوتر</span><div>مولّد توتره 6 V ومصباحان على التوالي. التوتر بين طرفي المصباح الأول U₁ = 2,5 V. أحسب U₂. <span class="line long"></span></div></div><div class="ex"><span class="num">7</span><span class="type">قراءة تجربة</span><div>قرأنا في دارة على التوالي : A = 0,4 A. ماذا يشير الأمبيرمتر A₁ الموضوع قبل المصباح والأمبيرمتر A₂ الموضوع بعده؟ علّل. <span class="line long"></span></div></div><div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span><div>في بيت سناء مصباحان مركّبان على التوازي مع مولّد توتره 4,5 V. يعبر الفرع الأول تيار شدته 0,25 A والفرع الثاني 0,15 A. 1) ما شدة التيار الخارج من المولّد؟ 2) ما التوتر بين طرفي كل مصباح؟ 3) إذا احترق المصباح الأول فماذا يحدث للثاني؟ علّل. <span class="line long"></span><span class="line long"></span></div></div></section>
+  <details class="corrige"><summary>التصحيح</summary><div class="corrige-body"><div class="ans"><b class="n">1)</b> الفولطمتر على التوازي.</div><div class="ans"><b class="n">2)</b> أ) خطأ : من الموجب إلى السالب. ب) خطأ : في اتجاه واحد. ج) صواب. د) صواب.</div><div class="ans"><b class="n">3)</b> 250 mA = 0,25 A ؛ 0,8 A = 800 mA ؛ 2 kA = 2000 A.</div><div class="ans"><b class="n">4)</b> مجموع - التوازي - نفس.</div><div class="ans"><b class="n">5)</b> I₂ = I − I₁ = 0,60 − 0,35 = 0,25 A.</div><div class="ans"><b class="n">6)</b> U₂ = U − U₁ = 6 − 2,5 = 3,5 V.</div><div class="ans"><b class="n">7)</b> A₁ و A₂ يشيران إلى 0,4 A أيضا، لأن الشدة في دارة على التوالي هي نفسها في جميع النقط.</div><div class="ans"><b class="n">8)</b> 1) I = 0,25 + 0,15 = 0,40 A. 2) على التوازي، التوتر نفسه لكل مصباح : 4,5 V. 3) يبقى المصباح الثاني مضيئا بنفس التوتر 4,5 V، لأن الفرعين مستقلان.</div>
+    <div class="ans"><b class="n">النشاط :</b> 1) الشدة متساوية في كل نقط الدارة على التوالي. 2) U = U₁ + U₂. 3) I = I₁ + I₂ (في حدود دقة القياس). 4) يضيء الـ DEL في اتجاه واحد فقط.</div></div></details>
+  <div class="foot">أُعدّت اعتمادا على درس «Le courant électrique continu» (AlloSchool) وفق المنهاج المغربي</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>
