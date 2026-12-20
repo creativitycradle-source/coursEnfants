@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التناسبية – فيشة تعلّم</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2563a8;        
+    --accent-dark:#1a4a82;
+    --accent-soft:#e6effa;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+  <header class="head">
+    <h1>التناسبية (La proportionnalité)</h1>
+    <div class="meta">
+      <span class="chip">الرياضيات</span>
+      <span class="chip">الأولى إعدادي</span>
+      <span class="chip">⏱ 90 دقيقة</span>
+    </div>
+  </header>
+
+  <div class="student">
+    <span>الاسم :</span><span>القسم :</span><span>التاريخ :</span>
+  </div>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">
+      في السوق وعند الطبخ وفي الطريق وعلى الخرائط، نستعمل التناسبية باستمرار: كلما زادت الكمية زاد الثمن بنفس النسبة. في هذه الحصة نتعلّم كيف نتعرّف عليها ونستعملها في الحساب.
+      <ul>
+        <li>في نهاية الحصة، أتعرّف على جدول التناسبية وأحدّد معامل التناسب (coefficient de proportionnalité).</li>
+        <li>في نهاية الحصة، أحسب الرابع المتناسب (quatrième proportionnelle) بعدّة طرق.</li>
+        <li>في نهاية الحصة، أحسب نسبة مئوية وأستعمل السرعة والسلّم (échelle) والمدّة الزمنية في مسائل.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+    <h3>I. المقادير المتناسبة (Grandeurs proportionnelles)</h3>
+    <p>يكون مقداران متناسبين إذا حصلنا على قيم أحدهما بضرب قيم الآخر في نفس العدد، ويسمّى هذا العدد <b>معامل التناسب</b> (coefficient de proportionnalité).</p>
+    <div class="exemple"><b>مثال 1 :</b> ثمن الإجاص <bdi dir="ltr">3 DH</bdi> للكيلوغرام. الكتل <bdi dir="ltr">0,5 ; 1 ; 1,5 ; 2,5 kg</bdi> تقابلها الأثمنة <bdi dir="ltr">1,5 ; 3 ; 4,5 ; 7,5 DH</bdi>. معامل التناسب هو <bdi dir="ltr">3</bdi>.</div>
+    <div class="exemple"><b>مثال 2 :</b> جدول <bdi dir="ltr">(2 ، 6) ; (4 ، 12) ; (5 ، 15)</bdi> جدول تناسبية معامله <bdi dir="ltr">3</bdi>، أما <bdi dir="ltr">(2 ، 5) ; (4 ، 9)</bdi> فليس جدول تناسبية لأن <bdi dir="ltr">5 ÷ 2 ≠ 9 ÷ 4</bdi>.</div>
+
+    <h3>II. حساب الرابع المتناسب (Quatrième proportionnelle)</h3>
+    <table class="tbl">
+      <tr><th>الطريقة</th><th>الفكرة</th><th>مثال: <bdi dir="ltr">2 kg ← 5 DH</bdi></th></tr>
+      <tr><td>ضرب عمود</td><td>نضرب عمودًا في عدد فنحصل على عمود جديد</td><td><bdi dir="ltr">8 kg = 4 × 2 kg ← 4 × 5 = 20 DH</bdi></td></tr>
+      <tr><td>المرور بالوحدة</td><td>نحسب القيمة المقابلة لـ 1 ثم نضرب</td><td><bdi dir="ltr">1 kg ← 2,5 DH</bdi> ثم <bdi dir="ltr">8 kg ← 20 DH</bdi></td></tr>
+      <tr><td>جمع عمودين</td><td>نجمع عمودين فنحصل على عمود</td><td><bdi dir="ltr">(2 ، 5) + (8 ، 20) = (10 ، 25)</bdi></td></tr>
+      <tr><td>الجداء المتقاطع</td><td>جداءا القطرين متساويان</td><td><bdi dir="ltr">x = 8 × 5 ÷ 2 = 20</bdi></td></tr>
+    </table>
+
+    <h3>III. النسبة المئوية (Pourcentage)</h3>
+    <p>النسبة المئوية تعبّر عن تناسبية: <bdi dir="ltr">72 %</bdi> من الكاكاو تعني <bdi dir="ltr">72 g</bdi> من الكاكاو في كل <bdi dir="ltr">100 g</bdi> من الشوكولاطة. لحساب <bdi dir="ltr">t %</bdi> من عدد نضرب هذا العدد في <bdi dir="ltr">t ÷ 100</bdi>.</p>
+    <div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">72 %</bdi> من <bdi dir="ltr">250 g</bdi> هي <bdi dir="ltr">250 × 72 ÷ 100 = 180 g</bdi>.</div>
+    <div class="exemple"><b>مثال 2 :</b> نجح <bdi dir="ltr">9</bdi> تلاميذ من أصل <bdi dir="ltr">25</bdi>: النسبة المئوية هي الرابع المتناسب مع <bdi dir="ltr">100</bdi>: <bdi dir="ltr">9 × 100 ÷ 25 = 36 %</bdi>.</div>
+
+    <h3>IV. قياس الزمن (Mesure du temps)</h3>
+    <p>المدّة بالساعات والمدّة بالدقائق متناسبتان (<bdi dir="ltr">1 h = 60 min</bdi>).</p>
+    <div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">87 min = 87 ÷ 60 = 1,45 h</bdi>. انتبه: <bdi dir="ltr">1,45 h</bdi> ليست <bdi dir="ltr">1 h 45 min</bdi>، بل <bdi dir="ltr">1 h 27 min</bdi> لأن <bdi dir="ltr">0,45 × 60 = 27</bdi>.</div>
+    <div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">1,5 h = 1,5 × 60 = 90 min</bdi>.</div>
+
+    <h3>V. الحركة المنتظمة والسرعة (Mouvement uniforme)</h3>
+    <p>تكون الحركة منتظمة إذا كانت المسافات متناسبة مع المدد، أي إذا كانت السرعة ثابتة. السرعة (بـ <bdi dir="ltr">km/h</bdi>) هي معامل التناسب في جدول المسافة/المدة.</p>
+    <div class="exemple"><b>مثال 1 :</b> سيارة تقطع <bdi dir="ltr">120 km</bdi> في <bdi dir="ltr">2 h</bdi>: سرعتها <bdi dir="ltr">120 ÷ 2 = 60 km/h</bdi>.</div>
+    <div class="exemple"><b>مثال 2 :</b> بنفس السرعة، في <bdi dir="ltr">3 h</bdi> تقطع <bdi dir="ltr">60 × 3 = 180 km</bdi>.</div>
+
+    <h3>VI. السلّم (Échelle)</h3>
+    <p>في تصميم سلّمه <bdi dir="ltr">1/1000</bdi>، الأطوال الحقيقية والأطوال على التصميم متناسبة ومعامل التناسب <bdi dir="ltr">1000</bdi>.</p>
+    <div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">5 cm</bdi> على التصميم تقابل <bdi dir="ltr">5 × 1000 = 5000 cm = 50 m</bdi> في الواقع.</div>
+    <div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">3 km</bdi> في الواقع تقابل <bdi dir="ltr">3 km ÷ 1000 = 0,003 km = 300 cm</bdi> على التصميم.</div>
+
+    <div class="retiens"><b class="lbl">💡 أتذكّر :</b> مقداران متناسبان إذا ضربنا قيم أحدهما في نفس العدد (معامل التناسب) للحصول على قيم الآخر. الرابع المتناسب يُحسب بضرب عمود أو بالمرور بالوحدة أو بالجداء المتقاطع. <bdi dir="ltr">t %</bdi> من عدد = العدد × <bdi dir="ltr">t/100</bdi>. السرعة = المسافة ÷ المدة. المسافة الحقيقية = المسافة على التصميم × مقلوب السلّم (مثلاً × 1000).</div>
+
+    <div class="box" style="background:var(--green-soft);border-inline-start:6px solid var(--green);margin:10px 0">
+      <b>🚀 للتوسّع :</b> تخفيض بنسبة <bdi dir="ltr">20 %</bdi> يعني أن الثمن الجديد هو <bdi dir="ltr">80 %</bdi> من الثمن الأصلي (<bdi dir="ltr">100 − 20 = 80</bdi>). مثلاً سلعة ثمنها <bdi dir="ltr">150 DH</bdi> تصبح <bdi dir="ltr">150 × 80 ÷ 100 = 120 DH</bdi>. وفي مسألة السرعة، لا تنسَ توحيد الوحدات (ساعات مع <bdi dir="ltr">km/h</bdi>، ودقائق مع <bdi dir="ltr">km/min</bdi>).
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+    <div class="activite">
+      <p><b>العتاد :</b> وصفة طبخ مكتوبة على ورقة، قلم، مسطرة، آلة حاسبة (اختيارية). <b>وصفة لـ 4 أشخاص :</b> <bdi dir="ltr">200 g</bdi> من الدقيق، <bdi dir="ltr">2</bdi> بيضتان، <bdi dir="ltr">400 mL</bdi> من الحليب.</p>
+      <ol>
+        <li>أنجز جدولاً بثلاثة أسطر (الدقيق، البيض، الحليب) وأعمدة: 4 أشخاص، 2 شخصان، 6 أشخاص، 10 أشخاص.</li>
+        <li>املأ عمود «شخصان» ثم عمود «6 أشخاص» (بجمع عمودين) ثم عمود «10 أشخاص». <span class="line long"></span></li>
+        <li>ما معامل التناسب بين عدد الأشخاص وكمية الدقيق؟ <span class="line long"></span></li>
+        <li>أتحقق: هل الكميات الثلاث ما تزال متناسبة مع عدد الأشخاص؟ فسّر. <span class="line long"></span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+    <div class="ex"><span class="num">1</span><span class="type">إتمام جدول</span>
+      <div>ثمن البرتقال <bdi dir="ltr">4 DH</bdi> للكيلوغرام. أتمّ الجدول:
+      <table class="tbl">
+        <tr><th>الكتلة (kg)</th><td><bdi dir="ltr">1</bdi></td><td><bdi dir="ltr">2</bdi></td><td><bdi dir="ltr">3,5</bdi></td><td><span class="line"></span></td></tr>
+        <tr><th>الثمن (DH)</th><td><span class="line"></span></td><td><span class="line"></span></td><td><span class="line"></span></td><td><bdi dir="ltr">20</bdi></td></tr>
+      </table></div></div>
+
+    <div class="ex"><span class="num">2</span><span class="type">صحيح أم خطأ مع التعليل</span>
+      <div>هل كل جدول من الجداول التالية جدول تناسبية؟ ضع ✔ أو ✘ وعلّل:
+      <ol><li>A: <bdi dir="ltr">(1 ، 3) ; (2 ، 6) ; (5 ، 15)</bdi> <span class="line"></span></li>
+      <li>B: <bdi dir="ltr">(2 ، 5) ; (4 ، 9) ; (6 ، 13)</bdi> <span class="line"></span></li>
+      <li>C: <bdi dir="ltr">(3 ، 12) ; (5 ، 20) ; (10 ، 40)</bdi> <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">3</span><span class="type">الرابع المتناسب</span>
+      <div>ثمن <bdi dir="ltr">5 kg</bdi> من الطماطم هو <bdi dir="ltr">35 DH</bdi>.
+      <ol><li>أحسب ثمن الكيلوغرام الواحد ثم ثمن <bdi dir="ltr">8 kg</bdi>: <span class="line"></span></li>
+      <li>أحسب بالجداء المتقاطع الكتلة التي ثمنها <bdi dir="ltr">98 DH</bdi>: <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">4</span><span class="type">النسب المئوية</span>
+      <div><ol><li>أحسب <bdi dir="ltr">35 %</bdi> من <bdi dir="ltr">240</bdi>: <span class="line"></span></li>
+      <li>في قسم <bdi dir="ltr">40</bdi> تلميذًا، <bdi dir="ltr">18</bdi> تلميذًا يستعملون الدراجة. ما النسبة المئوية لهؤلاء؟ <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">5</span><span class="type">تحويل المدد الزمنية</span>
+      <div>أتمّ (حوّل إلى الوحدة المطلوبة):
+      <ol><li><bdi dir="ltr">2,5 h = … min</bdi> <span class="line"></span></li>
+      <li><bdi dir="ltr">135 min = … h</bdi> (عدد عشري) <span class="line"></span></li>
+      <li><bdi dir="ltr">1,3 h = … h … min</bdi> <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">6</span><span class="type">السرعة والحركة المنتظمة</span>
+      <div>تقطع حافلة <bdi dir="ltr">150 km</bdi> في <bdi dir="ltr">2 h</bdi> بسرعة ثابتة.
+      <ol><li>أحسب سرعتها: <span class="line"></span></li>
+      <li>ما المسافة التي تقطعها في <bdi dir="ltr">3,5 h</bdi>؟ <span class="line"></span></li>
+      <li>ما المدة اللازمة لقطع <bdi dir="ltr">300 km</bdi>؟ <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">7</span><span class="type">السلّم</span>
+      <div>تصميم ملعب سلّمه <bdi dir="ltr">1/2000</bdi>.
+      <ol><li>طول ملعب على التصميم <bdi dir="ltr">6 cm</bdi>. أحسب طوله الحقيقي بالمتر: <span class="line"></span></li>
+      <li>الطول الحقيقي لشارع <bdi dir="ltr">450 m</bdi>. أحسب طوله على التصميم بالسنتيمتر: <span class="line"></span></li></ol></div></div>
+
+    <div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span>
+      <div>ينطلق ياسين بسيارة العائلة في رحلة طولها <bdi dir="ltr">240 km</bdi> بسرعة ثابتة قدرها <bdi dir="ltr">80 km/h</bdi>. تستهلك السيارة <bdi dir="ltr">7 L</bdi> من الوقود لكل <bdi dir="ltr">100 km</bdi>، وثمن اللتر الواحد <bdi dir="ltr">10 DH</bdi>.
+      <ol><li>ما مدة الرحلة؟ <span class="line"></span></li>
+      <li>ما كمية الوقود المستهلكة وما ثمنها؟ <span class="line long"></span></li>
+      <li>على خريطة سلّمها <bdi dir="ltr">1/4 000 000</bdi>، ما المسافة التي تمثّل الرحلة بالسنتيمتر؟ <span class="line long"></span></li></ol></div></div>
+  </section>
+
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+      <div class="ans"><b class="n">نشاط)</b> شخصان: <bdi dir="ltr">100 g</bdi> دقيق، بيضة واحدة، <bdi dir="ltr">200 mL</bdi> حليب. 6 أشخاص (4 + 2): <bdi dir="ltr">300 g</bdi> و3 بيضات و<bdi dir="ltr">600 mL</bdi>. 10 أشخاص (6 + 4): <bdi dir="ltr">500 g</bdi> و5 بيضات و<bdi dir="ltr">1000 mL</bdi>. معامل التناسب مع الدقيق <bdi dir="ltr">200 ÷ 4 = 50</bdi> غرامًا للشخص. نعم، الكميات الثلاث متناسبة مع عدد الأشخاص لأننا ضربنا الأعمدة أو جمعناها.</div>
+      <div class="ans"><b class="n">1)</b> معامل التناسب <bdi dir="ltr">4</bdi>: <bdi dir="ltr">1 kg ← 4 DH</bdi> ، <bdi dir="ltr">2 kg ← 8 DH</bdi> ، <bdi dir="ltr">3,5 kg ← 14 DH</bdi> ، والكتلة المقابلة لـ <bdi dir="ltr">20 DH</bdi> هي <bdi dir="ltr">20 ÷ 4 = 5 kg</bdi>.</div>
+      <div class="ans"><b class="n">2)</b> A ✔ : <bdi dir="ltr">3 = 6 ÷ 2 = 15 ÷ 5</bdi> أي المعامل <bdi dir="ltr">3</bdi>. B ✘ : <bdi dir="ltr">5 ÷ 2 = 2,5</bdi> بينما <bdi dir="ltr">9 ÷ 4 = 2,25</bdi>. C ✔ : المعامل <bdi dir="ltr">4</bdi> (<bdi dir="ltr">12 ÷ 3 = 20 ÷ 5 = 40 ÷ 10 = 4</bdi>).</div>
+      <div class="ans"><b class="n">3)</b> (1) <bdi dir="ltr">35 ÷ 5 = 7 DH</bdi> للكيلوغرام، و<bdi dir="ltr">8 × 7 = 56 DH</bdi>. (2) <bdi dir="ltr">x = 98 × 5 ÷ 35 = 14 kg</bdi> (تحقق: <bdi dir="ltr">14 × 7 = 98</bdi>).</div>
+      <div class="ans"><b class="n">4)</b> (1) <bdi dir="ltr">240 × 35 ÷ 100 = 84</bdi>. (2) <bdi dir="ltr">18 × 100 ÷ 40 = 45 %</bdi>.</div>
+      <div class="ans"><b class="n">5)</b> (1) <bdi dir="ltr">2,5 × 60 = 150 min</bdi>. (2) <bdi dir="ltr">135 ÷ 60 = 2,25 h</bdi>. (3) <bdi dir="ltr">1,3 h = 1 h + 0,3 × 60 min = 1 h 18 min</bdi>.</div>
+      <div class="ans"><b class="n">6)</b> (1) <bdi dir="ltr">150 ÷ 2 = 75 km/h</bdi>. (2) <bdi dir="ltr">75 × 3,5 = 262,5 km</bdi>. (3) <bdi dir="ltr">300 ÷ 75 = 4 h</bdi>.</div>
+      <div class="ans"><b class="n">7)</b> (1) <bdi dir="ltr">6 × 2000 = 12000 cm = 120 m</bdi>. (2) <bdi dir="ltr">450 m = 45000 cm</bdi> و<bdi dir="ltr">45000 ÷ 2000 = 22,5 cm</bdi>.</div>
+      <div class="ans"><b class="n">8)</b> (1) المدة <bdi dir="ltr">240 ÷ 80 = 3 h</bdi>. (2) الوقود: <bdi dir="ltr">240 × 7 ÷ 100 = 16,8 L</bdi> (أو <bdi dir="ltr">2,4 × 7</bdi>)، والثمن <bdi dir="ltr">16,8 × 10 = 168 DH</bdi>. (3) <bdi dir="ltr">240 km = 24 000 000 cm</bdi> و<bdi dir="ltr">24 000 000 ÷ 4 000 000 = 6 cm</bdi>.</div>
+    </div>
+  </details>
+
+  <div class="foot">الأولى إعدادي – الرياضيات – التناسبية</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الغزو الإيبيري ورد فعل المغاربة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#b8672a;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#8a4a1a;
+    --accent-soft:#fbeedf;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+<header class="head"><h1>الغزو الإيبيري ورد فعل المغاربة</h1><div class="meta"><span class="chip">الاجتماعيات - التاريخ</span><span class="chip">الثانية إعدادي</span><span class="chip">⏱ 55 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+<section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2><div class="box objectif">كيف واجه المغرب خطر الغزو الإيبيري في وقتٍ كانت فيه الدولة ضعيفة؟ سنتعرف على أسباب هذا الخطر ومظاهره ونتائجه، ثم على ردّ فعل المغاربة الذي توّجته معركة وادي المخازن.<ul><li>في نهاية الحصة أُبيّن أسباب ضعف المغرب في أواخر العهد المريني وعهد الوطاسيين.</li><li>أحدد مظاهر التوسع الإيبيري (البرتغالي والإسباني) على السواحل المغربية وأهدافه.</li><li>أشرح كيف واجه المغاربة هذا الخطر (الزوايا، السعديون) وأذكر نتائج معركة وادي المخازن (4 غشت 1578).</li></ul></div></section>
+<section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+<h3>1) الإشكال</h3>
+<p>تعرّض المغرب منذ نهاية العصر الوسيط لتهديد خارجي قادم من شبه الجزيرة الإيبيرية. فما أسباب هذا التهديد ومظاهره؟ وما نتائجه؟ وكيف واجهه المغاربة؟</p>
+<h3>2) أسباب الخطر : ضعف الداخل</h3>
+<p>بعد وفاة السلطان المريني <b>أبي عنان</b> أخذت الدولة المرينية تضعف، ثم خلفها <b>الوطاسيون</b> الذين لم يسيطروا إلا على جزء من شمال المغرب، وأثقلوا السكان بالضرائب، وعجزوا عن صدّ الأخطار الخارجية. وظهرت في المقابل إمارات محلية، وتزعّم شيوخ <b>الزوايا</b> المقاومة في عدة جهات.</p>
+<div class="exemple"><b>مثال 1 :</b> ضعف السلطة المركزية: لم تعد للدولة قوة كافية لحماية السواحل، فسهل على الإيبيريين الاستيلاء على المراكز الساحلية.</div>
+<div class="exemple"><b>مثال 2 :</b> التفكك السياسي: انتشار الإمارات المحلية جعل المغرب غير موحد في مواجهة العدو.</div>
+<h3>3) مظاهر التوسع الإيبيري وأهدافه</h3>
+<p>ركّز <b>البرتغاليون</b> على السواحل الأطلسية، وركّز <b>الإسبان</b> على السواحل المتوسطية، واحتلوا عددًا من الثغور المغربية (من أشهرها سبتة التي احتلها البرتغاليون سنة 1415م). وكانت أهدافهم اقتصادية، منها التحكم في التجارة القوافلية والوصول إلى بلاد السودان عبر البحر، وأخذت الحملة طابعًا دينيًا على شكل حرب صليبية.</p>
+<div class="exemple"><b>مثال 1 :</b> هدف اقتصادي: السيطرة على الموانئ يتيح لهم تحويل تجارة الذهب والقوافل نحو البحر.</div>
+<div class="exemple"><b>مثال 2 :</b> هدف ديني: قُدّم الغزو بوصفه استمرارًا لحروب الاسترداد والحروب الصليبية.</div>
+<h3>4) ردّ فعل المغاربة</h3>
+<p>قاد شيوخ الزوايا المقاومة المحلية، ثم برز <b>السعديون</b> بقيادة الشريف <b>محمد القائم بأمر الله</b> (في مطلع القرن 16م)، فجمعوا المغاربة حول الجهاد وحرروا معظم الثغور من الاحتلال. وبلغ هذا المسار ذروته في <b>معركة وادي المخازن</b> (4 غشت 1578م) حيث هُزم الملك البرتغالي <b>دون سبستيان</b> هزيمة ساحقة؛ وكان قد استنجد به <b>محمد المتوكل</b> المنافس السعدي على الحكم، بينما قاد المغاربة السلطان <b>عبد الملك السعدي</b>.</p>
+<div class="exemple"><b>مثال 1 :</b> دور الزوايا: جمعت المتطوعين وأعطت المقاومة بعدًا دينيًا وشعبيًا.</div>
+<div class="exemple"><b>مثال 2 :</b> دور الدولة السعدية: وحّدت القوى وأعدّت جيشًا نظاميًا لتحرير الثغور.</div>
+<h3>5) نتائج معركة وادي المخازن ودلالاتها</h3>
+<table class="tbl"><tr><th>المجال</th><th>النتيجة</th></tr>
+<tr><td>عسكري</td><td>هزيمة جيش دون سبستيان ومقتله</td></tr>
+<tr><td>مالي</td><td>غنائم كثيرة وفدية الأسرى</td></tr>
+<tr><td>سياسي</td><td>تعزّز هيبة المغرب خارجيًا وانتهاء الأطماع الإيبيرية الكبرى</td></tr>
+<tr><td>داخلي</td><td>قيام دولة سعدية قوية حافظت على استقلال المغرب ووحدته</td></tr></table>
+<div class="retiens"><b class="lbl">💡 أتذكر :</b> أدى ضعف المرينيين والوطاسيين إلى احتلال الإيبيريين لثغور مغربية لأسباب اقتصادية ودينية. وقاوم المغاربة بقيادة الزوايا ثم السعديين، وانتصروا في وادي المخازن (4 غشت 1578م) فحافظوا على استقلال بلادهم.</div>
+<div class="exemple"><b>🚀 لنذهب أبعد :</b> لماذا عُرفت معركة وادي المخازن أيضًا بمعركة «الملوك الثلاثة»؟ لأن ثلاثة ملوك ماتوا فيها: دون سبستيان ومحمد المتوكل والسلطان عبد الملك السعدي. فكّر: ما أثر وفاة السلطان في ساحة المعركة على قيادة الجيش، وكيف تابع المغاربة القتال إلى النصر؟</div></section>
+<section><h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2><div class="activite"><p><b>الأدوات :</b> ورقة كبيرة، أقلام ملوّنة، مسطرة.</p><ol><li>ارسم خريطة مبسطة للمغرب وحدّد عليها الساحل الأطلسي والساحل المتوسطي.</li><li>ضع عند الأطلسي علمًا أزرق للبرتغاليين وعند المتوسط علمًا أحمر للإسبان.</li><li>اكتب على الخريطة «سبتة 1415م» وعلامة لوادي المخازن (1578م) بلون أخضر.</li><li>اكتب جملتين تبيّنان أسباب الخطر وكيف ردّ المغاربة عليه.</li></ol></div></section>
+<section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>أي دولة خلفت المرينيين في الحكم قبل السعديين؟ <span class="box-sq"></span> الوطاسيون &nbsp; <span class="box-sq"></span> المرابطون &nbsp; <span class="box-sq"></span> الموحدون &nbsp; <span class="box-sq"></span> العلويون</div></div>
+<div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span><div>أ) ركّز البرتغاليون على السواحل الأطلسية. <span class="line"></span><br>ب) كانت أهداف الغزو الإيبيري دينية فقط. <span class="line"></span><br>ج) جرت معركة وادي المخازن سنة 1578م. <span class="line"></span><br>د) قاد الزوايا الجيش البرتغالي. <span class="line"></span></div></div>
+<div class="ex"><span class="num">3</span><span class="type">أكمل بكلمات من الإطار</span><div><div class="bank">الزوايا - الوطاسيون - سبتة - السعديون</div>ضعفت الدولة المرينية وخلفها ... ، واحتل البرتغاليون ... سنة 1415م، وقاد المقاومة شيوخ ... ثم ... .<span class="line long"></span></div></div>
+<div class="ex"><span class="num">4</span><span class="type">وصل</span><div>صِل: البرتغاليون • الإسبان • محمد القائم بأمر الله • دون سبستيان ⟷ ملك قُتل في وادي المخازن ، مؤسس الحركة السعدية ، السواحل الأطلسية ، السواحل المتوسطية<span class="line long"></span></div></div>
+<div class="ex"><span class="num">5</span><span class="type">رتّب زمنيًا</span><div>رتّب من الأقدم إلى الأحدث: معركة وادي المخازن ، احتلال سبتة ، وفاة أبي عنان وضعف الدولة المرينية ، ظهور السعديين.<span class="line long"></span></div></div>
+<div class="ex"><span class="num">6</span><span class="type">تعليل</span><div>علّل: لماذا سهُل على الإيبيريين احتلال الثغور المغربية؟ واذكر هدفين من أهداف غزوهم.<span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">وضعية مسألة : دراسة وثيقة</span><div><b>وثيقة :</b> «في 4 غشت 1578م التقى جيش الملك البرتغالي دون سبستيان بالجيش المغربي قرب وادي المخازن، فانتهت المعركة بهزيمة البرتغاليين، وبمقتل ثلاثة ملوك، وبغنائم وفدية للأسرى، وازدادت هيبة المغرب لدى الدول الأوربية.»<br>أ) ما الحدث الذي تتحدث عنه الوثيقة؟ ب) استخرج نتيجتين من نتائجه. ج) ما دلالة هذا النصر بالنسبة لاستقلال المغرب؟<span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية مسألة : إنتاج كتابي</span><div>اكتب فقرة من 5 أسطر تجيب فيها عن الإشكال: ما أسباب الخطر الإيبيري ومظاهره؟ وكيف واجهه المغاربة؟ استعمل مفاهيم: الوطاسيون، الزوايا، السعديون، وادي المخازن.<span class="line long"></span><span class="line long"></span><span class="line long"></span></div></div>
+</section>
+<details class="corrige"><summary>التصحيح</summary><div class="corrige-body">
+<div class="ans"><b class="n">1)</b> الوطاسيون: خلفوا المرينيين قبل ظهور السعديين.</div>
+<div class="ans"><b class="n">2)</b> أ) صحيح. ب) خطأ: كانت الأهداف اقتصادية ودينية معًا. ج) صحيح. د) خطأ: قاد الزوايا المقاومة المغربية لا الجيش البرتغالي.</div>
+<div class="ans"><b class="n">3)</b> الوطاسيون ؛ سبتة ؛ الزوايا ؛ السعديون.</div>
+<div class="ans"><b class="n">4)</b> البرتغاليون ← السواحل الأطلسية ؛ الإسبان ← السواحل المتوسطية ؛ محمد القائم بأمر الله ← مؤسس الحركة السعدية ؛ دون سبستيان ← ملك قُتل في وادي المخازن.</div>
+<div class="ans"><b class="n">5)</b> وفاة أبي عنان وضعف المرينيين ← احتلال سبتة (1415م) ← ظهور السعديين (مطلع القرن 16م) ← معركة وادي المخازن (1578م).</div>
+<div class="ans"><b class="n">6)</b> لأن الدولة كانت ضعيفة ومفككة (الوطاسيون يسيطرون على جزء من الشمال، وإمارات محلية متفرقة، وضرائب مرهقة). أهداف الغزو: اقتصادية (التحكم في التجارة القوافلية والوصول إلى بلاد السودان) ودينية (حرب صليبية).</div>
+<div class="ans"><b class="n">7)</b> أ) معركة وادي المخازن. ب) هزيمة البرتغاليين ومقتل الملوك الثلاثة، الغنائم والفدية، ارتفاع هيبة المغرب (نتيجتان تكفيان). ج) أوقف النصر الأطماع الإيبيرية الكبرى وحافظ على استقلال المغرب ووحدته، وعزّز مكانة الدولة السعدية.</div>
+<div class="ans"><b class="n">8)</b> الإجابة حرّة؛ المعيار: ذكر ضعف الوطاسيين والإمارات المحلية، واحتلال الثغور بأهداف اقتصادية ودينية، ودور الزوايا ثم السعديين، ومعركة وادي المخازن (4 غشت 1578م) ونتائجها.</div>
+<div class="ans"><b class="n">النشاط)</b> الخريطة: البرتغاليون على الأطلسي، الإسبان على المتوسط، سبتة 1415م، وادي المخازن 1578م.</div>
+</div></details>
+<div class="foot">الغزو الإيبيري ورد فعل المغاربة</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

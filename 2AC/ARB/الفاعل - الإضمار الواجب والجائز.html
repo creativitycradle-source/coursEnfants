@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الفاعل - الإضمار الواجب والجائز</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#6b4aa8;
+    --accent-dark:#4d3380;
+    --accent-soft:#eee8f8;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+<header class="head"><h1>الفاعل - الإضمار الواجب والجائز</h1><div class="meta"><span class="chip">اللغة العربية</span><span class="chip">الثانية إعدادي</span><span class="chip">⏱ 55 دقيقة</span></div></header>
+
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+
+<section><h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2><div class="box objectif">فِي جُمْلَةِ «نَجَحَ التِّلْمِيذُ» الْفَاعِلُ ظَاهِرٌ، وَفِي «أَكْتُبُ الدَّرْسَ» لَا نَرَى الْفَاعِلَ وَمَعَ ذَلِكَ هُوَ مَوْجُودٌ! فَمَا هُوَ الْفَاعِلُ، وَأَيْنَ يَخْتَفِي؟
+<ul><li>فِي نِهَايَةِ الْحِصَّةِ، أُعَرِّفُ الْفَاعِلَ وَأُمَيِّزُ أَنْوَاعَهُ: اسْمٌ ظَاهِرٌ، ضَمِيرٌ مُتَّصِلٌ، ضَمِيرٌ مُسْتَتِرٌ.</li><li>أُمَيِّزُ الْإِضْمَارَ الْوَاجِبَ مِنَ الْإِضْمَارِ الْجَائِزِ وَأُقَدِّرُ الضَّمِيرَ الْمُسْتَتِرَ.</li><li>أُعْرِبُ الْفَاعِلَ بِأَنْوَاعِهِ إِعْرَابًا صَحِيحًا.</li></ul></div></section>
+
+<section class="cours"><h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+<h3>1) تعريف الفاعل</h3>
+<p>الْفَاعِلُ <b>اسْمٌ مَرْفُوعٌ</b> يَأْتِي بَعْدَ فِعْلٍ مَبْنِيٍّ لِلْمَعْلُومِ، وَيَدُلُّ عَلَى مَنْ قَامَ بِالْفِعْلِ أَوِ اتَّصَفَ بِهِ.</p>
+<div class="exemple"><b>مثال 1 :</b> نَجَحَ <u>التِّلْمِيذُ</u> فِي الِامْتِحَانِ. (مَنْ نَجَحَ؟ التِّلْمِيذُ).</div>
+<div class="exemple"><b>مثال 2 :</b> فَتَحَتْ <u>الْمُعَلِّمَةُ</u> النَّافِذَةَ. (تَاءُ التَّأْنِيثِ السَّاكِنَةُ تَدُلُّ عَلَى أَنَّ الْفَاعِلَ مُؤَنَّثٌ).</div>
+<h3>2) أنواع الفاعل</h3>
+<table class="tbl"><tr><th>النَّوْعُ</th><th>الْمِثَالُ</th><th>الْفَاعِلُ</th></tr>
+<tr><td>اسْمٌ ظَاهِرٌ</td><td>حَضَرَ الْمُدِيرُ</td><td>الْمُدِيرُ</td></tr>
+<tr><td>ضَمِيرٌ مُتَّصِلٌ</td><td>رَاجَعْتُ دُرُوسِي ؛ كَتَبُوا الْوَاجِبَ</td><td>التَّاءُ ؛ وَاوُ الْجَمَاعَةِ</td></tr>
+<tr><td>ضَمِيرٌ مُسْتَتِرٌ</td><td>أَكْتُبُ ؛ يَكْتُبُ</td><td>أَنَا ؛ هُوَ</td></tr></table>
+<h3>3) الضمير المستتر: الإضمار الواجب والإضمار الجائز</h3>
+<p><b>الْإِضْمَارُ الْوَاجِبُ :</b> يَجِبُ اسْتِتَارُ الضَّمِيرِ وَلَا يَصِحُّ أَنْ يَحِلَّ مَحَلَّهُ اسْمٌ ظَاهِرٌ. <b>الْإِضْمَارُ الْجَائِزُ :</b> يَجُوزُ اسْتِتَارُ الضَّمِيرِ وَيَجُوزُ أَنْ يَحِلَّ مَحَلَّهُ اسْمٌ ظَاهِرٌ.</p>
+<table class="tbl"><tr><th>الْحَالَةُ</th><th>الْمَوَاضِعُ</th><th>مِثَالٌ وَتَقْدِيرُ الْفَاعِلِ</th></tr>
+<tr><td rowspan="3">إِضْمَارٌ وَاجِبٌ</td><td>الْمُضَارِعُ لِلْمُتَكَلِّمِ (أَفْعَلُ، نَفْعَلُ)</td><td>أَقْرَأُ الْقِصَّةَ ← أَنَا ؛ نَلْعَبُ ← نَحْنُ</td></tr>
+<tr><td>الْمُضَارِعُ لِلْمُخَاطَبِ الْمُفْرَدِ الْمُذَكَّرِ (تَفْعَلُ)</td><td>تَكْتُبُ الدَّرْسَ يَا أَحْمَدُ ← أَنْتَ</td></tr>
+<tr><td>فِعْلُ الْأَمْرِ لِلْمُخَاطَبِ الْمُفْرَدِ الْمُذَكَّرِ</td><td>اِكْتُبْ دَرْسَكَ ← أَنْتَ</td></tr>
+<tr><td rowspan="2">إِضْمَارٌ جَائِزٌ</td><td>الْمَاضِي وَالْمُضَارِعُ لِلْغَائِبِ الْمُفْرَدِ الْمُذَكَّرِ</td><td>يَكْتُبُ (يَكْتُبُ الْوَلَدُ) ؛ كَتَبَ ← هُوَ</td></tr>
+<tr><td>الْمَاضِي وَالْمُضَارِعُ لِلْغَائِبَةِ الْمُفْرَدَةِ</td><td>تَكْتُبُ (تَكْتُبُ فَاطِمَةُ) ؛ كَتَبَتْ ← هِيَ</td></tr></table>
+<div class="exemple"><b>مثال 1 (واجب) :</b> أَذْهَبُ إِلَى الْمَدْرَسَةِ. لَا يُمْكِنُ أَنْ نَقُولَ «أَذْهَبُ عَلِيٌّ» ، لِذَلِكَ الْإِضْمَارُ وَاجِبٌ.</div>
+<div class="exemple"><b>مثال 2 (جائز) :</b> «فَاطِمَةُ تُسَاعِدُ أُمَّهَا» : الْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ تَقْدِيرُهُ «هِيَ»، وَيَجُوزُ أَنْ نَقُولَ «تُسَاعِدُ فَاطِمَةُ أُمَّهَا» فَيَحِلُّ الِاسْمُ الظَّاهِرُ مَحَلَّهُ.</div>
+<h3>4) إعراب الفاعل</h3>
+<div class="exemple"><b>نموذج 1 :</b> نَجَحَ التِّلْمِيذُ. نَجَحَ: فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى الْفَتْحِ. التِّلْمِيذُ: فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ.</div>
+<div class="exemple"><b>نموذج 2 :</b> رَاجَعْتُ دَرْسِي. رَاجَعْتُ: فِعْلٌ مَاضٍ مَبْنِيٌّ عَلَى السُّكُونِ لِاتِّصَالِهِ بِضَمِيرِ رَفْعٍ مُتَحَرِّكٍ. التَّاءُ: ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.</div>
+<div class="exemple"><b>نموذج 3 :</b> اِكْتُبْ. اُكْتُبْ: فِعْلُ أَمْرٍ مَبْنِيٌّ عَلَى السُّكُونِ، وَالْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا تَقْدِيرُهُ «أَنْتَ». وَفِي «يَكْتُبُ»: ضَمِيرٌ مُسْتَتِرٌ جَوَازًا تَقْدِيرُهُ «هُوَ».</div>
+<h3>5) مطابقة الفعل للفاعل</h3>
+<p>يَبْقَى الْفِعْلُ <b>مُفْرَدًا</b> إِذَا تَقَدَّمَ عَلَى فَاعِلِهِ، وَلَوْ كَانَ الْفَاعِلُ مُثَنًّى أَوْ جَمْعًا: حَضَرَ الطَّالِبَانِ، حَضَرَ الطُّلَّابُ (لَا «حَضَرُوا الطُّلَّابُ»). وَيُؤَنَّثُ الْفِعْلُ إِذَا كَانَ الْفَاعِلُ مُؤَنَّثًا: حَضَرَتِ الطَّالِبَاتُ.</p>
+<div class="retiens"><b class="lbl">💡 أَتَذَكَّرُ :</b> الْفَاعِلُ اسْمٌ مَرْفُوعٌ بَعْدَ فِعْلٍ مَبْنِيٍّ لِلْمَعْلُومِ؛ وَهُوَ اسْمٌ ظَاهِرٌ أَوْ ضَمِيرٌ مُتَّصِلٌ أَوْ مُسْتَتِرٌ. يَجِبُ اسْتِتَارُهُ مَعَ (أَفْعَلُ، نَفْعَلُ، تَفْعَلُ لِلْمُخَاطَبِ، افْعَلْ)، وَيَجُوزُ مَعَ الْغَائِبِ وَالْغَائِبَةِ الْمُفْرَدَيْنِ.</div>
+<div class="exemple"><b>🔭 لِلتَّوَسُّعِ :</b> قَدْ يَجِرُّ حَرْفٌ زَائِدٌ الْفَاعِلَ لَفْظًا فَيَبْقَى مَرْفُوعًا مَحَلًّا، مِثْلُ «كَفَى بِاللَّهِ شَهِيدًا» (لَفْظُ الْجَلَالَةِ فَاعِلٌ مَجْرُورٌ لَفْظًا بِالْبَاءِ الزَّائِدَةِ مَرْفُوعٌ مَحَلًّا)، وَ«مَا جَاءَنِي مِنْ أَحَدٍ».</div>
+</section>
+
+<section><h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2><div class="activite"><p><b>الأَدَوَاتُ :</b> بِطَاقَاتٌ، قَلَمٌ، سَبُّورَةٌ.</p><ol><li>اُكْتُبْ عَلَى سِتِّ بِطَاقَاتٍ: أَلْعَبُ، تَكْتُبُ، اِجْلِسْ، سَافَرَتْ، نَجَحَ، يَقْرَأُ.</li><li>يَسْحَبُ كُلُّ تِلْمِيذٍ بِطَاقَةً وَيَقُولُ: مَا نَوْعُ الْفَاعِلِ؟ وَمَا تَقْدِيرُهُ؟</li><li>يُصَنِّفُ الْبِطَاقَاتِ فِي جَدْوَلٍ: إِضْمَارٌ وَاجِبٌ / إِضْمَارٌ جَائِزٌ.</li><li>يُؤَلِّفُ جُمْلَةً بِفَاعِلٍ ظَاهِرٍ يَحِلُّ مَحَلَّ الضَّمِيرِ الْجَائِزِ فَقَطْ، وَيُبَيِّنُ لِمَاذَا لَا يَصِحُّ ذَلِكَ فِي الْوَاجِبِ.</li></ol></div></section>
+
+<section><h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدد</span><div>الْفَاعِلُ فِي «حَضَرَ الضُّيُوفُ مُبَكِّرِينَ» هُوَ: <span class="box-sq"></span> حَضَرَ &nbsp; <span class="box-sq"></span> الضُّيُوفُ &nbsp; <span class="box-sq"></span> مُبَكِّرِينَ</div></div>
+<div class="ex"><span class="num">2</span><span class="type">صح أم خطأ</span><div>أ) الْفَاعِلُ اسْمٌ مَنْصُوبٌ. <span class="line"></span><br>ب) فِي «اِفْتَحْ بَابَ الْقِسْمِ» الْفَاعِلُ ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا. <span class="line"></span><br>ج) نَقُولُ «حَضَرُوا الطُّلَّابُ». <span class="line"></span></div></div>
+<div class="ex"><span class="num">3</span><span class="type">تصنيف</span><div>صَنِّفِ الْفَاعِلَ فِي كُلِّ جُمْلَةٍ (اسْمٌ ظَاهِرٌ / ضَمِيرٌ مُتَّصِلٌ / مُسْتَتِرٌ وُجُوبًا / مُسْتَتِرٌ جَوَازًا): أ) شَاهَدْتُ الْمُبَارَاةَ. <span class="line"></span> ب) تَقْرَأُ الْبِنْتُ الْقِصَّةَ. <span class="line"></span> ج) نَظِّفْ غُرْفَتَكَ. <span class="line"></span> د) سَافَرَ أَخِي. <span class="line"></span> هـ) نَزْرَعُ الشَّجَرَ. <span class="line"></span></div></div>
+<div class="ex"><span class="num">4</span><span class="type">ملء فراغات</span><div>قَدِّرِ الضَّمِيرَ الْمُسْتَتِرَ (أَنَا، نَحْنُ، أَنْتَ، هُوَ، هِيَ): أ) تَفْتَحُ النَّافِذَةَ يَا سَعِيدُ ← <span class="line"></span> ب) كَتَبَتْ رِسَالَةً ← <span class="line"></span> ج) نَشْتَرِي الْخُبْزَ ← <span class="line"></span> د) يَلْعَبُ فِي الْحَدِيقَةِ ← <span class="line"></span></div></div>
+<div class="ex"><span class="num">5</span><span class="type">إعراب</span><div>أَعْرِبِ الْفَاعِلَ: أ) كَتَبَ الْكَاتِبُ مَقَالًا. ب) ذَاكَرْتُ دُرُوسِي.<span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">6</span><span class="type">تحويل</span><div>أ) أَعِدْ كِتَابَةَ «يَكْتُبُ الْوَلَدُ» بِجَعْلِ الْفَاعِلِ ضَمِيرًا مُسْتَتِرًا. ب) صَحِّحْ «ذَهَبَتَا الْبِنْتَانِ إِلَى السُّوقِ» دُونَ تَغْيِيرِ الْفَاعِلِ.<span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">استخراج وإعراب</span><div>اسْتَخْرِجْ كُلَّ فَاعِلٍ فِي الْفِقْرَةِ وَبَيِّنْ نَوْعَهُ: «اسْتَيْقَظَ سَعِيدٌ بَاكِرًا وَقَالَ: أَذْهَبُ إِلَى الْمَدْرَسَةِ. وَنَادَتْ أُمُّهُ: اِحْمِلْ مِحْفَظَتَكَ يَا بُنَيَّ».<span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية - مشكلة</span><div>قَرَأَ زَمِيلُكَ جُمَلًا وَقَالَ عَنْهَا: 1) فِي «تَلْعَبُ فِي الْحَدِيقَةِ» (يُخَاطِبُ أَخَاهُ): الضَّمِيرُ الْمُسْتَتِرُ جَائِزٌ تَقْدِيرُهُ «هِيَ». 2) فِي «أَكْتُبُ» يَجُوزُ أَنْ أَقُولَ «أَكْتُبُ أَحْمَدُ». 3) فِي «حَضَرُوا الْأَسَاتِذَةُ» الْفِعْلُ صَحِيحٌ. 4) «الْوَلَدُ» فِي «نَامَ الْوَلَدُ» مَنْصُوبٌ. اِكْتَشِفِ الْأَخْطَاءَ وَصَحِّحْهَا مَعَ التَّعْلِيلِ.<span class="line long"></span><span class="line long"></span><span class="line long"></span></div></div>
+</section>
+
+<details class="corrige"><summary>التصحيح</summary><div class="corrige-body">
+<div class="ans"><b class="n">1)</b> الضُّيُوفُ: لِأَنَّهُ الْمُسْنَدُ إِلَيْهِ الْفِعْلُ وَهُوَ اسْمٌ مَرْفُوعٌ بَعْدَ الْفِعْلِ «حَضَرَ»؛ أَمَّا «مُبَكِّرِينَ» فَحَالٌ.</div>
+<div class="ans"><b class="n">2)</b> أ) خطأ: الْفَاعِلُ مَرْفُوعٌ. ب) صحيح: فِعْلُ أَمْرٍ لِلْمُخَاطَبِ، فَتَقْدِيرُهُ «أَنْتَ» وُجُوبًا. ج) خطأ: الْفِعْلُ يَبْقَى مُفْرَدًا إِذَا تَقَدَّمَ عَلَى الْفَاعِلِ، فَنَقُولُ «حَضَرَ الطُّلَّابُ».</div>
+<div class="ans"><b class="n">3)</b> أ) ضَمِيرٌ مُتَّصِلٌ (التَّاءُ). ب) اسْمٌ ظَاهِرٌ (الْبِنْتُ). ج) ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا (أَنْتَ). د) اسْمٌ ظَاهِرٌ (أَخِي). هـ) ضَمِيرٌ مُسْتَتِرٌ وُجُوبًا (نَحْنُ).</div>
+<div class="ans"><b class="n">4)</b> أ) أَنْتَ. ب) هِيَ. ج) نَحْنُ. د) هُوَ.</div>
+<div class="ans"><b class="n">5)</b> أ) الْكَاتِبُ: فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ الظَّاهِرَةُ. ب) التَّاءُ: ضَمِيرٌ مُتَّصِلٌ مَبْنِيٌّ عَلَى الضَّمِّ فِي مَحَلِّ رَفْعٍ فَاعِلٌ.</div>
+<div class="ans"><b class="n">6)</b> أ) يَكْتُبُ (فَاعِلُهُ ضَمِيرٌ مُسْتَتِرٌ جَوَازًا تَقْدِيرُهُ «هُوَ»). ب) ذَهَبَتِ الْبِنْتَانِ إِلَى السُّوقِ (الْفِعْلُ يَبْقَى مُفْرَدًا قَبْلَ الْفَاعِلِ الْمُثَنَّى وَيُؤَنَّثُ لِأَنَّ الْفَاعِلَ مُؤَنَّثٌ).</div>
+<div class="ans"><b class="n">7)</b> سَعِيدٌ: اسْمٌ ظَاهِرٌ (فَاعِلُ اسْتَيْقَظَ). فَاعِلُ «قَالَ»: ضَمِيرٌ مُسْتَتِرٌ جَوَازًا تَقْدِيرُهُ «هُوَ». فَاعِلُ «أَذْهَبُ»: مُسْتَتِرٌ وُجُوبًا تَقْدِيرُهُ «أَنَا». أُمُّهُ: اسْمٌ ظَاهِرٌ (فَاعِلُ نَادَتْ). فَاعِلُ «اِحْمِلْ»: مُسْتَتِرٌ وُجُوبًا تَقْدِيرُهُ «أَنْتَ».</div>
+<div class="ans"><b class="n">8)</b> 1) خطأ: الْمُخَاطَبُ مُذَكَّرٌ مُفْرَدٌ فَالتَّقْدِيرُ «أَنْتَ» وَوُجُوبًا، وَ«هِيَ» لِلْغَائِبَةِ. 2) خطأ: إِضْمَارُ «أَنَا» وَاجِبٌ فَلَا يَحِلُّ مَحَلَّهُ اسْمٌ ظَاهِرٌ. 3) خطأ: الْفِعْلُ يَبْقَى مُفْرَدًا قَبْلَ الْفَاعِلِ الْجَمْعِ، فَالصَّوَابُ «حَضَرَ الْأَسَاتِذَةُ». 4) خطأ: «الْوَلَدُ» فَاعِلٌ مَرْفُوعٌ وَعَلَامَةُ رَفْعِهِ الضَّمَّةُ.</div>
+<div class="ans"><b class="n">نشاط)</b> وَاجِبٌ: أَلْعَبُ (أَنَا)، تَكْتُبُ (أَنْتَ)، اِجْلِسْ (أَنْتَ). جَائِزٌ: سَافَرَتْ (هِيَ)، نَجَحَ (هُوَ)، يَقْرَأُ (هُوَ).</div>
+</div></details>
+
+<div class="foot">الفاعل - الإضمار الواجب والجائز</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

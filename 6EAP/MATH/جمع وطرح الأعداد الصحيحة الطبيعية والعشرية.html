@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>جمع وطرح الأعداد الصحيحة الطبيعية والعشرية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2563b8;
+    --accent-dark:#1b4a8f;
+    --accent-soft:#e4eefb;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة ورقة التلميذ</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+
+<header class="head"><h1>جمع وطرح الأعداد الصحيحة الطبيعية والعشرية</h1><div class="meta"><span class="chip">الرياضيات</span><span class="chip">السادس ابتدائي</span><span class="chip">⏱ 45 دقيقة</span></div></header>
+<div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+
+<section>
+<h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+<div class="box objectif">في السوق وفي المتجر نجمع الأثمنة ونطرح لنعرف ما بقي من نقودنا. في هذه الحصة نتعلم جمع الأعداد وطرحها بدقة.<ul><li>في نهاية الحصة أجمع أعدادًا صحيحة طبيعية وأعدادًا عشرية (addition) وأضع الفاصلة تحت الفاصلة.</li><li>أطرح عددًا من عدد أكبر منه أو يساويه (soustraction) وأتحقق من النتيجة.</li><li>أستعمل خاصيات الجمع والطرح لتبسيط الحساب، وأحل مسألة بسيطة.</li></ul></div></section>
+
+<section class="cours">
+<h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+
+<h3>1) الجمع والمجموع</h3>
+<p>نجمع عددين أو أكثر، وكل عدد نجمعه يسمى حدًّا (terme). ناتج الجمع هو المجموع (somme). عند جمع الأعداد العشرية نضع الفاصلة تحت الفاصلة، والأرقام من الصنف نفسه تحت بعضها، ويمكن إضافة أصفار على يمين الجزء العشري.</p>
+<div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">4583,25 + 458,47</bdi> ، فالمجموع هو <bdi dir="ltr">5041,72</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">7,5 + 2,35 + 4</bdi> : نكتب <bdi dir="ltr">7,50 + 2,35 + 4,00 = 13,85</bdi> ثم نجمع.</div>
+
+<h3>2) خاصيات الجمع</h3>
+<p>الجمع تبادلي: لا يتغير المجموع إذا غيّرنا ترتيب الحدود. والجمع تجميعي: يمكن أن نعوّض بعض الحدود بمجموعها، وهذا يسهّل الحساب.</p>
+<div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">45 + 11 = 11 + 45 = 56</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">(6 + 20) + 45 = 26 + 45 = 71</bdi>.</div>
+
+<h3>3) الطرح والفرق</h3>
+<p>في الطرح نكتب المنقوص أولًا ثم المطروح: <b>الفرق = المنقوص − المطروح</b>. يجب أن يكون المنقوص أكبر من المطروح أو يساويه. نضع الفاصلة تحت الفاصلة، ونضيف أصفارًا عند الحاجة، ونطرح من اليمين إلى اليسار مع الاستلاف.</p>
+<div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">4893,45 − 188,87 = 4704,58</bdi> ، فالفرق هو <bdi dir="ltr">4704,58</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">7,5 − 2,35</bdi> : نكتب <bdi dir="ltr">7,50 − 2,35 = 5,15</bdi> ثم نطرح.</div>
+
+<h3>4) خاصية الفرق</h3>
+<p>لا يتغير الفرق إذا أضفنا العدد نفسه إلى المنقوص والمطروح معًا، أو طرحناه منهما معًا (إن أمكن). نستعمل هذه الخاصية لنجعل المطروح عددًا سهلًا.</p>
+<div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">98 − 49 = (98 + 1) − (49 + 1) = 99 − 50 = 49</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">7,8 − 2,9 = (7,8 + 0,1) − (2,9 + 0,1) = 7,9 − 3 = 4,9</bdi>.</div>
+
+<h3>5) التحقق من نتيجة الطرح</h3>
+<p>نتحقق من الطرح بالجمع: <b>الفرق + المطروح = المنقوص</b>.</p>
+<div class="exemple"><b>مثال 1 :</b> <bdi dir="ltr">9,5 − 3,25 = 6,25</bdi> ، والتحقق: <bdi dir="ltr">6,25 + 3,25 = 9,5</bdi>.</div>
+<div class="exemple"><b>مثال 2 :</b> <bdi dir="ltr">15 − 6,4 = 8,6</bdi> ، والتحقق: <bdi dir="ltr">8,6 + 6,4 = 15</bdi>.</div>
+
+<div class="retiens"><b class="lbl">💡 أتذكر :</b> المجموع هو ناتج الجمع، والفرق = المنقوص − المطروح. نضع الفاصلة تحت الفاصلة عند الجمع والطرح. أغيّر ترتيب الحدود أو أجمّعها لأسهّل الحساب، ولا يتغير الفرق إذا أضفت العدد نفسه إلى الحدّين.</div>
+<div class="box" style="background:var(--accent-soft);margin-top:10px"><b>🔎 للتوسع :</b> الطرح ليس تبادليًا: <bdi dir="ltr">5 − 3 = 2</bdi> لكن <bdi dir="ltr">3 − 5</bdi> لا يمكن حسابه الآن. ويمكن أيضًا أن نجد الحد الناقص في جمع: إذا كان <bdi dir="ltr">3,6 + … = 10</bdi> فإن <bdi dir="ltr">… = 10 − 3,6 = 6,4</bdi>.</div>
+</section>
+
+<section>
+<h2 class="sec-title"><span class="ico">🧩</span>نشاط</h2>
+<div class="activite"><p><b>العتاد :</b> ورقة وقلم، لائحة أثمنة (كراس، قلم، مسطرة، علبة ألوان) من إعداد المعلم أو من تخيلك.</p>
+<ol><li>اكتب لائحة بأربع أشياء مدرسية وثمن كل واحد منها بعدد عشري (مثل <bdi dir="ltr">2,75</bdi> دراهم).</li><li>اختر ثلاثة أشياء، واجمع أثمنتها بوضع الفاصلة تحت الفاصلة.</li><li>تخيّل أنك دفعت ورقة من <bdi dir="ltr">50</bdi> درهمًا: احسب ما يرجعه لك البائع بالطرح.</li><li>تحقّق من نتيجتك بالجمع (الفرق + المطروح)، ثم قارنها مع زميلك.</li></ol></div></section>
+
+<section>
+<h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+
+<div class="ex"><span class="num">1</span><span class="type">الجمع</span>
+<div>احسب المجموع:<ol><li><bdi dir="ltr">346,5 + 27,38</bdi> : <span class="line"></span></li><li><bdi dir="ltr">12,7 + 0,86</bdi> : <span class="line"></span></li><li><bdi dir="ltr">9,05 + 0,95</bdi> : <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">2</span><span class="type">الطرح</span>
+<div>احسب الفرق:<ol><li><bdi dir="ltr">90,5 − 23,75</bdi> : <span class="line"></span></li><li><bdi dir="ltr">15 − 6,48</bdi> : <span class="line"></span></li><li><bdi dir="ltr">4893,45 − 188,87</bdi> : <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">3</span><span class="type">صح أم خطأ</span>
+<div>ضع علامة ✓ أو ✗ وصحّح الخطأ:<ol><li><bdi dir="ltr">5,2 + 3,8 = 9</bdi> <span class="line"></span></li><li><bdi dir="ltr">8,5 − 3,25 = 5,35</bdi> <span class="line"></span></li><li><bdi dir="ltr">4,7 + 2,35 = 7,05</bdi> <span class="line"></span></li><li><bdi dir="ltr">10 − 0,1 = 9,1</bdi> <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">4</span><span class="type">العدد الناقص</span>
+<div>أكمل:<ol><li><bdi dir="ltr">3,6 + … = 10</bdi> : <span class="line"></span></li><li><bdi dir="ltr">… − 4,25 = 6</bdi> : <span class="line"></span></li><li><bdi dir="ltr">12 − … = 7,8</bdi> : <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">5</span><span class="type">خاصيات الجمع</span>
+<div>احسب بطريقة ذكية بتجميع الحدود:<ol><li><bdi dir="ltr">2,5 + 7,9 + 7,5</bdi> : <span class="line"></span></li><li><bdi dir="ltr">4,8 + 3,6 + 5,2 + 0,4</bdi> : <span class="line"></span></li><li><bdi dir="ltr">6,8 + 2,9 + 3,2 + 1,1</bdi> : <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">6</span><span class="type">خاصية الفرق</span>
+<div>أكمل ثم احسب باستعمال خاصية الفرق:<ol><li><bdi dir="ltr">7,4 − 2,9 = 7,5 − … = …</bdi> : <span class="line"></span></li><li><bdi dir="ltr">6,3 − 2,8 = 6,5 − … = …</bdi> : <span class="line"></span></li><li><bdi dir="ltr">52 − 19,9 = 52,1 − … = …</bdi> : <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">7</span><span class="type">وضعية مسألة</span>
+<div>اشترى أنس كرّاسة بـ <bdi dir="ltr">12,75</bdi> درهمًا، وقلمًا بـ <bdi dir="ltr">4,5</bdi> دراهم، ومسطرة بـ <bdi dir="ltr">3,25</bdi> دراهم، ودفع ورقة من <bdi dir="ltr">30</bdi> درهم.<ol><li>ما مجموع ما اشتراه؟ <span class="line"></span></li><li>كم درهمًا يرجع له البائع؟ <span class="line"></span></li></ol></div></div>
+
+<div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span>
+<div>في خزان ماء <bdi dir="ltr">1250,5</bdi> لترًا. استعملت أسرة منه <bdi dir="ltr">345,75</bdi> لترًا في الصباح، ثم ملأ العامل <bdi dir="ltr">120,25</bdi> لترًا في المساء.<ol><li>كم لترًا بقي في الخزان بعد الصباح؟ <span class="line"></span></li><li>كم لترًا في الخزان بعد المساء؟ <span class="line"></span></li><li>تحقّق من جواب السؤال الأول بالجمع. <span class="line"></span></li></ol></div></div>
+
+</section>
+
+<details class="corrige">
+<summary>التصحيح</summary>
+<div class="corrige-body">
+<div class="ans"><b class="n">1)</b> (1) <bdi dir="ltr">373,88</bdi> &nbsp; (2) <bdi dir="ltr">13,56</bdi> &nbsp; (3) <bdi dir="ltr">10</bdi> (نضع الفاصلة تحت الفاصلة ونجمع الأجزاء من مائة: 5 + 5 = 10).</div>
+<div class="ans"><b class="n">2)</b> (1) <bdi dir="ltr">66,75</bdi> &nbsp; (2) <bdi dir="ltr">8,52</bdi> (نكتب 15 = 15,00 ثم نطرح) &nbsp; (3) <bdi dir="ltr">4704,58</bdi>.</div>
+<div class="ans"><b class="n">3)</b> (1) ✓ لأن <bdi dir="ltr">5,2 + 3,8 = 9,0</bdi> &nbsp; (2) ✗ والصحيح <bdi dir="ltr">8,5 − 3,25 = 5,25</bdi> &nbsp; (3) ✓ &nbsp; (4) ✗ والصحيح <bdi dir="ltr">10 − 0,1 = 9,9</bdi>.</div>
+<div class="ans"><b class="n">4)</b> (1) <bdi dir="ltr">10 − 3,6 = 6,4</bdi> &nbsp; (2) <bdi dir="ltr">6 + 4,25 = 10,25</bdi> (لأن الفرق + المطروح = المنقوص) &nbsp; (3) <bdi dir="ltr">12 − 7,8 = 4,2</bdi>.</div>
+<div class="ans"><b class="n">5)</b> (1) <bdi dir="ltr">2,5 + 7,5 + 7,9 = 10 + 7,9 = 17,9</bdi> &nbsp; (2) <bdi dir="ltr">(4,8 + 5,2) + (3,6 + 0,4) = 10 + 4 = 14</bdi> &nbsp; (3) <bdi dir="ltr">(6,8 + 3,2) + (2,9 + 1,1) = 10 + 4 = 14</bdi>.</div>
+<div class="ans"><b class="n">6)</b> (1) <bdi dir="ltr">7,4 − 2,9 = 7,5 − 3 = 4,5</bdi> &nbsp; (2) <bdi dir="ltr">6,3 − 2,8 = 6,5 − 3 = 3,5</bdi> &nbsp; (3) <bdi dir="ltr">52 − 19,9 = 52,1 − 20 = 32,1</bdi> (أضفنا العدد نفسه إلى الحدّين).</div>
+<div class="ans"><b class="n">7)</b> (1) <bdi dir="ltr">12,75 + 4,5 + 3,25 = 20,50</bdi> دراهم. &nbsp; (2) <bdi dir="ltr">30 − 20,5 = 9,5</bdi> دراهم. والتحقق: <bdi dir="ltr">9,5 + 20,5 = 30</bdi>.</div>
+<div class="ans"><b class="n">8)</b> (1) <bdi dir="ltr">1250,5 − 345,75 = 904,75</bdi> لترًا. &nbsp; (2) <bdi dir="ltr">904,75 + 120,25 = 1025</bdi> لترًا. &nbsp; (3) <bdi dir="ltr">904,75 + 345,75 = 1250,5</bdi> ✓.</div>
+<div class="ans"><b class="n">النشاط)</b> الأجوبة تختلف حسب الأثمنة المختارة. مثال: <bdi dir="ltr">2,75 + 4,5 + 1,25 = 8,5</bdi> ثم <bdi dir="ltr">50 − 8,5 = 41,5</bdi>، والتحقق: <bdi dir="ltr">41,5 + 8,5 = 50</bdi>.</div>
+</div>
+</details>
+
+<div class="foot">الرياضيات - السادس ابتدائي - جمع وطرح الأعداد الصحيحة الطبيعية والعشرية</div>
+</main>
+
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>
