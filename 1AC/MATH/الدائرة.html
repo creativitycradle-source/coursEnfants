@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الدائرة (Le cercle)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2563a8;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#1b4a82;
+    --accent-soft:#e5eefb;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة (نسخة التلميذ)</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+  <header class="head">
+    <h1>الدائرة (Le cercle)</h1>
+    <div class="meta"><span class="chip">الرياضيات</span><span class="chip">الأولى إعدادي</span><span class="chip">⏱ 55 دقيقة</span></div>
+  </header>
+  <div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">العجلة والقطعة النقدية وسطح الكأس كلها دوائر. سنتعلّم مفرداتها وحساب محيطها (Périmètre) وإنشاء مثلثات باستعمال البركار (Compas).<ul><li>أحدّد مفردات الدائرة: المركز، الشعاع، القطر، الوتر، القوس.</li><li>أحسب محيط دائرة بالعلاقة P = 2 × π × R.</li><li>أنشئ مثلثًا معلوم أضلاعه الثلاثة ومثلثًا قائم الزاوية باستعمال البركار.</li></ul></div>
+  </section>
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+    <h3>1) مفردات الدائرة (Généralités)</h3>
+<p>الدائرة (C) التي مركزها O هي مجموعة النقط التي تبعد عن O مسافة ثابتة تسمّى <b>الشعاع</b> (Rayon) ونرمز له بـ R.</p>
+<table class="tbl"><tr><th>المفردة</th><th>التعريف</th></tr>
+<tr><td>القوس (Arc)</td><td>جزء من الدائرة محدود بنقطتين</td></tr><tr><td>الوتر (Corde)</td><td>قطعة طرفاها نقطتان من الدائرة</td></tr><tr><td>القطر (Diamètre)</td><td>وتر يمرّ من المركز: D = 2 × R أي R = D ÷ 2</td></tr></table>
+<p>إذا كانت M من (C) فإن OM = R، وعكسيًا إذا كان OM = R فإن M تنتمي إلى (C).</p>
+<div class="exemple"><b>مثال 1 :</b> دائرة قطرها 10 سم: شعاعها R = 10 ÷ 2 = 5 سم. <b>مثال 2 :</b> لرسم دائرة قطرها 5 سم أفتح البركار على 2,5 سم فقط.</div>
+<h3>2) محيط الدائرة (Périmètre)</h3>
+<p>المحيط هو طول الحدّ الخارجي للشكل. بالنسبة للدائرة: <b>P = 2 × π × R</b>، ونأخذ π ≈ 3,14. نوحّد الوحدات دائمًا.</p>
+<div class="exemple"><b>مثال 1 :</b> R = 5 سم ⟹ P = 2 × 3,14 × 5 = 31,4 سم. <b>مثال 2 :</b> R = 7 م ⟹ P = 2 × 3,14 × 7 = 43,96 م.</div>
+<h3>3) إنشاء مثلثات</h3>
+<p><b>مثلث معلوم أضلاعه:</b> AB = 3 سم، AC = 5 سم، BC = 6 سم. أرسم أطول ضلع BC = 6 سم، ثم قوسًا مركزه B وشعاعه 3 سم، وقوسًا مركزه C وشعاعه 5 سم؛ يتقاطعان في A.</p>
+<p><b>مثلث قائم الزاوية في O</b> حيث MO = 3 سم و MU = 3,5 سم: أرسم [MO]، ثم العمودي على (MO) في O، ثم قوسًا مركزه M وشعاعه 3,5 سم يقطع العمودي في U.</p>
+    <div class="retiens"><b class="lbl">💡 أتذكّر :</b> القطر D = 2R. محيط الدائرة P = 2 × π × R مع π ≈ 3,14. لإنشاء مثلث بأضلاعه الثلاثة نرسم أطول ضلع ثم قوسين بالبركار.</div>
+    <div class="exemple" style="background:#fff8e1;border-inline-start-color:#f4a259"><b>🚀 للتوسّع (Pour aller plus loin) :</b> لا يمكن إنشاء أي مثلث بثلاثة أطوال: يجب أن يكون الضلع الأكبر أصغر من مجموع الضلعين الآخرين (مثلًا 2 و 3 و 7 غير ممكنة لأن 7 > 2 + 3). ولمحيط نصف الدائرة نحسب نصف المحيط ثم نضيف طول القطر.</div>
+  </section>
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط تطبيقي</h2>
+    <div class="activite"><p><b>الأدوات :</b> ورقة، مسطرة، بركار، كوس، خيط، قلم.</p><ol><li>أرسم دائرة شعاعها 4 سم وأعيّن قطرًا ووترًا وقوسًا.</li><li>أحيط الدائرة بخيط ثم أقيس طول الخيط بالمسطرة.</li><li>أحسب P = 2 × 3,14 × 4 وأقارن بالقياس.</li><li>أنشئ المثلث ABC حيث AB = 3 سم، AC = 5 سم، BC = 6 سم.</li></ol></div>
+  </section>
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدّد</span>
+<div>محيط دائرة شعاعها R هو: <br><span class="box-sq"></span> R × R &nbsp; <span class="box-sq"></span> 2 × π × R &nbsp; <span class="box-sq"></span> π + R &nbsp; <span class="box-sq"></span> 2 + π × R</div></div>
+<div class="ex"><span class="num">2</span><span class="type">صحيح أم خطأ مع التصحيح</span>
+<div><ol><li>القطر وتر يمرّ من المركز. <span class="line"></span></li><li>القطر يساوي نصف الشعاع. <span class="line"></span></li><li>إذا كان OM = R فإن M تنتمي إلى الدائرة. <span class="line"></span></li><li>لرسم دائرة قطرها 6 سم أفتح البركار على 6 سم. <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">3</span><span class="type">مفردات</span>
+<div>أسمّي: (أ) قطعة طرفاها نقطتان من الدائرة. (ب) وتر يمرّ من المركز. (ج) جزء من الدائرة. (د) المسافة بين المركز ونقطة من الدائرة. <span class="line long"></span></div></div>
+<div class="ex"><span class="num">4</span><span class="type">تطبيق عددي</span>
+<div>أتمّم الجدول: <table class="tbl"><tr><th>R</th><th>4 سم</th><th>?</th><th>12,5 سم</th></tr><tr><th>D</th><td>?</td><td>11 سم</td><td>?</td></tr></table></div></div>
+<div class="ex"><span class="num">5</span><span class="type">حساب المحيط</span>
+<div>أحسب محيط (π = 3,14): (أ) دائرة شعاعها 10 سم. (ب) دائرة قطرها 14 م. <span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">6</span><span class="type">إنشاء 1</span>
+<div>أنشئ المثلث EFG حيث EF = 4 سم، EG = 6 سم، FG = 7 سم، موضّحًا الخطوات. <span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">إنشاء 2</span>
+<div>أنشئ المثلث MOU القائم الزاوية في O حيث MO = 3 سم و MU = 3,5 سم. <span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span>
+<div>حديقة دائرية شعاعها 7 م يريد صاحبها تسييجها بسياج ثمن المتر الواحد منه 25 درهمًا (π = 3,14). 1) احسب طول السياج. 2) احسب التكلفة. 3) ما قطر الحديقة؟ <span class="line long"></span><span class="line long"></span><span class="line long"></span></div></div>
+  </section>
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+<div class="ans"><b class="n">1)</b> <b>2 × π × R</b>.</div>
+<div class="ans"><b class="n">2)</b> 1) صحيح. 2) خطأ: القطر يساوي <b>ضعف</b> الشعاع. 3) صحيح. 4) خطأ: نفتح البركار على الشعاع = 3 سم.</div>
+<div class="ans"><b class="n">3)</b> (أ) وتر (Corde). (ب) قطر (Diamètre). (ج) قوس (Arc). (د) شعاع (Rayon).</div>
+<div class="ans"><b class="n">4)</b> R = 4 ⟹ D = 8 سم. D = 11 ⟹ R = 5,5 سم. R = 12,5 ⟹ D = 25 سم.</div>
+<div class="ans"><b class="n">5)</b> (أ) P = 2 × 3,14 × 10 = <b>62,8 سم</b>. (ب) R = 14 ÷ 2 = 7 ⟹ P = 2 × 3,14 × 7 = <b>43,96 م</b>.</div>
+<div class="ans"><b class="n">6)</b> أرسم FG = 7 سم، ثم قوسًا مركزه F وشعاعه 4 سم، وقوسًا مركزه G وشعاعه 6 سم؛ تقاطعهما هو E. أصل E بـ F و G.</div>
+<div class="ans"><b class="n">7)</b> أرسم [MO] = 3 سم، ثم عموديًا عليه في O بالكوس، وقوسًا مركزه M وشعاعه 3,5 سم يقطع العمودي في U، ثم أصل [MU].</div>
+<div class="ans"><b class="n">8)</b> 1) P = 2 × 3,14 × 7 = <b>43,96 م</b>. 2) 43,96 × 25 = <b>1099 درهمًا</b>. 3) D = 2 × 7 = <b>14 م</b>.</div>
+    </div>
+  </details>
+  <div class="foot">الرياضيات – الأولى إعدادي – مأخوذ من درس «Le cercle»</div>
+</main>
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>

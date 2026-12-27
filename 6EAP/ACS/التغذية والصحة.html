@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التغذية والصحة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --accent:#2e8b57;        /* couleur principale (changer selon la matière) */
+    --accent-dark:#1f6b3e;
+    --accent-soft:#e6f5ec;
+    --warm:#f4a259;
+    --warm-soft:#fff3e4;
+    --green:#3a9d5d;
+    --green-soft:#e6f5ec;
+    --ink:#22303c;
+    --muted:#667788;
+    --paper:#ffffff;
+    --bg:#eef2f5;
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  body{
+    margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Cairo","Nunito","Segoe UI",Tahoma,Arial,sans-serif;
+    font-size:16px;line-height:1.75;
+  }
+  [dir="ltr"] body{font-family:"Nunito","Cairo","Segoe UI",Arial,sans-serif;line-height:1.65}
+
+  .toolbar{
+    position:sticky;top:0;z-index:10;background:var(--accent-dark);color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;
+    padding:10px 14px;
+  }
+  .toolbar button{
+    font:inherit;font-weight:700;border:0;border-radius:999px;padding:7px 18px;cursor:pointer;
+    background:#fff;color:var(--accent-dark);
+  }
+  .toolbar button:hover{background:var(--warm-soft)}
+
+  .sheet{
+    max-width:210mm;margin:18px auto;background:var(--paper);
+    padding:14mm 14mm 12mm;border-radius:var(--radius);
+    box-shadow:0 6px 24px rgba(20,40,60,.12);
+  }
+
+  /* En-tête */
+  .head{
+    display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));color:#fff;
+    border-radius:var(--radius);padding:14px 18px;margin-bottom:12px;
+  }
+  .head h1{margin:0;font-size:1.55rem;line-height:1.3;font-weight:800}
+  .head .meta{display:flex;gap:8px;flex-wrap:wrap}
+  .chip{
+    background:rgba(255,255,255,.2);border-radius:999px;padding:2px 12px;font-size:.85rem;font-weight:700;
+  }
+  .student{
+    display:flex;gap:18px;flex-wrap:wrap;border:2px dashed var(--accent);border-radius:10px;
+    padding:6px 14px;margin-bottom:14px;font-weight:600;font-size:.95rem;
+  }
+  .student span{flex:1;min-width:140px;border-bottom:1.5px solid #b9c6cf;padding-bottom:2px}
+
+  /* Sections */
+  section{margin-bottom:16px;break-inside:avoid-page}
+  .sec-title{
+    display:flex;align-items:center;gap:10px;margin:0 0 8px;font-size:1.2rem;font-weight:800;color:var(--accent-dark);
+  }
+  .sec-title .ico{
+    width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+    background:var(--accent);color:#fff;font-size:1.05rem;flex:none;
+  }
+  .box{border-radius:var(--radius);padding:10px 16px}
+  .objectif{background:var(--accent-soft);border-inline-start:6px solid var(--accent)}
+  .objectif ul{margin:4px 0 0;padding-inline-start:22px}
+  .cours h3{margin:12px 0 4px;font-size:1.05rem;color:var(--accent-dark)}
+  .cours p{margin:4px 0}
+  .retiens{
+    background:var(--warm-soft);border:2px solid var(--warm);border-radius:var(--radius);
+    padding:8px 16px;margin:10px 0;font-weight:600;
+  }
+  .retiens b.lbl{color:#b35d00}
+  .exemple{background:var(--green-soft);border-inline-start:6px solid var(--green);border-radius:10px;padding:6px 14px;margin:8px 0}
+  table.tbl{width:100%;border-collapse:collapse;margin:8px 0;font-size:.95rem}
+  table.tbl th{background:var(--accent);color:#fff;padding:6px 8px}
+  table.tbl td{border:1.5px solid #c9d6de;padding:6px 8px;text-align:center}
+  table.tbl tr:nth-child(even) td{background:#f6fafb}
+
+  .activite{border:2px solid var(--warm);border-radius:var(--radius);padding:10px 16px;background:#fffdf9}
+  .activite ol{margin:6px 0 0;padding-inline-start:24px}
+
+  /* Exercices */
+  .ex{
+    border:1.5px solid #cfdbe3;border-radius:var(--radius);padding:8px 14px;margin-bottom:10px;break-inside:avoid;
+  }
+  .ex .num{
+    display:inline-block;background:var(--accent);color:#fff;border-radius:8px;padding:0 10px;font-weight:800;margin-inline-end:8px;
+  }
+  .ex .type{color:var(--muted);font-size:.85rem;font-weight:700}
+  .ex ol,.ex ul{margin:4px 0;padding-inline-start:24px}
+  .line{display:inline-block;min-width:110px;border-bottom:1.5px dotted #6b7b88;height:1.2em;vertical-align:baseline}
+  .line.long{min-width:100%;display:block;margin:6px 0}
+  .box-sq{display:inline-block;width:18px;height:18px;border:2px solid var(--accent);border-radius:4px;vertical-align:middle;margin-inline-end:6px}
+  .bank{background:var(--accent-soft);border-radius:10px;padding:4px 12px;margin:4px 0;font-weight:700;text-align:center}
+
+  /* Corrigé */
+  details.corrige{
+    margin-top:18px;border:2px solid var(--green);border-radius:var(--radius);background:var(--green-soft);overflow:hidden;
+  }
+  details.corrige summary{
+    cursor:pointer;padding:10px 16px;font-weight:800;font-size:1.1rem;color:#1f6b3e;list-style:none;
+  }
+  details.corrige summary::-webkit-details-marker{display:none}
+  details.corrige summary::before{content:"▶ ";font-size:.8em}
+  details.corrige[open] summary::before{content:"▼ "}
+  .corrige-body{padding:4px 16px 12px}
+  .corrige-body .ans{margin:8px 0;padding-bottom:6px;border-bottom:1px dashed #9ccaaf}
+  .corrige-body .ans:last-child{border-bottom:0}
+  .corrige-body b.n{color:#1f6b3e}
+
+  .foot{text-align:center;color:var(--muted);font-size:.8rem;margin-top:10px}
+
+  /* Impression : A4, corrigé masqué par défaut (sauf mode « avec corrigé ») */
+  @page{size:A4;margin:10mm}
+  @media print{
+    body{background:#fff;font-size:14px}
+    .toolbar{display:none}
+    .sheet{box-shadow:none;margin:0;padding:0;max-width:none;border-radius:0}
+    details.corrige{display:none}
+    body.print-with-key details.corrige{display:block}
+    body.print-with-key details.corrige .corrige-body{display:block}
+  }
+</style>
+</head>
+<body>
+
+<div class="toolbar">
+  <button onclick="document.body.classList.remove('print-with-key');window.print()">🖨️ طباعة (نسخة التلميذ)</button>
+  <button onclick="printWithKey()">🖨️ طباعة مع التصحيح</button>
+</div>
+
+<main class="sheet">
+  <header class="head">
+    <h1>التغذية والصحة</h1>
+    <div class="meta"><span class="chip">النشاط العلمي</span><span class="chip">السادس ابتدائي</span><span class="chip">⏱ 45 دقيقة</span></div>
+  </header>
+  <div class="student"><span>الاسم :</span><span>القسم :</span><span>التاريخ :</span></div>
+  <section>
+    <h2 class="sec-title"><span class="ico">🎯</span>الهدف من الحصة</h2>
+    <div class="box objectif">طلب طبيب الصحة المدرسية من كمال (الدائم التعب والشحوب) ومن إيمان (التي تعاني من السمنة) مراجعة المستوصف. كيف تؤثر التغذية على صحتنا؟<ul><li>أتعرّف على بعض أمراض سوء التغذية (السمنة، السكري، فقر الدم) وأسبابها.</li><li>أقترح نصائح غذائية للوقاية منها.</li><li>أفسّر إهدار الطعام وأذكر أضراره وطرق حفظ الأغذية.</li></ul></div>
+  </section>
+  <section class="cours">
+    <h2 class="sec-title"><span class="ico">📖</span>الدرس</h2>
+    <h3>1) أمراض سوء التغذية</h3>
+<p>تنتج أمراض سوء التغذية عن استهلاك غذاء <b>غير كافٍ</b> أو <b>زائد</b> أو <b>غير متوازن</b> من المواد الغذائية الأساسية.</p>
+<table class="tbl"><tr><th>المرض</th><th>الوصف</th><th>الأسباب / العلامات</th></tr>
+<tr><td>السمنة</td><td>ترسّب متزايد للشحوم وزيادة في الوزن</td><td>غذاء غني بالدهون والسكريات وقلة الحركة؛ قد تسدّ الشرايين</td></tr>
+<tr><td>السكري</td><td>اضطراب في نسبة السكر في الدم</td><td>زيادة الوزن وعادات غذائية خاطئة؛ من علاماته كثرة التبوّل</td></tr>
+<tr><td>فقر الدم (الأنيميا)</td><td>نقص عدد الكريات الحمراء</td><td>نقص الحديد وبعض الفيتامينات (B12، C)؛ شحوب وتعب وصعوبة التنفس وضعف النمو</td></tr></table>
+<div class="exemple"><b>مثال 1 :</b> طفل يكثر من المشروبات الغازية والحلويات ويقلّ لعبه فيزداد وزنه. <b>مثال 2 :</b> طفلة لا تتناول اللحوم والبقول والخضر الورقية فتشحب وتتعب بسرعة.</div>
+<h3>2) الوقاية بنظام غذائي متوازن</h3>
+<p>نتناول وجبات متنوعة (حبوب، خضر، فواكه، بقول، حليب، لحم أو سمك)، ونقلّل السكريات والدهون، ونمارس الرياضة بانتظام.</p>
+<div class="exemple"><b>مثال :</b> إفطار متوازن: خبز كامل + بيضة + حليب + حبّة فاكهة بدل كعكة ومشروب محلّى.</div>
+<h3>3) إهدار الطعام وحفظه</h3>
+<p>إهدار الطعام هو رمي أغذية صالحة للاستهلاك. حسب معطيات الدرس يُهدر في بعض المناطق نحو <b>250 كغ من الطعام للفرد في السنة</b> (اليوم العالمي للغذاء 16 أكتوبر). لتجنّب التلف نحفظ الأغذية بـ<b>التجميد</b> أو <b>التبريد</b> أو <b>التعليب</b>.</p>
+<div class="exemple"><b>مثال :</b> 250 ÷ 365 ≈ 0,68 كلغ، أي نحو 700 غ من الطعام يُهدر يوميًا لكل شخص.</div>
+    <div class="retiens"><b class="lbl">💡 أتذكّر :</b> سوء التغذية (نقص أو زيادة أو عدم توازن) يسبب السمنة والسكري وفقر الدم. نقاوم ذلك بغذاء متوازن ورياضة، ونحارب إهدار الطعام بحفظه جيدًا.</div>
+    <div class="exemple" style="background:#fff8e1;border-inline-start-color:#f4a259"><b>🚀 للتوسّع (Pour aller plus loin) :</b> فقر الدم يعالج بغذاء غني بالحديد (العدس، الكبد، السبانخ) مع فيتامين C (البرتقال) الذي يساعد على امتصاصه. أما السكري فمراقبته تتم بتحليل نسبة السكر في الدم عند الطبيب. إهدار الغذاء يهدر أيضًا الماء والطاقة والجهد اللازم لإنتاجه.</div>
+  </section>
+  <section>
+    <h2 class="sec-title"><span class="ico">🧩</span>نشاط تطبيقي</h2>
+    <div class="activite"><p><b>الأدوات :</b> ورقة، قلم، لائحة وجبات الأسبوع، آلة حاسبة.</p><ol><li>أسجّل ما أكلته في وجبات يوم أمس (الفطور، الغداء، العشاء).</li><li>أصنّف كل غذاء: بناء الجسم (بروتين) / طاقة / وقاية (فيتامينات)، وأكتب ما نقص.</li><li>أحدّد غذاء مفرطًا (سكريات أو دهون) وأقترح بديلًا صحيًا.</li><li>أحسب ما يهدره بيتي من خبز أو بقايا أطعمة في ثلاثة أيام وأقترح طريقة لحفظها.</li></ol></div>
+  </section>
+  <section>
+    <h2 class="sec-title"><span class="ico">✏️</span>تمارين</h2>
+<div class="ex"><span class="num">1</span><span class="type">اختيار من متعدّد</span>
+<div>شخص يعاني من شحوب وتعب وصعوبة في التنفس بسبب نقص الكريات الحمراء، مرضه هو: <br><span class="box-sq"></span> السمنة &nbsp; <span class="box-sq"></span> فقر الدم &nbsp; <span class="box-sq"></span> السكري &nbsp; <span class="box-sq"></span> الزكام</div></div>
+<div class="ex"><span class="num">2</span><span class="type">ربط</span>
+<div>أربط كل مرض بسببه: <br>السمنة ← <span class="line"></span> &nbsp; فقر الدم ← <span class="line"></span><br>(نقص الحديد والفيتامينات – غذاء غني بالدهون والسكريات مع قلة الحركة)</div></div>
+<div class="ex"><span class="num">3</span><span class="type">صحيح أم خطأ مع التصحيح</span>
+<div><ol><li>الغذاء المتوازن يحتوي على أنواع متنوعة من الأغذية. <span class="line"></span></li><li>السمنة لا تؤثر على الشرايين. <span class="line"></span></li><li>التجميد طريقة لحفظ الطعام. <span class="line"></span></li><li>يكفي أن آكل كثيرًا لأكون بصحة جيدة. <span class="line"></span></li></ol></div></div>
+<div class="ex"><span class="num">4</span><span class="type">إتمام بكلمات من لائحة</span>
+<div><div class="bank">التجميد – متوازن – الرياضة – إهدار</div>الغذاء ال<span class="line"></span> و<span class="line"></span> يقيانا من أمراض سوء التغذية، و<span class="line"></span> الطعام ضار، ومن طرق الحفظ <span class="line"></span>.</div></div>
+<div class="ex"><span class="num">5</span><span class="type">تحليل وثيقة</span>
+<div>ثلاث وجبات: (أ) خضر وسمك وفاكهة وماء. (ب) بطاطس مقلية ومشروب غازي وحلويات. (ج) خبز فقط. 1) أيّها متوازنة؟ علّل. 2) أيّها قد يؤدي إلى السمنة؟ <span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">6</span><span class="type">إجابة قصيرة</span>
+<div>اذكر ثلاثة أمراض ناجمة عن سوء التغذية، وقدّم ثلاث نصائح للحدّ منها. <span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">7</span><span class="type">مسألة</span>
+<div>يُهدر في المتوسط 250 كلغ من الطعام للفرد في السنة. 1) احسب تقريبًا ما يهدره فرد يوميًا (السنة = 365 يومًا). 2) كم كيلوغرامًا تهدر أسرة من 5 أفراد في السنة؟ <span class="line long"></span><span class="line long"></span></div></div>
+<div class="ex"><span class="num">8</span><span class="type">وضعية مسألة</span>
+<div>قالت مريم لأمها: كمال دائم التعب والشحوب، أما إيمان فتزداد وزنًا ولا تحب الحركة. اقترح لكل منهما تشخيصًا محتملًا وسببًا ونصيحتين، ثم قل كيف نتجنب في بيتنا إهدار الطعام. <span class="line long"></span><span class="line long"></span><span class="line long"></span></div></div>
+  </section>
+  <details class="corrige">
+    <summary>التصحيح</summary>
+    <div class="corrige-body">
+<div class="ans"><b class="n">1)</b> <b>فقر الدم</b>: نقص الكريات الحمراء يسبب الشحوب والتعب وصعوبة التنفس.</div>
+<div class="ans"><b class="n">2)</b> السمنة ← غذاء غني بالدهون والسكريات مع قلة الحركة. فقر الدم ← نقص الحديد والفيتامينات.</div>
+<div class="ans"><b class="n">3)</b> 1) صحيح. 2) خطأ: السمنة قد تسدّ شرايين القلب والمخ. 3) صحيح. 4) خطأ: المهم هو التنويع والتوازن لا الكثرة.</div>
+<div class="ans"><b class="n">4)</b> الغذاء <b>المتوازن</b> و<b>الرياضة</b> يقيانا من أمراض سوء التغذية، و<b>إهدار</b> الطعام ضار، ومن طرق الحفظ <b>التجميد</b>.</div>
+<div class="ans"><b class="n">5)</b> 1) الوجبة (أ) متوازنة لأنها متنوعة (بروتين، فيتامينات، ماء). 2) الوجبة (ب) قد تؤدي إلى السمنة لغناها بالدهون والسكريات. الوجبة (ج) ناقصة التنوع.</div>
+<div class="ans"><b class="n">6)</b> أمراض: السمنة، السكري، فقر الدم. نصائح: غذاء متوازن، رياضة منتظمة، تقليل السكريات والدهون، تناول الحديد والفيتامينات.</div>
+<div class="ans"><b class="n">7)</b> 1) 250 ÷ 365 ≈ 0,68 كلغ ≈ 0,7 كلغ في اليوم. 2) 250 × 5 = 1250 كلغ في السنة.</div>
+<div class="ans"><b class="n">8)</b> كمال: فقر الدم محتمل (نقص الحديد/الفيتامينات) ← غذاء غني بالحديد (عدس، لحم، خضر ورقية) مع فيتامين C وزيارة الطبيب. إيمان: سمنة محتملة ← تقليل الحلويات والمقليات وممارسة الرياضة. لتجنب الإهدار: شراء قدر الحاجة، حفظ الأطعمة بالتبريد أو التجميد، إعادة استعمال البقايا الصالحة.</div>
+    </div>
+  </details>
+  <div class="foot">النشاط العلمي – السادس ابتدائي – مأخوذ من درس «التغذية والصحة»</div>
+</main>
+<script>
+  function printWithKey(){
+    document.body.classList.add('print-with-key');
+    var d=document.querySelector('details.corrige'); var was=d.open; d.open=true;
+    window.print();
+    d.open=was; document.body.classList.remove('print-with-key');
+  }
+</script>
+</body>
+</html>
